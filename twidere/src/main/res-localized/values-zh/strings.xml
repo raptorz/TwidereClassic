@@ -631,7 +631,7 @@
     <string name="message_video_too_long">视频太长</string>
     <string name="message_video_too_short">视频太短</string>
     <string name="multi_select">多选</string>
-    <string name="mute_user">这个帐号将被从 Twidere 中删除。</string>
+    <string name="mute_user">静音 <xliff:g id="name">%s</xliff:g></string>
     <string name="mute_user_confirm_message">隐藏 <xliff:g id="name">%s</xliff:g> 吗？您将在保持关注这位用户的情况下，在首页看不到这位用户的推文。</string>
     <string name="muted_user">已隐藏 <xliff:g id="name">%s</xliff:g></string>
     <string name="name_and_another_retweeted"><xliff:g id="user_name">%1$s</xliff:g> 和另一人转推了</string>
