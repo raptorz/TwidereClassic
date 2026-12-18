@@ -1,7 +1,6 @@
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-kapt'
-apply plugin: 'imgenie'
 
 // Disable google services plugin to avoid build issues
 buildscript {
@@ -22,7 +21,8 @@ buildscript {
 
     dependencies {
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:${kotlinVersion}"
-        classpath 'com.github.mariotaku:imgenie-plugin:0.2.8'
+        classpath 'org.apache.xmlgraphics:batik-transcoder:1.19'
+        classpath 'org.apache.xmlgraphics:batik-codec:1.19'
 
         if (enableGoogleVariant) {
             // START Non-FOSS component
@@ -338,40 +338,45 @@ if (enableGoogleVariant) {
 // END Non-FOSS component
 }
 
-imageAssets {
-    outputFormat = org.mariotaku.imgenie.model.OutputFormat.PNG
-    outputDensities = [
-        org.mariotaku.imgenie.android.resources.Density.MEDIUM,
-        org.mariotaku.imgenie.android.resources.Density.HIGH,
-        org.mariotaku.imgenie.android.resources.Density.XHIGH,
-        org.mariotaku.imgenie.android.resources.Density.XXHIGH,
-        org.mariotaku.imgenie.android.resources.Density.XXXHIGH
-    ]
-    allowOverride = true
-}
+// Generate the existing SVG artwork at each Android density without the legacy imgenie plugin.
+abstract class GenerateImageAssets extends DefaultTask {
+    @InputDirectory
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract DirectoryProperty getSourceDirectory()
 
-// Fix Gradle task dependency validation for imgenie plugin
-afterEvaluate {
-    android.applicationVariants.all { variant ->
-        def generateImageAssetsTask = tasks.findByName("generate${variant.name.capitalize()}ImageAssets")
-        def generateResourcesTask = tasks.findByName("generate${variant.name.capitalize()}Resources")
-        def mapSourceSetPathsTask = tasks.findByName("map${variant.name.capitalize()}SourceSetPaths")
-        def extractDeepLinksTask = tasks.findByName("extractDeepLinks${variant.name.capitalize()}")
-        def mergeResourcesTask = tasks.findByName("merge${variant.name.capitalize()}Resources")
-        
-        if (generateImageAssetsTask != null) {
-            if (generateResourcesTask != null) {
-                generateResourcesTask.dependsOn generateImageAssetsTask
-            }
-            if (mapSourceSetPathsTask != null) {
-                mapSourceSetPathsTask.dependsOn generateImageAssetsTask
-            }
-            if (extractDeepLinksTask != null) {
-                extractDeepLinksTask.dependsOn generateImageAssetsTask
-            }
-            if (mergeResourcesTask != null) {
-                mergeResourcesTask.dependsOn generateImageAssetsTask
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDirectory()
+
+    @TaskAction
+    void generate() {
+        File output = outputDirectory.get().asFile
+        output.deleteDir()
+        def densities = ['mdpi': 1f, 'hdpi': 1.5f, 'xhdpi': 2f, 'xxhdpi': 3f, 'xxxhdpi': 4f]
+        sourceDirectory.get().asFile.eachFileRecurse { File source ->
+            if (!source.name.endsWith('.svg')) return
+            def svg = new groovy.xml.XmlSlurper(false, false).parse(source)
+            float width = svg.@width.text().replace('px', '').toFloat()
+            float height = svg.@height.text().replace('px', '').toFloat()
+            densities.each { density, scale ->
+                String qualifier = source.parentFile.name.replace('-mdpi', "-${density}")
+                File destination = new File(output, "${qualifier}/${source.name.replace('.svg', '.png')}")
+                destination.parentFile.mkdirs()
+                def transcoder = new org.apache.batik.transcoder.image.PNGTranscoder()
+                transcoder.addTranscodingHint(org.apache.batik.transcoder.SVGAbstractTranscoder.KEY_WIDTH, (width * scale) as Float)
+                transcoder.addTranscodingHint(org.apache.batik.transcoder.SVGAbstractTranscoder.KEY_HEIGHT, (height * scale) as Float)
+                destination.withOutputStream { stream ->
+                    transcoder.transcode(new org.apache.batik.transcoder.TranscoderInput(source.toURI().toString()),
+                            new org.apache.batik.transcoder.TranscoderOutput(stream))
+                }
             }
         }
     }
+}
+
+def generateImageAssets = tasks.register('generateImageAssets', GenerateImageAssets) {
+    sourceDirectory.set(layout.projectDirectory.dir('src/main/images'))
+    outputDirectory.set(layout.buildDirectory.dir('generated/imageAssets'))
+}
+androidComponents.onVariants(androidComponents.selector().all()) { variant ->
+    variant.sources.res.addGeneratedSourceDirectory(generateImageAssets) { it.outputDirectory }
 }
