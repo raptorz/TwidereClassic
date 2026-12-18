@@ -88,6 +88,11 @@ class FileSelectorActivity : BaseActivity(), FileSelectorDialogFragment.Callback
             return
         }
         when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> {
+                // The Storage Access Framework grants access to the selected URI.
+                // WRITE_EXTERNAL_STORAGE is unavailable for apps targeting modern Android.
+                if (savedInstanceState == null) showPickFileDialog()
+            }
             checkAllSelfPermissionsGranted(AndroidPermissions.READ_EXTERNAL_STORAGE, AndroidPermissions.WRITE_EXTERNAL_STORAGE) -> {
                 showPickFileDialog()
             }
@@ -109,8 +114,12 @@ class FileSelectorActivity : BaseActivity(), FileSelectorDialogFragment.Callback
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == PICKER_REQUEST_CODE && resultCode == Activity.RESULT_OK && data != null) {
-            setResult(Activity.RESULT_OK, Intent().also { it.data = data.data })
+        if (requestCode == PICKER_REQUEST_CODE && resultCode == Activity.RESULT_OK && data?.data != null) {
+            setResult(Activity.RESULT_OK, Intent().apply {
+                this.data = data.data
+                flags = data.flags and (Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                        Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+            })
             finish()
         } else {
             if (!isFinishing) {
@@ -123,7 +132,8 @@ class FileSelectorActivity : BaseActivity(), FileSelectorDialogFragment.Callback
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             Intent().apply {
                 if (intent.action == INTENT_ACTION_PICK_FILE) {
-                    action = Intent.ACTION_GET_CONTENT
+                    action = Intent.ACTION_OPEN_DOCUMENT
+                    addCategory(Intent.CATEGORY_OPENABLE)
                     type = "*/*"
                 } else if (intent.action == INTENT_ACTION_PICK_DIRECTORY) {
                     action = Intent.ACTION_OPEN_DOCUMENT_TREE
