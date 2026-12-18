@@ -34,7 +34,6 @@ import android.location.*
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import androidx.core.app.ActivityCompat
 import androidx.core.widget.TextViewCompat
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.view.SupportMenuInflater
@@ -559,13 +558,13 @@ class ComposeActivity : BaseActivity(), OnMenuItemClickListener, OnClickListener
     override fun onMenuItemClick(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.take_photo -> {
-                requestOrTakePhoto()
+                takePhoto()
             }
             R.id.record_video -> {
-                requestOrCaptureVideo()
+                captureVideo()
             }
             R.id.add_media -> {
-                requestOrPickMedia()
+                pickMedia()
             }
             R.id.drafts -> {
                 IntentUtils.openDrafts(this)
@@ -736,24 +735,7 @@ class ComposeActivity : BaseActivity(), OnMenuItemClickListener, OnClickListener
                     }
                 }
             }
-            REQUEST_TAKE_PHOTO_PERMISSION -> {
-                if (!checkAnySelfPermissionsGranted(AndroidPermission.WRITE_EXTERNAL_STORAGE)) {
-                    Toast.makeText(this, R.string.message_toast_compose_write_storage_no_permission, Toast.LENGTH_SHORT).show()
-                }
-                takePhoto()
-            }
-            REQUEST_CAPTURE_VIDEO_PERMISSION -> {
-                if (!checkAnySelfPermissionsGranted(AndroidPermission.WRITE_EXTERNAL_STORAGE)) {
-                    Toast.makeText(this, R.string.message_toast_compose_write_storage_no_permission, Toast.LENGTH_SHORT).show()
-                }
-                captureVideo()
-            }
-            REQUEST_PICK_MEDIA_PERMISSION -> {
-                if (!checkAnySelfPermissionsGranted(AndroidPermission.WRITE_EXTERNAL_STORAGE)) {
-                    Toast.makeText(this, R.string.message_toast_compose_write_storage_no_permission, Toast.LENGTH_SHORT).show()
-                }
-                pickMedia()
-            }
+
         }
     }
 
@@ -955,11 +937,11 @@ class ComposeActivity : BaseActivity(), OnMenuItemClickListener, OnClickListener
                 return handleReplyMultipleIntent(screenNames, accountKey, inReplyToStatus)
             }
             INTENT_ACTION_COMPOSE_TAKE_PHOTO -> {
-                requestOrTakePhoto()
+                takePhoto()
                 return true
             }
             INTENT_ACTION_COMPOSE_PICK_IMAGE -> {
-                requestOrPickMedia()
+                pickMedia()
                 return true
             }
         }
@@ -1288,33 +1270,6 @@ class ComposeActivity : BaseActivity(), OnMenuItemClickListener, OnClickListener
         hasLocationOption = !allMastodon
         ignoreMentions = singleAccount?.type == AccountType.TWITTER
         replyToSelf = singleAccount?.let { it.key == inReplyToStatus?.user_key } ?: false
-    }
-
-    private fun requestOrTakePhoto() {
-        if (checkAnySelfPermissionsGranted(AndroidPermission.WRITE_EXTERNAL_STORAGE)) {
-            takePhoto()
-            return
-        }
-        ActivityCompat.requestPermissions(this, arrayOf(AndroidPermission.WRITE_EXTERNAL_STORAGE),
-                REQUEST_TAKE_PHOTO_PERMISSION)
-    }
-
-    private fun requestOrCaptureVideo() {
-        if (checkAnySelfPermissionsGranted(AndroidPermission.WRITE_EXTERNAL_STORAGE)) {
-            captureVideo()
-            return
-        }
-        ActivityCompat.requestPermissions(this, arrayOf(AndroidPermission.WRITE_EXTERNAL_STORAGE),
-                REQUEST_CAPTURE_VIDEO_PERMISSION)
-    }
-
-    private fun requestOrPickMedia() {
-        if (checkAnySelfPermissionsGranted(AndroidPermission.WRITE_EXTERNAL_STORAGE)) {
-            pickMedia()
-            return
-        }
-        ActivityCompat.requestPermissions(this, arrayOf(AndroidPermission.WRITE_EXTERNAL_STORAGE),
-                REQUEST_PICK_MEDIA_PERMISSION)
     }
 
     private fun takePhoto(): Boolean {
@@ -2286,9 +2241,6 @@ class ComposeActivity : BaseActivity(), OnMenuItemClickListener, OnClickListener
         private const val EXTRA_DRAFT_UNIQUE_ID = "draft_unique_id"
 
         private const val REQUEST_ATTACH_LOCATION_PERMISSION = 301
-        private const val REQUEST_PICK_MEDIA_PERMISSION = 302
-        private const val REQUEST_TAKE_PHOTO_PERMISSION = 303
-        private const val REQUEST_CAPTURE_VIDEO_PERMISSION = 304
         private const val REQUEST_SET_SCHEDULE = 305
         private const val REQUEST_ADD_GIF = 306
 
