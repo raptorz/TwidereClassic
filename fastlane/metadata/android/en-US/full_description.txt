@@ -1,0 +1,5 @@
+TwidereClassic is a community-maintained continuation of the original Twidere Android client, with updates for modern Android versions.
+
+Features include multiple accounts, customizable timelines and tabs, filters, light and dark themes, configurable API settings, and support for posting and viewing media.
+
+The F-Droid build uses open-source dependencies and does not require Google Play Services. Access to individual social networks depends on their API availability and account requirements.

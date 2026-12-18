@@ -1,15 +1,15 @@
-# Twidere for Android
+# TwidereClassic
 
 [![Android Arsenal](https://img.shields.io/badge/Android%20Arsenal-Twidere-brightgreen.svg?style=flat)](http://android-arsenal.com/details/3/2453)
-[![Travis status](https://img.shields.io/travis/TwidereProject/Twidere-Android.svg)](https://travis-ci.org/TwidereProject/Twidere-Android/)
+[![Android release](https://github.com/raptorz/TwidereClassic/actions/workflows/android-release.yml/badge.svg)](https://github.com/raptorz/TwidereClassic/actions/workflows/android-release.yml)
 [![Crowdin](https://d322cqt584bo4o.cloudfront.net/twidere/localized.svg)](https://crowdin.com/project/twidere)
 [<img a src="https://c5.patreon.com/external/logo/become_a_patron_button.png" width="100" herf="https://www.patreon.com/bePatron?u=36020799"/>](https://www.patreon.com/bePatron?u=36020799)
 
-Material Design ready and feature rich Twitter/Mastodon/Fanfou app for Android 4.1+. Enjoy Fediverse now!
+Material Design ready and feature rich Twitter/Mastodon/Fanfou app for Android 5.0+. Enjoy Fediverse now!
 
 本fork版本目前由 [@raptorz](https://github.com/raptorz) 维护，主要使用vibe coding进行bug修复，暂不考虑新增功能。
 
-因为不是官方版本，所以仅在本项目的[Release](https://github.com/raptorz/Twidere-Android/releases)页发布更新，无法更新Google Play版本，并且因为没有官方签名，所以也不能直接替换已安装的Google Play版本，需要卸载后安装本版本。
+从 5.0 起，本项目以独立应用 TwidereClassic（`com.github.raptorz.twidereclassic`）发布，可以与旧版 Twidere 同时安装。账户和应用数据分别保存，原应用用户需要在新应用中重新登录。发行版本见本项目的 [Releases](https://github.com/raptorz/TwidereClassic/releases) 页面。
 
 ---
 
@@ -52,7 +52,7 @@ modules are included in `media-viewer/` from MediaViewerLibrary revision
 
 The Android release workflow in `.github/workflows/android-release.yml` can be
 run manually from Actions to build an unsigned F-Droid release APK. Pushing a
-version tag matching `projectVersionName` in `build.gradle` (such as `4.1.13`)
+version tag matching `projectVersionName` in `build.gradle` (such as `5.0`)
 also signs the APK and publishes it with its SHA-256 checksum on GitHub Releases.
 
 Before pushing a release tag, configure these repository Actions secrets.
@@ -63,8 +63,73 @@ Before pushing a release tag, configure these repository Actions secrets.
 * `ANDROID_SIGNING_KEY_ALIAS` — signing key alias.
 * `ANDROID_SIGNING_KEY_PASSWORD` — signing key password.
 
-Reuse the signing key of the previous GitHub releases so existing installations
-can be updated. Keep the keystore and passwords outside version control.
+TwidereClassic 5.0 has a new application ID, so a dedicated signing key can be
+created for its first release. Future releases must reuse that key to update
+existing TwidereClassic installations. Keep a secure backup and keep the
+keystore and passwords outside version control.
+
+Generate a key locally and configure GitHub Actions using the GitHub CLI.
+
+```sh
+mkdir -p .signing
+keytool -genkeypair -keystore .signing/twidereclassic.p12 -storetype PKCS12 \
+  -alias twidereclassic -keyalg RSA -keysize 4096 -validity 10000
+base64 -w0 .signing/twidereclassic.p12 | gh secret set ANDROID_SIGNING_KEYSTORE_BASE64 --repo raptorz/TwidereClassic
+gh secret set ANDROID_SIGNING_STORE_PASSWORD --repo raptorz/TwidereClassic
+gh secret set ANDROID_SIGNING_KEY_ALIAS --repo raptorz/TwidereClassic --body twidereclassic
+gh secret set ANDROID_SIGNING_KEY_PASSWORD --repo raptorz/TwidereClassic
+```
+
+Enter the PKCS12 keystore password when prompted for both password secrets.
+After pushing the release commit to GitHub, create and push the `5.0` tag to
+start the automatic release workflow.
+
+## F-Droid submission
+
+The [F-Droid inclusion guide](https://f-droid.org/en/docs/Submitting_to_F-Droid_Quick_Start_Guide/)
+describes how to submit a new app via a merge request to
+[fdroiddata](https://gitlab.com/fdroid/fdroiddata). The store listing is in
+`fastlane/metadata/android/en-US/`. Publish the source and tag in the public
+GitHub repository, then submit `metadata/com.github.raptorz.twidereclassic.yml`
+in a fork of fdroiddata. This initial build recipe is for review and validation
+with fdroidserver.
+
+```yaml
+AntiFeatures:
+  NonFreeNet:
+    en-US: Supports proprietary Twitter and Fanfou network services.
+Categories:
+  - Internet
+License: GPL-3.0-or-later
+SourceCode: https://github.com/raptorz/TwidereClassic
+IssueTracker: https://github.com/raptorz/TwidereClassic/issues
+Changelog: https://github.com/raptorz/TwidereClassic/releases
+RepoType: git
+Repo: https://github.com/raptorz/TwidereClassic.git
+
+Builds:
+  - versionName: '5.0'
+    versionCode: 521
+    commit: '5.0'
+    subdir: twidere
+    gradle:
+      - fdroid
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+UpdateCheckData: build.gradle|projectVersionCode\s*=\s*(\d+)|.|projectVersionName\s*=\s*'([^']+)'
+CurrentVersion: '5.0'
+CurrentVersionCode: 521
+```
+
+Run `fdroid lint com.github.raptorz.twidereclassic` and
+`fdroid build --verbose --test com.github.raptorz.twidereclassic:521` before
+submitting. The F-Droid maintainers will review dependency sources, licenses,
+network service Anti-Features and build-server compatibility. F-Droid can sign
+its build with a dedicated key. To use the same signing certificate as GitHub
+Releases, establish [reproducible builds](https://f-droid.org/en/docs/Reproducible_Builds/)
+and add the release APK URL and the certificate fingerprint to the build
+metadata.
 
 ---
 

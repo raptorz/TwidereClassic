@@ -1,0 +1,3 @@
+TwidereClassic 5.0 introduces a distinct Android application ID and launcher icon, modern Android and Gradle compatibility, and fixes to permissions, storage access, notifications and account handling.
+
+This release can be installed alongside the original Twidere app.
