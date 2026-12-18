@@ -282,14 +282,6 @@ class MediaViewerActivity : BaseActivity(), IMediaViewerActivity, MediaSwipeClos
         return super.onOptionsItemSelected(item)
     }
 
-    override fun onRequestPermissionCancelled(requestCode: Int) {
-        when (requestCode) {
-            REQUEST_PERMISSION_SHARE_MEDIA -> {
-                shareMedia()
-            }
-        }
-    }
-
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         when (requestCode) {
             REQUEST_PERMISSION_SAVE_MEDIA -> {
@@ -300,13 +292,7 @@ class MediaViewerActivity : BaseActivity(), IMediaViewerActivity, MediaSwipeClos
                 }
                 return
             }
-            REQUEST_PERMISSION_SHARE_MEDIA -> {
-                if (!PermissionUtils.hasPermission(permissions, grantResults, AndroidPermissions.WRITE_EXTERNAL_STORAGE)) {
-                    Toast.makeText(this, R.string.message_toast_share_media_no_storage_permission, Toast.LENGTH_LONG).show()
-                }
-                shareMedia()
-                return
-            }
+
         }
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
@@ -468,7 +454,8 @@ class MediaViewerActivity : BaseActivity(), IMediaViewerActivity, MediaSwipeClos
 
     private fun requestAndSaveToStorage(position: Int) {
         saveToStoragePosition = position
-        if (checkAllSelfPermissionsGranted(AndroidPermissions.WRITE_EXTERNAL_STORAGE)) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q ||
+                checkAllSelfPermissionsGranted(AndroidPermissions.WRITE_EXTERNAL_STORAGE)) {
             saveToStorage()
         } else {
             val permissions: Array<String> = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
@@ -483,17 +470,8 @@ class MediaViewerActivity : BaseActivity(), IMediaViewerActivity, MediaSwipeClos
 
     private fun requestAndShareMedia(position: Int) {
         shareMediaPosition = position
-        if (checkAllSelfPermissionsGranted(AndroidPermissions.WRITE_EXTERNAL_STORAGE)) {
-            shareMedia()
-        } else {
-            val permissions = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
-                arrayOf(AndroidPermissions.WRITE_EXTERNAL_STORAGE, AndroidPermissions.READ_EXTERNAL_STORAGE)
-            } else {
-                arrayOf(AndroidPermissions.WRITE_EXTERNAL_STORAGE)
-            }
-            PermissionRequestDialog.show(supportFragmentManager, getString(R.string.message_permission_request_share_media),
-                    permissions, REQUEST_PERMISSION_SHARE_MEDIA)
-        }
+        // ShareProvider uses app-owned cache storage and grants read access to the recipient.
+        shareMedia()
     }
 
     private fun shareMedia() {
@@ -643,7 +621,6 @@ class MediaViewerActivity : BaseActivity(), IMediaViewerActivity, MediaSwipeClos
 
         private const val REQUEST_SHARE_MEDIA = 201
         private const val REQUEST_PERMISSION_SAVE_MEDIA = 202
-        private const val REQUEST_PERMISSION_SHARE_MEDIA = 203
         private const val REQUEST_SELECT_SAVE_MEDIA = 204
 
         @RequiresApi(Build.VERSION_CODES.JELLY_BEAN)

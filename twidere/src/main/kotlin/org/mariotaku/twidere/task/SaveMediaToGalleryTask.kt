@@ -20,16 +20,20 @@
 package org.mariotaku.twidere.task
 
 import android.app.Activity
+import android.content.Context
 import android.content.ContentValues
 import android.media.MediaScannerConnection
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
+import android.util.Log
 import android.widget.Toast
+import androidx.annotation.RequiresApi
 import org.mariotaku.twidere.R
 import org.mariotaku.twidere.annotation.CacheFileType
 import org.mariotaku.twidere.provider.CacheProvider
 import java.io.File
+import java.io.IOException
 
 /**
  * Created by mariotaku on 15/12/28.
@@ -40,51 +44,59 @@ class SaveMediaToGalleryTask(
         destination: File
 ) : ProgressSaveFileTask(activity, destination, fileInfo) {
 
+    override fun doInBackground(vararg args: Any): SaveFileResult? {
+        val result = super.doInBackground(*args) ?: return null
+        val savedFile = result.savedFile ?: return null
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return result
+
+        return try {
+            val context = context ?: return null
+            if (publishToMediaStore(context, savedFile, result.mimeType)) result else null
+        } catch (e: IOException) {
+            Log.w("SaveMediaToGallery", "Unable to publish media", e)
+            null
+        } catch (e: SecurityException) {
+            Log.w("SaveMediaToGallery", "Unable to publish media", e)
+            null
+        } finally {
+            savedFile.delete()
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.Q)
+    private fun publishToMediaStore(context: Context, savedFile: File, mimeType: String): Boolean {
+        val type = (fileInfo as? CacheProvider.CacheFileTypeSupport)?.cacheFileType
+        val (collection, path) = when (type) {
+            CacheFileType.VIDEO -> MediaStore.Video.Media.EXTERNAL_CONTENT_URI to Environment.DIRECTORY_MOVIES
+            CacheFileType.IMAGE -> MediaStore.Images.Media.EXTERNAL_CONTENT_URI to Environment.DIRECTORY_PICTURES
+            else -> MediaStore.Downloads.EXTERNAL_CONTENT_URI to Environment.DIRECTORY_DOWNLOADS
+        }
+        val values = ContentValues().apply {
+            put(MediaStore.MediaColumns.DISPLAY_NAME, savedFile.name)
+            put(MediaStore.MediaColumns.MIME_TYPE, mimeType)
+            put(MediaStore.MediaColumns.RELATIVE_PATH, "$path/Twidere")
+            put(MediaStore.MediaColumns.IS_PENDING, 1)
+        }
+        val resolver = context.contentResolver
+        val uri = resolver.insert(collection, values) ?: return false
+        var published = false
+        try {
+            resolver.openOutputStream(uri)?.use { output ->
+                savedFile.inputStream().use { it.copyTo(output) }
+            } ?: return false
+            published = resolver.update(uri, ContentValues().apply {
+                put(MediaStore.MediaColumns.IS_PENDING, 0)
+            }, null, null) > 0
+            return published
+        } finally {
+            if (!published) resolver.delete(uri, null, null)
+        }
+    }
+
     override fun onFileSaved(savedFile: File, mimeType: String?) {
         val context = context ?: return
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            val type = (fileInfo as? CacheProvider.CacheFileTypeSupport)?.cacheFileType
-            val path = when (type) {
-                CacheFileType.VIDEO -> {
-                    Environment.DIRECTORY_MOVIES
-                }
-                CacheFileType.IMAGE -> {
-                    Environment.DIRECTORY_PICTURES
-                }
-                else -> {
-                    Environment.DIRECTORY_DOWNLOADS
-                }
-            }
-            val url = when (type) {
-                CacheFileType.VIDEO -> {
-                    MediaStore.Video.Media.EXTERNAL_CONTENT_URI
-                }
-                CacheFileType.IMAGE -> {
-                    MediaStore.Images.Media.EXTERNAL_CONTENT_URI
-                }
-                else -> {
-                    MediaStore.Downloads.EXTERNAL_CONTENT_URI
-                }
-            }
-            val contentValues = ContentValues()
-            contentValues.put(MediaStore.Images.Media.DISPLAY_NAME, fileInfo.fileName)
-            contentValues.put(MediaStore.Images.Media.DATE_TAKEN, System.currentTimeMillis())
-            contentValues.put(MediaStore.Images.Media.MIME_TYPE, fileInfo.mimeType)
-            contentValues.put(MediaStore.MediaColumns.RELATIVE_PATH, "$path/Twidere")
-            context.contentResolver.insert(url, contentValues)?.let { uri ->
-                context.contentResolver.openOutputStream(uri)?.use {
-                    savedFile.inputStream().use { fileInputStream ->
-                        fileInputStream.copyTo(it)
-                    }
-                }
-                MediaScannerConnection.scanFile(context, arrayOf(uri.path),
-                        arrayOf(fileInfo.mimeType), null)
-            }
-            savedFile.delete()
-        } else {
-            MediaScannerConnection.scanFile(context, arrayOf(savedFile.path),
-                    arrayOf(fileInfo.mimeType), null)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            MediaScannerConnection.scanFile(context, arrayOf(savedFile.path), arrayOf(mimeType), null)
         }
         Toast.makeText(context, R.string.message_toast_saved_to_gallery, Toast.LENGTH_SHORT).show()
     }
