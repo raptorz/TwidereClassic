@@ -280,6 +280,8 @@ class MediaViewerActivity : BaseActivity(), IMediaViewerActivity, MediaSwipeClos
         return super.onOptionsItemSelected(item)
     }
 
+    override fun onRequestPermissionCancelled(requestCode: Int) = Unit
+
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         when (requestCode) {
             REQUEST_PERMISSION_SAVE_MEDIA -> {
