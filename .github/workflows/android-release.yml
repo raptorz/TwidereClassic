@@ -4,6 +4,8 @@ on:
   workflow_dispatch:
   push:
     tags:
+      - '[0-9]+.[0-9]+'
+      - 'v[0-9]+.[0-9]+'
       - '[0-9]+.[0-9]+.[0-9]+'
       - 'v[0-9]+.[0-9]+.[0-9]+'
 
@@ -48,7 +50,7 @@ jobs:
           fi
       - uses: actions/upload-artifact@v7
         with:
-          name: twidere-fdroid-release-unsigned
+          name: twidereclassic-fdroid-release-unsigned
           path: twidere/build/outputs/apk/fdroid/release/twidere-fdroid-release-unsigned.apk
           if-no-files-found: error
 
@@ -67,7 +69,7 @@ jobs:
         run: sdkmanager --install 'build-tools;36.0.0'
       - uses: actions/download-artifact@v8
         with:
-          name: twidere-fdroid-release-unsigned
+          name: twidereclassic-fdroid-release-unsigned
       - name: Sign and verify APK
         shell: bash
         env:
@@ -85,7 +87,7 @@ jobs:
           trap 'rm -f "$keystore"' EXIT
           printf '%s' "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$keystore"
           tools="$ANDROID_HOME/build-tools/36.0.0"
-          apk="twidere-fdroid-${GITHUB_REF_NAME#v}.apk"
+          apk="twidereclassic-${GITHUB_REF_NAME#v}.apk"
           "$tools/apksigner" sign --ks "$keystore" \
             --ks-key-alias "$SIGNING_KEY_ALIAS" \
             --ks-pass env:SIGNING_STORE_PASSWORD --key-pass env:SIGNING_KEY_PASSWORD \
@@ -98,6 +100,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          apk="twidere-fdroid-${GITHUB_REF_NAME#v}.apk"
+          apk="twidereclassic-${GITHUB_REF_NAME#v}.apk"
           gh release create "$GITHUB_REF_NAME" "$apk" "$apk.sha256" \
             --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
