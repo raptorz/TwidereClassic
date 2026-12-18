@@ -129,6 +129,9 @@ android {
         checkReleaseBuilds false
         abortOnError false
         disable 'MissingTranslation', 'PluralsCandidate'
+        // AndroidX Lifecycle's legacy detector crashes on the current Lint UAST.
+        // The project does not use MutableLiveData.
+        disable 'NullSafeMutableLiveData'
     }
 
     packaging {
