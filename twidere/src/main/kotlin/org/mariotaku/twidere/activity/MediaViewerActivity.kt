@@ -19,6 +19,7 @@ package org.mariotaku.twidere.activity
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ActivityNotFoundException
+import android.content.ClipData
 import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
@@ -185,9 +186,6 @@ class MediaViewerActivity : BaseActivity(), IMediaViewerActivity, MediaSwipeClos
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         when (requestCode) {
-            REQUEST_SHARE_MEDIA -> {
-                ShareProvider.clearTempFiles(this)
-            }
             REQUEST_SELECT_SAVE_MEDIA -> {
                 if (resultCode != Activity.RESULT_OK || data == null) return
                 val uri = data.data ?: return
@@ -597,15 +595,13 @@ class MediaViewerActivity : BaseActivity(), IMediaViewerActivity, MediaSwipeClos
             val activity = context as? MediaViewerActivity ?: return
 
             val fileUri = ShareProvider.getUriForFile(activity, AUTHORITY_TWIDERE_SHARE,
-                    savedFile)
+                    savedFile) ?: return
 
             val intent = Intent(Intent.ACTION_SEND)
             intent.setDataAndType(fileUri, mimeType)
             intent.putExtra(Intent.EXTRA_STREAM, fileUri)
+            intent.clipData = ClipData.newRawUri(savedFile.name, fileUri)
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                intent.addFlags(Intent.FLAG_GRANT_PREFIX_URI_PERMISSION)
-            }
             activity.processShareIntent(intent)
             activity.startActivityForResult(Intent.createChooser(intent, activity.getString(R.string.action_share)),
                     REQUEST_SHARE_MEDIA)

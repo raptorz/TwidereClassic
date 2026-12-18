@@ -753,8 +753,7 @@
             android:name=".provider.ShareProvider"
             android:authorities="twidere.share"
             android:grantUriPermissions="true"
-            android:exported="true"
-            tools:ignore="ExportedContentProvider"/>
+            android:exported="false"/>
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="org.mariotaku.twidere.pncfileprovider"

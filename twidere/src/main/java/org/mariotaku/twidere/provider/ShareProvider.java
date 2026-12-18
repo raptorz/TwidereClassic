@@ -1,32 +1,30 @@
 package org.mariotaku.twidere.provider;
 
-import android.Manifest;
 import android.content.ContentProvider;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
-import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.database.MatrixCursor;
 import android.net.Uri;
 import android.os.ParcelFileDescriptor;
 import android.provider.MediaStore.MediaColumns;
+import android.webkit.MimeTypeMap;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.content.ContextCompat;
 
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.Locale;
 
 import kotlin.collections.ArraysKt;
-import kotlin.io.FilesKt;
 
 /**
  * Created by mariotaku on 16/4/4.
  */
 public class ShareProvider extends ContentProvider {
-    public static final String[] COLUMNS = {MediaColumns.DATA, MediaColumns.DISPLAY_NAME,
+    public static final String[] COLUMNS = {MediaColumns.DISPLAY_NAME,
             MediaColumns.SIZE, MediaColumns.MIME_TYPE};
 
     @Override
@@ -44,7 +42,9 @@ public class ShareProvider extends ContentProvider {
             }
             MatrixCursor cursor = new MatrixCursor(projection, 1);
             Object[] values = new Object[projection.length];
-            writeValue(projection, values, MediaColumns.DATA, file.getAbsolutePath());
+            writeValue(projection, values, MediaColumns.DISPLAY_NAME, file.getName());
+            writeValue(projection, values, MediaColumns.SIZE, file.length());
+            writeValue(projection, values, MediaColumns.MIME_TYPE, getType(uri));
             cursor.addRow(values);
             return cursor;
         } catch (IOException e) {
@@ -78,7 +78,8 @@ public class ShareProvider extends ContentProvider {
         try {
             filesDir = filesDir.getCanonicalFile();
             File file = new File(filesDir, lastPathSegment).getCanonicalFile();
-            if (!FilesKt.startsWith(file, filesDir)) throw new SecurityException(uri.toString());
+            if (!filesDir.equals(file.getParentFile())) throw new SecurityException(uri.toString());
+            if (!file.isFile()) throw new FileNotFoundException(uri.toString());
             return file;
         } catch (IOException e) {
             throw new FileNotFoundException(uri.toString());
@@ -88,7 +89,13 @@ public class ShareProvider extends ContentProvider {
     @Nullable
     @Override
     public String getType(@NonNull Uri uri) {
-        return null;
+        final String name = uri.getLastPathSegment();
+        if (name == null) return null;
+        final int dot = name.lastIndexOf('.');
+        if (dot < 0) return "application/octet-stream";
+        final String type = MimeTypeMap.getSingleton().getMimeTypeFromExtension(
+                name.substring(dot + 1).toLowerCase(Locale.ROOT));
+        return type != null ? type : "application/octet-stream";
     }
 
     @Nullable
@@ -109,14 +116,7 @@ public class ShareProvider extends ContentProvider {
 
     @Nullable
     public static File getFilesDir(Context context) {
-        File cacheDir = context.getCacheDir();
-        if (ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) ==
-                PackageManager.PERMISSION_GRANTED) {
-            final File externalCacheDir = context.getExternalCacheDir();
-            if (externalCacheDir != null && externalCacheDir.canWrite()) {
-                cacheDir = externalCacheDir;
-            }
-        }
+        final File cacheDir = context.getCacheDir();
         if (cacheDir == null) return null;
         return new File(cacheDir, "shared_files");
     }
@@ -129,16 +129,4 @@ public class ShareProvider extends ContentProvider {
         return new Uri.Builder().scheme(ContentResolver.SCHEME_CONTENT).authority(authority).appendPath(file.getName()).build();
     }
 
-    public static boolean clearTempFiles(Context context) {
-        final File externalCacheDir = context.getExternalCacheDir();
-        if (externalCacheDir == null) return false;
-        File[] files = externalCacheDir.listFiles();
-        for (File file : files) {
-            if (file.isFile()) {
-                //noinspection ResultOfMethodCallIgnored
-                file.delete();
-            }
-        }
-        return true;
-    }
 }
