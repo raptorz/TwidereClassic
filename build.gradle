@@ -31,6 +31,18 @@ allprojects {
         mavenLocal()
         mavenCentral()
         google()
+        // This historical JitPack build serves a POM declaring master-SNAPSHOT.
+        // Resolve the pinned AAR directly because the app already declares its dependencies.
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = 'JitPackColorPicker'
+                    url = 'https://jitpack.io'
+                    metadataSources { artifact() }
+                }
+            }
+            filter { includeModule('com.github.uucky', 'ColorPicker-Android') }
+        }
         maven { url "https://jitpack.io" }
         maven { url "https://maven.aliyun.com/repository/public/" }
         maven { url "https://maven.aliyun.com/repository/google/" }
