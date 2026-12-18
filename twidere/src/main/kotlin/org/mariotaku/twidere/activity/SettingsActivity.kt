@@ -24,7 +24,9 @@ import android.app.Dialog
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
+import androidx.annotation.RequiresApi
 import androidx.annotation.DrawableRes
 import androidx.annotation.XmlRes
 import androidx.fragment.app.Fragment
@@ -37,6 +39,7 @@ import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowInsets
 import android.widget.*
 import android.widget.AdapterView.OnItemClickListener
 import org.mariotaku.chameleon.Chameleon
@@ -93,9 +96,18 @@ class SettingsActivity : BaseActivity(), OnItemClickListener, OnPreferenceStartF
         binding.slidingPane.sliderFadeColor = 0
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.slidingPane) listener@ { view, insets ->
+            if (Build.VERSION.SDK_INT >= 35) {
+                view.post { updateEdgeToEdgePadding() }
+                return@listener onApplyWindowInsets(view, insets.consumeSystemWindowInsets())
+            }
             onApplyWindowInsets(view, insets)
             binding.entriesList.setPadding(0, insets.systemWindowInsetTop, 0, insets.systemWindowInsetBottom)
             return@listener insets
+        }
+        if (Build.VERSION.SDK_INT >= 35) {
+            binding.slidingPane.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+                updateEdgeToEdgePadding()
+            }
         }
 
         initEntries()
@@ -126,6 +138,30 @@ class SettingsActivity : BaseActivity(), OnItemClickListener, OnPreferenceStartF
                 openDetails(initialItem)
                 binding.entriesList.setItemChecked(initialItem, true)
             }
+        }
+    }
+
+    @RequiresApi(35)
+    private fun updateEdgeToEdgePadding() {
+        val pane = binding.slidingPane
+        val decor = window.decorView
+        val insets = decor.rootWindowInsets?.getInsets(WindowInsets.Type.systemBars() or
+                WindowInsets.Type.displayCutout()) ?: return
+        val paneLocation = IntArray(2).also(pane::getLocationOnScreen)
+        val decorLocation = IntArray(2).also(decor::getLocationOnScreen)
+        val actionBar = findViewById<View>(androidx.appcompat.R.id.action_bar_container)
+        val actionBarBottom = if (actionBar != null && actionBar.visibility == View.VISIBLE) {
+            IntArray(2).also(actionBar::getLocationOnScreen)[1] + actionBar.height
+        } else {
+            decorLocation[1] + insets.top
+        }
+        val left = (decorLocation[0] + insets.left - paneLocation[0]).coerceAtLeast(0)
+        val top = (actionBarBottom - paneLocation[1]).coerceAtLeast(0)
+        val right = (paneLocation[0] + pane.width - decorLocation[0] - decor.width + insets.right).coerceAtLeast(0)
+        val bottom = (paneLocation[1] + pane.height - decorLocation[1] - decor.height + insets.bottom).coerceAtLeast(0)
+        if (pane.paddingLeft != left || pane.paddingTop != top ||
+                pane.paddingRight != right || pane.paddingBottom != bottom) {
+            pane.setPadding(left, top, right, bottom)
         }
     }
 
