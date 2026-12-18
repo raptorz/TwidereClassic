@@ -18,7 +18,7 @@ import org.mariotaku.twidere.databinding.ListItemSimpleUserBinding
 
 open class SimpleUserViewHolder<out A : IContentAdapter>(
         private val binding: ListItemSimpleUserBinding?,
-        private val itemView: View?,
+        itemView: View?,
         val adapter: A
 ) : RecyclerView.ViewHolder(binding?.root ?: itemView!!) {
 
