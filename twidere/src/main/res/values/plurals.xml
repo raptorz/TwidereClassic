@@ -57,6 +57,18 @@
         <item quantity="one"><xliff:g id="count">%d</xliff:g> like</item>
         <item quantity="other"><xliff:g id="count">%d</xliff:g> likes</item>
     </plurals>
+    <plurals name="N_favorites_abbrev">
+        <item quantity="one"><xliff:g id="count">%s</xliff:g> favorite</item>
+        <item quantity="other"><xliff:g id="count">%s</xliff:g> favorites</item>
+    </plurals>
+    <plurals name="N_likes_abbrev">
+        <item quantity="one"><xliff:g id="count">%s</xliff:g> like</item>
+        <item quantity="other"><xliff:g id="count">%s</xliff:g> likes</item>
+    </plurals>
+    <plurals name="N_retweets_abbrev">
+        <item quantity="one"><xliff:g id="count">%s</xliff:g> retweet</item>
+        <item quantity="other"><xliff:g id="count">%s</xliff:g> retweets</item>
+    </plurals>
     <plurals name="N_votes">
         <item quantity="one"><xliff:g id="count">%d</xliff:g> vote</item>
         <item quantity="other"><xliff:g id="count">%d</xliff:g> votes</item>
