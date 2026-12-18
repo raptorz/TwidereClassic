@@ -19,9 +19,15 @@
 
 package org.mariotaku.twidere.fragment
 
+import android.Manifest
+import android.content.Intent
 import android.content.SharedPreferences
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.view.View
 import androidx.core.view.ViewCompat
 import androidx.preference.Preference
@@ -61,6 +67,24 @@ class SettingsDetailsFragment : BasePreferenceFragment(), OnSharedPreferenceChan
         }
         if (resId != 0) {
             addPreferencesFromResource(resId)
+        }
+        findPreference<Preference>("local_network_permission")?.apply {
+            isVisible = Build.VERSION.SDK_INT >= 37
+            setOnPreferenceClickListener {
+                val activity = requireActivity()
+                val permission = Manifest.permission.ACCESS_LOCAL_NETWORK
+                val preferences = preferenceManager.sharedPreferences
+                if (activity.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED ||
+                        (preferences.getBoolean("local_network_permission_requested", false) &&
+                                !shouldShowRequestPermissionRationale(permission))) {
+                    startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            Uri.fromParts("package", activity.packageName, null)))
+                } else {
+                    preferences.edit().putBoolean("local_network_permission_requested", true).apply()
+                    requestPermissions(arrayOf(permission), 701)
+                }
+                true
+            }
         }
     }
 

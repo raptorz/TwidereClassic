@@ -4,6 +4,11 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:title="@string/network">
 
+    <Preference
+        android:key="local_network_permission"
+        android:title="@string/local_network_permission"
+        android:summary="@string/local_network_permission_summary"/>
+
     <SwitchPreferenceCompat
         android:defaultValue="false"
         android:key="media_preload"

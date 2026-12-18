@@ -772,6 +772,8 @@
     <string name="navigation">Navigation</string>
 
     <string name="network">Network</string>
+    <string name="local_network_permission">Local network access</string>
+    <string name="local_network_permission_summary">Required for servers and proxies on your local network.</string>
     <string name="network_diagnostics">Network diagnostics</string>
 
     <string name="new_direct_message">New direct message</string>

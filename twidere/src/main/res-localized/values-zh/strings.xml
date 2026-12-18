@@ -644,6 +644,8 @@
     <string name="name_with_nickname"><xliff:g id="name">%1$s</xliff:g>（<xliff:g id="nickname">%2$s</xliff:g>）</string>
     <string name="navigation">导航</string>
     <string name="network">网络</string>
+    <string name="local_network_permission">访问局域网</string>
+    <string name="local_network_permission_summary">连接局域网中的服务器或代理时需要此权限。</string>
     <string name="network_diagnostics">网络诊断</string>
     <string name="new_direct_message">新私信</string>
     <string name="new_document_api">“新文档” API</string>
