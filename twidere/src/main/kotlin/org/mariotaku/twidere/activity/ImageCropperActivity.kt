@@ -38,6 +38,8 @@ import org.mariotaku.twidere.R
  */
 class ImageCropperActivity : BaseActivity(), CropImageView.OnSetImageUriCompleteListener, CropImageView.OnCropImageCompleteListener {
 
+    override val usesWindowBackgroundStatusBar = true
+
     private lateinit var binding: ActivityCropImageBinding
 
     /**

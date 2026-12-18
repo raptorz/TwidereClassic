@@ -47,6 +47,8 @@ import java.lang.ref.WeakReference
 
 class BrowserSignInActivity : BaseActivity() {
 
+    override val usesWindowBackgroundStatusBar = true
+
     private lateinit var binding: ActivityBrowserSignInBinding
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

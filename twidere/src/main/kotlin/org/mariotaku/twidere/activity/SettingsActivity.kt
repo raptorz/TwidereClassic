@@ -58,6 +58,8 @@ import kotlin.system.exitProcess
 
 class SettingsActivity : BaseActivity(), OnItemClickListener, OnPreferenceStartFragmentCallback {
 
+    override val usesWindowBackgroundStatusBar = true
+
     var shouldRecreate: Boolean = false
     var shouldRestart: Boolean = false
     var shouldTerminate: Boolean = false

@@ -114,6 +114,8 @@ import kotlin.collections.ArrayList
 class SignInActivity : BaseActivity(), OnClickListener, TextWatcher,
         APIEditorDialogFragment.APIEditorCallback {
 
+    override val usesWindowBackgroundStatusBar = true
+
     private lateinit var apiConfig: CustomAPIConfig
     private var apiChangeTimestamp: Long = 0
     private var signInTask: AbstractSignInTask? = null

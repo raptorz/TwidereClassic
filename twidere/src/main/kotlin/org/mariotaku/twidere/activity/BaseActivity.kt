@@ -32,6 +32,7 @@ import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
+import android.view.WindowInsetsController
 import androidx.annotation.StyleRes
 import androidx.appcompat.app.TwilightManagerAccessor
 import androidx.appcompat.view.menu.ActionMenuItemView
@@ -142,6 +143,8 @@ open class BaseActivity : ChameleonActivity(), IBaseActivity<BaseActivity>, IThe
 
     protected val isDialogTheme: Boolean
         get() = ThemeUtils.getBooleanFromAttribute(this, R.attr.isDialogTheme)
+
+    protected open val usesWindowBackgroundStatusBar: Boolean = false
 
     final override val currentThemeBackgroundAlpha by lazy {
         themeBackgroundAlpha
@@ -337,6 +340,16 @@ open class BaseActivity : ChameleonActivity(), IBaseActivity<BaseActivity>, IThe
         }
         actionHelper.dispatchOnPause()
         super.onPause()
+    }
+
+    override fun onPostResume() {
+        super.onPostResume()
+        if (Build.VERSION.SDK_INT >= 35 && usesWindowBackgroundStatusBar && !isDialogTheme) {
+            // The system status bar is transparent when edge-to-edge is enforced.
+            val mask = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+            val appearance = if (ThemeUtils.isLightColor(ThemeUtils.getColorBackground(this))) mask else 0
+            window.insetsController?.setSystemBarsAppearance(appearance, mask)
+        }
     }
 
     override fun notifyControlBarOffsetChanged() {
