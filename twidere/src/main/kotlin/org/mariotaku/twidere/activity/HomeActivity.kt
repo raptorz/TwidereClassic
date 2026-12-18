@@ -19,6 +19,7 @@
 
 package org.mariotaku.twidere.activity
 
+import android.Manifest
 import android.accounts.Account
 import android.accounts.AccountManager
 import android.accounts.OnAccountsUpdateListener
@@ -29,6 +30,7 @@ import android.app.SearchManager
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.SharedPreferences
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import android.content.res.Configuration
@@ -52,6 +54,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.widget.TintTypedArray
 import androidx.core.app.NotificationCompat
+import androidx.core.app.ActivityCompat
 import androidx.core.view.*
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.drawerlayout.widget.DrawerLayoutAccessor
@@ -296,11 +299,13 @@ class HomeActivity : BaseActivity(), OnClickListener, OnPageChangeListener, Supp
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
         // Sync the toggle state after onRestoreInstanceState has occurred.
+        if (!propertiesInitialized) return
         drawerToggle.syncState()
     }
 
     override fun onStart() {
         super.onStart()
+        if (!propertiesInitialized) return
         multiSelectHandler.dispatchOnStart()
         AccountManager.get(this).addOnAccountsUpdatedListenerSafe(accountUpdatedListener, updateImmediately = false)
         bus.register(this)
@@ -311,12 +316,24 @@ class HomeActivity : BaseActivity(), OnClickListener, OnPageChangeListener, Supp
 
     override fun onResume() {
         super.onResume()
+        if (!propertiesInitialized) return
         notifyAccountsChanged()
         invalidateOptionsMenu()
         updateActionsButton()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED &&
+                !preferences.getBoolean(KEY_NOTIFICATION_PERMISSION_REQUESTED, false)) {
+            preferences.edit().putBoolean(KEY_NOTIFICATION_PERMISSION_REQUESTED, true).apply()
+            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                    REQUEST_NOTIFICATION_PERMISSION)
+        }
     }
 
     override fun onStop() {
+        if (!propertiesInitialized) {
+            super.onStop()
+            return
+        }
         multiSelectHandler.dispatchOnStop()
         readStateManager.unregisterOnSharedPreferenceChangeListener(readStateChangeListener)
         bus.unregister(this)
@@ -337,6 +354,7 @@ class HomeActivity : BaseActivity(), OnClickListener, OnPageChangeListener, Supp
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
+        if (!propertiesInitialized) return
         // Pass any configuration change to the binding.drawer toggle
         drawerToggle.onConfigurationChanged(newConfig)
     }
@@ -1107,6 +1125,8 @@ class HomeActivity : BaseActivity(), OnClickListener, OnPageChangeListener, Supp
     }
 
     companion object {
+        private const val REQUEST_NOTIFICATION_PERMISSION = 601
+        private const val KEY_NOTIFICATION_PERMISSION_REQUESTED = "notification_permission_requested"
         private val HOME_AS_UP_ATTRS = intArrayOf(android.R.attr.homeAsUpIndicator)
     }
 
