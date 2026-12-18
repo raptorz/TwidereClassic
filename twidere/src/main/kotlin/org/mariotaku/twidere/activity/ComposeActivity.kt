@@ -382,16 +382,19 @@ class ComposeActivity : BaseActivity(), OnMenuItemClickListener, OnClickListener
     override fun onStop() {
         saveAccountSelection()
         saveVisibility()
-        try {
-            locationListener?.let {
-                locationManager.removeUpdates(it)
-                locationListener = null
-            }
-        } catch (ignore: SecurityException) {
-            // That should not happen
-        }
-
+        stopLocationUpdates()
         super.onStop()
+    }
+
+    @SuppressLint("MissingPermission") // Permission can be revoked while the listener is active.
+    private fun stopLocationUpdates() {
+        val listener = locationListener ?: return
+        locationListener = null
+        try {
+            locationManager.removeUpdates(listener)
+        } catch (ignore: SecurityException) {
+            // Location permission was revoked.
+        }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -719,6 +722,7 @@ class ComposeActivity : BaseActivity(), OnMenuItemClickListener, OnClickListener
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         when (requestCode) {
             REQUEST_ATTACH_LOCATION_PERMISSION -> {
                 if (checkAnySelfPermissionsGranted(AndroidPermission.ACCESS_FINE_LOCATION, AndroidPermission.ACCESS_COARSE_LOCATION)) {
@@ -772,16 +776,8 @@ class ComposeActivity : BaseActivity(), OnMenuItemClickListener, OnClickListener
         }
         if (attachLocationChecked) {
             requestOrUpdateLocation()
-        } else if (locationListener != null) {
-            try {
-                locationListener?.let {
-                    locationManager.removeUpdates(it)
-                    locationListener = null
-                }
-            } catch (e: SecurityException) {
-                //Ignore
-            }
-
+        } else {
+            stopLocationUpdates()
         }
         updateLocationState()
         setMenu()
