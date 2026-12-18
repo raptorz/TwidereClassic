@@ -591,7 +591,8 @@ public class ParcelableStatus implements Parcelable, Comparable<ParcelableStatus
             FilterFlags.QUOTE_NOT_AVAILABLE,
             FilterFlags.BLOCKING_USER,
             FilterFlags.BLOCKED_BY_USER,
-            FilterFlags.POSSIBLY_SENSITIVE
+            FilterFlags.POSSIBLY_SENSITIVE,
+            FilterFlags.HAS_MEDIA
     }, flag = true)
     @Retention(RetentionPolicy.SOURCE)
     public @interface FilterFlags {
