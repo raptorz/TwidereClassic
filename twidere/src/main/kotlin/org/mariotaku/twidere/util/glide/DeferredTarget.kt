@@ -30,7 +30,7 @@ import nl.komponents.kovenant.deferred
  * Created by mariotaku on 2017/3/21.
  */
 
-class DeferredTarget<R>(private val deferredInstance: Deferred<R, Exception> = deferred()) : CustomTarget<R>() {
+class DeferredTarget<R : Any>(private val deferredInstance: Deferred<R, Exception> = deferred()) : CustomTarget<R>() {
 
     val promise: Promise<R, Exception> get() = deferredInstance.promise
 
