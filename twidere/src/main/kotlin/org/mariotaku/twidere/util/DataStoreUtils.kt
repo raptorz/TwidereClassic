@@ -767,7 +767,7 @@ object DataStoreUtils {
             cur.moveToFirst()
             val colIdx = creator.newIndex(cur)
             while (!cur.isAfterLast) {
-                val keyString = cur.getString(cur.getColumnIndex(keyField))
+                val keyString = cur.getString(cur.getColumnIndexOrThrow(keyField))
                 if (keyString != null) {
                     val accountKey = UserKey.valueOf(keyString)
                     val arrayIdx = keys.indexOfFirst {
