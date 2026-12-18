@@ -48,6 +48,24 @@ The F-Droid variant builds without Google services configuration. The media view
 modules are included in `media-viewer/` from MediaViewerLibrary revision
 `e875fbf008979eebb84cb648297810f9e199a8ff`.
 
+## GitHub Releases
+
+The Android release workflow in `.github/workflows/android-release.yml` can be
+run manually from Actions to build an unsigned F-Droid release APK. Pushing a
+version tag matching `projectVersionName` in `build.gradle` (such as `4.1.13`)
+also signs the APK and publishes it with its SHA-256 checksum on GitHub Releases.
+
+Before pushing a release tag, configure these repository Actions secrets.
+
+* `ANDROID_SIGNING_KEYSTORE_BASE64` — the release keystore encoded with Base64
+  (for example, `base64 -w0 release.jks` on Linux).
+* `ANDROID_SIGNING_STORE_PASSWORD` — keystore password.
+* `ANDROID_SIGNING_KEY_ALIAS` — signing key alias.
+* `ANDROID_SIGNING_KEY_PASSWORD` — signing key password.
+
+Reuse the signing key of the previous GitHub releases so existing installations
+can be updated. Keep the keystore and passwords outside version control.
+
 ---
 
 ## Credits

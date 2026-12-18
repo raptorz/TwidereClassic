@@ -1,0 +1,103 @@
+name: Android release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+      - name: Install Android SDK packages
+        run: sdkmanager --install 'platforms;android-37.0' 'build-tools;36.0.0'
+      - name: Build release APK
+        run: ./gradlew :twidere:assembleFdroidRelease --no-daemon --max-workers=2
+      - name: Check release version and alignment
+        shell: bash
+        run: |
+          apk=twidere/build/outputs/apk/fdroid/release/twidere-fdroid-release-unsigned.apk
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          test -f "$apk"
+          "$tools/zipalign" -c -P 16 4 "$apk"
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            version=$(python3 -c 'import json; print(json.load(open("twidere/build/outputs/apk/fdroid/release/output-metadata.json"))["elements"][0]["versionName"])')
+            if [[ "${GITHUB_REF_NAME#v}" != "$version" ]]; then
+              echo "Version tag must match APK versionName ($version)." >&2
+              exit 1
+            fi
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: twidere-fdroid-release-unsigned
+          path: twidere/build/outputs/apk/fdroid/release/twidere-fdroid-release-unsigned.apk
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android build tools
+        run: sdkmanager --install 'build-tools;36.0.0'
+      - uses: actions/download-artifact@v8
+        with:
+          name: twidere-fdroid-release-unsigned
+      - name: Sign and verify APK
+        shell: bash
+        env:
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.ANDROID_SIGNING_KEYSTORE_BASE64 }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.ANDROID_SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.ANDROID_SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.ANDROID_SIGNING_KEY_PASSWORD }}
+        run: |
+          : "${SIGNING_KEYSTORE_BASE64:?Missing ANDROID_SIGNING_KEYSTORE_BASE64}"
+          : "${SIGNING_STORE_PASSWORD:?Missing ANDROID_SIGNING_STORE_PASSWORD}"
+          : "${SIGNING_KEY_ALIAS:?Missing ANDROID_SIGNING_KEY_ALIAS}"
+          : "${SIGNING_KEY_PASSWORD:?Missing ANDROID_SIGNING_KEY_PASSWORD}"
+          umask 077
+          keystore=$(mktemp "$RUNNER_TEMP/twidere-signing.XXXXXX")
+          trap 'rm -f "$keystore"' EXIT
+          printf '%s' "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          apk="twidere-fdroid-${GITHUB_REF_NAME#v}.apk"
+          "$tools/apksigner" sign --ks "$keystore" \
+            --ks-key-alias "$SIGNING_KEY_ALIAS" \
+            --ks-pass env:SIGNING_STORE_PASSWORD --key-pass env:SIGNING_KEY_PASSWORD \
+            --out "$apk" twidere-fdroid-release-unsigned.apk
+          "$tools/apksigner" verify --verbose --print-certs "$apk"
+          "$tools/zipalign" -c -P 16 4 "$apk"
+          sha256sum "$apk" > "$apk.sha256"
+      - name: Publish GitHub release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          apk="twidere-fdroid-${GITHUB_REF_NAME#v}.apk"
+          gh release create "$GITHUB_REF_NAME" "$apk" "$apk.sha256" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
