@@ -80,7 +80,7 @@ abstract class SaveFileTask(
         val mimeType: String?
 
         val fileExtension: String? get() {
-            val typeLowered = mimeType?.toLowerCase(Locale.US) ?: return null
+            val typeLowered = mimeType?.lowercase(Locale.US) ?: return null
             return when (typeLowered) {
             // Hack for fanfou image type
                 "image/jpg" -> "jpg"

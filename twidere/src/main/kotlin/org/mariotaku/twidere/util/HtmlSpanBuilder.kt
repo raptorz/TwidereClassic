@@ -115,7 +115,7 @@ object HtmlSpanBuilder {
     data class TagInfo(val start: Int, val name: String, val attributes: Map<String, String>?,
             val parent: TagInfo? = null) {
 
-        val nameLower = name.toLowerCase(Locale.US)
+        val nameLower = name.lowercase(Locale.US)
 
         fun getAttribute(attr: String): String? {
             return attributes?.get(attr)

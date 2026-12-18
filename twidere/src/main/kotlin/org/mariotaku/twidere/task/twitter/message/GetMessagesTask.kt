@@ -411,7 +411,7 @@ class GetMessagesTask(
                 }.values.map {
                     it.toParcelable(account, profileImageSize = profileImageSize)
                 }
-                val conversationType = when (v.type?.toUpperCase(Locale.US)) {
+                val conversationType = when (v.type?.uppercase(Locale.US)) {
                     DMResponse.Conversation.Type.ONE_TO_ONE -> ConversationType.ONE_TO_ONE
                     DMResponse.Conversation.Type.GROUP_DM -> ConversationType.GROUP
                     else -> ConversationType.ONE_TO_ONE

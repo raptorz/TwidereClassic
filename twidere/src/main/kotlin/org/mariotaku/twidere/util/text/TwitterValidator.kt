@@ -55,7 +55,7 @@ object TwitterValidator : Validator() {
 
         for (urlEntity in extractor.extractURLsWithIndices(normalized)) {
             length += urlEntity.start - urlEntity.end
-            length += if (urlEntity.value.toLowerCase(Locale.ROOT).startsWith("https://")) shortUrlLengthHttps else shortUrlLength
+            length += if (urlEntity.value.lowercase(Locale.ROOT).startsWith("https://")) shortUrlLengthHttps else shortUrlLength
         }
 
         return length
