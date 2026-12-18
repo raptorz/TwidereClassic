@@ -186,16 +186,16 @@ class PremiumDashboardActivity : BaseActivity() {
     abstract class BaseItemViewController : ContainerView.ViewController() {
 
         @Inject
-        protected lateinit var extraFeaturesService: ExtraFeaturesService
+        internal lateinit var extraFeaturesService: ExtraFeaturesService
 
         @Inject
-        protected lateinit var preferences: SharedPreferences
+        internal lateinit var preferences: SharedPreferences
 
         @Inject
-        protected lateinit var scheduleProviderFactory: StatusScheduleProvider.Factory
+        internal lateinit var scheduleProviderFactory: StatusScheduleProvider.Factory
 
         @Inject
-        protected lateinit var promotionService: PromotionService
+        internal lateinit var promotionService: PromotionService
 
         var position: Int = RecyclerView.NO_POSITION
             internal set

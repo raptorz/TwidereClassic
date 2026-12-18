@@ -185,7 +185,7 @@ ext {
     libVersions = [
             Kovenant          : '3.3.0',
             Mime4J            : '0.7.2',
-            Dagger            : '2.40.5',
+            Dagger            : '2.61',
             Exoplayer         : '2.13.2',
             Glide             : '4.11.0',
             Stetho            : '1.5.1',

@@ -17,11 +17,11 @@ import javax.inject.Inject
 
 abstract class SyncTaskRunner(val context: Context) {
     @Inject
-    protected lateinit var userColorNameManager: UserColorNameManager
+    internal lateinit var userColorNameManager: UserColorNameManager
     @Inject
-    protected lateinit var bus: Bus
+    internal lateinit var bus: Bus
     @Inject
-    protected lateinit var syncPreferences: SyncPreferences
+    internal lateinit var syncPreferences: SyncPreferences
 
     init {
         @Suppress("LeakingThis")
