@@ -213,26 +213,25 @@ class AccountsManagerFragment : BaseFragment(), LoaderManager.LoaderCallbacks<Li
     class AccountDeletionDialogFragment : BaseDialogFragment(), DialogInterface.OnClickListener {
 
         override fun onClick(dialog: DialogInterface, which: Int) {
-            val account: Account = arguments?.getParcelable(EXTRA_ACCOUNT)!!
-            val resolver = context?.contentResolver
+            val account: Account = arguments?.getParcelable(EXTRA_ACCOUNT) ?: return
+            val context = context ?: return
+            val resolver = context.contentResolver
             val am = AccountManager.get(context)
             when (which) {
                 DialogInterface.BUTTON_POSITIVE -> {
                     val accountKey = account.getAccountKey(am)
-                    resolver?.deleteAccountData(accountKey)
-                    context?.let {
-                        AccountPreferences.getSharedPreferencesForAccount(it, accountKey).edit()
-                                .clear().apply()
-                    }
+                    resolver.deleteAccountData(accountKey)
+                    AccountPreferences.getSharedPreferencesForAccount(context, accountKey).edit()
+                            .clear().apply()
                     am.removeAccountSupport(account)
 
                     // Check if all accounts have been deleted
-                    if (!DataStoreUtils.hasAccount(context!!)) {
+                    if (!DataStoreUtils.hasAccount(context)) {
                         // Redirect to sign-in page
                         val signInIntent = Intent(INTENT_ACTION_TWITTER_LOGIN)
-                        signInIntent.setClass(context!!, SignInActivity::class.java)
+                        signInIntent.setClass(context, SignInActivity::class.java)
                         signInIntent.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK
-                        context!!.startActivity(signInIntent)
+                        context.startActivity(signInIntent)
                         activity?.finish()
                     }
                 }
