@@ -16,9 +16,9 @@
             android:key="manage_filter_subscriptions"
             android:title="@string/preference_title_filter_manage_subscriptions">
             <intent
-                android:data="twidere://filters/subscriptions"
+                android:data="twidereclassic://filters/subscriptions"
                 android:targetClass="org.mariotaku.twidere.activity.LinkHandlerActivity"
-                android:targetPackage="org.mariotaku.twidere"/>
+                android:targetPackage="com.github.raptorz.twidereclassic"/>
         </Preference>
     </org.mariotaku.twidere.preference.TintedPreferenceCategory>
 </PreferenceScreen>

@@ -1,7 +1,7 @@
 {
   "account": {
     "name": "TwidereTest@twitter.com",
-    "type": "org.mariotaku.twidere.account"
+    "type": "com.github.raptorz.twidereclassic.account"
   },
   "activated": false,
   "color": "#F44336",

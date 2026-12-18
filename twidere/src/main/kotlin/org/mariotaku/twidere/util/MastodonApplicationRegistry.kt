@@ -63,7 +63,7 @@ class MastodonApplicationRegistry(private val context: Context) {
         val endpoint = Endpoint("https://$host/api/")
         val mastodon = newMicroBlogInstance(context, endpoint, EmptyAuthorization(),
                 AccountType.MASTODON, Mastodon::class.java)
-        val registered = mastodon.registerApplication("Twidere for Android", MASTODON_CALLBACK_URL,
+        val registered = mastodon.registerApplication("TwidereClassic", MASTODON_CALLBACK_URL,
                 scopes, TWIDERE_PROJECT_URL)
         this[host] = registered
         return registered

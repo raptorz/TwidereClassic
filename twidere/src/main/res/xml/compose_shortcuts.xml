@@ -10,9 +10,9 @@
         android:shortcutLongLabel="@string/action_compose"
         android:shortcutShortLabel="@string/action_compose">
         <intent
-            android:action="org.mariotaku.twidere.COMPOSE"
+            android:action="com.github.raptorz.twidereclassic.COMPOSE"
             android:targetClass="org.mariotaku.twidere.activity.ComposeActivity"
-            android:targetPackage="org.mariotaku.twidere"/>
+            android:targetPackage="com.github.raptorz.twidereclassic"/>
     </shortcut>
     <shortcut
         android:enabled="true"
@@ -21,9 +21,9 @@
         android:shortcutLongLabel="@string/action_take_photo"
         android:shortcutShortLabel="@string/action_take_photo">
         <intent
-            android:action="org.mariotaku.twidere.COMPOSE_TAKE_PHOTO"
+            android:action="com.github.raptorz.twidereclassic.COMPOSE_TAKE_PHOTO"
             android:targetClass="org.mariotaku.twidere.activity.ComposeActivity"
-            android:targetPackage="org.mariotaku.twidere"/>
+            android:targetPackage="com.github.raptorz.twidereclassic"/>
     </shortcut>
     <!-- Specify more shortcuts here. -->
 </shortcuts>

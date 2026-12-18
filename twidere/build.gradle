@@ -50,7 +50,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "org.mariotaku.twidere"
+        applicationId "com.github.raptorz.twidereclassic"
         minSdkVersion globalMinSdkVersion
         targetSdkVersion globalTargetSdkVersion
         versionCode projectVersionCode

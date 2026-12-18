@@ -20,7 +20,7 @@ package org.mariotaku.twidere.constant;
 
 public interface IntentConstants {
 
-    String INTENT_PACKAGE_PREFIX = "org.mariotaku.twidere.";
+    String INTENT_PACKAGE_PREFIX = "com.github.raptorz.twidereclassic.";
 
     String INTENT_ACTION_HOME = INTENT_PACKAGE_PREFIX + "HOME";
     String INTENT_ACTION_COMPOSE = INTENT_PACKAGE_PREFIX + "COMPOSE";

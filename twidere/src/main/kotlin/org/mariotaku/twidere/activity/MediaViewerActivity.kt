@@ -506,7 +506,7 @@ class MediaViewerActivity : BaseActivity(), IMediaViewerActivity, MediaSwipeClos
                 }
             }
         }
-        val saveDir = File(pubDir, "Twidere")
+        val saveDir = File(pubDir, "TwidereClassic")
         val task = SaveMediaToGalleryTask(this, fileInfo, saveDir)
         task.execute()
     }

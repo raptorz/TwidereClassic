@@ -76,37 +76,37 @@
     <!-- Used for account sync -->
     <uses-permission android:name="android.permission.READ_SYNC_SETTINGS"/>
     <uses-permission android:name="android.permission.WRITE_SYNC_SETTINGS"/>
-    <uses-permission android:name="org.mariotaku.twidere.permission.SHORTEN_STATUS"/>
-    <uses-permission android:name="org.mariotaku.twidere.permission.UPLOAD_MEDIA"/>
-    <uses-permission android:name="org.mariotaku.twidere.permission.SYNC_TIMELINE"/>
-    <uses-permission android:name="org.mariotaku.twidere.permission.ACCESS_DATABASE"/>
+    <uses-permission android:name="com.github.raptorz.twidereclassic.permission.SHORTEN_STATUS"/>
+    <uses-permission android:name="com.github.raptorz.twidereclassic.permission.UPLOAD_MEDIA"/>
+    <uses-permission android:name="com.github.raptorz.twidereclassic.permission.SYNC_TIMELINE"/>
+    <uses-permission android:name="com.github.raptorz.twidereclassic.permission.ACCESS_DATABASE"/>
     <uses-permission
         android:name="android.permission.READ_PHONE_STATE"
         tools:node="remove"/>
 
     <permission-group
-        android:name="org.mariotaku.twidere.permission.PERMISSION_GROUP"
+        android:name="com.github.raptorz.twidereclassic.permission.PERMISSION_GROUP"
         android:label="@string/app_name"/>
 
     <permission
-        android:name="org.mariotaku.twidere.permission.ACCESS_DATABASE"
-        android:permissionGroup="org.mariotaku.twidere.permission.PERMISSION_GROUP"
+        android:name="com.github.raptorz.twidereclassic.permission.ACCESS_DATABASE"
+        android:permissionGroup="com.github.raptorz.twidereclassic.permission.PERMISSION_GROUP"
         android:protectionLevel="signature"/>
     <permission
-        android:name="org.mariotaku.twidere.permission.SHORTEN_STATUS"
+        android:name="com.github.raptorz.twidereclassic.permission.SHORTEN_STATUS"
         android:description="@string/permission_description_shorten_status"
         android:label="@string/permission_label_shorten_status"
-        android:permissionGroup="org.mariotaku.twidere.permission.PERMISSION_GROUP"/>
+        android:permissionGroup="com.github.raptorz.twidereclassic.permission.PERMISSION_GROUP"/>
     <permission
-        android:name="org.mariotaku.twidere.permission.UPLOAD_MEDIA"
+        android:name="com.github.raptorz.twidereclassic.permission.UPLOAD_MEDIA"
         android:description="@string/permission_description_upload_media"
         android:label="@string/permission_label_upload_media"
-        android:permissionGroup="org.mariotaku.twidere.permission.PERMISSION_GROUP"/>
+        android:permissionGroup="com.github.raptorz.twidereclassic.permission.PERMISSION_GROUP"/>
     <permission
-        android:name="org.mariotaku.twidere.permission.SYNC_TIMELINE"
+        android:name="com.github.raptorz.twidereclassic.permission.SYNC_TIMELINE"
         android:description="@string/permission_description_sync_timeline"
         android:label="@string/permission_label_sync_timeline"
-        android:permissionGroup="org.mariotaku.twidere.permission.PERMISSION_GROUP"/>
+        android:permissionGroup="com.github.raptorz.twidereclassic.permission.PERMISSION_GROUP"/>
 
     <application
         android:name=".app.TwidereApplication"
@@ -208,7 +208,7 @@
             android:theme="@style/Theme.Twidere.NoActionBar"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
-                <action android:name="org.mariotaku.twidere.HOME"/>
+                <action android:name="com.github.raptorz.twidereclassic.HOME"/>
 
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
@@ -236,14 +236,14 @@
             android:windowSoftInputMode="adjustResize">
             <intent-filter android:label="@string/title_compose">
                 <action android:name="android.intent.action.MAIN"/>
-                <action android:name="org.mariotaku.twidere.COMPOSE"/>
-                <action android:name="org.mariotaku.twidere.COMPOSE_TAKE_PHOTO"/>
-                <action android:name="org.mariotaku.twidere.COMPOSE_PICK_IMAGE"/>
-                <action android:name="org.mariotaku.twidere.REPLY"/>
-                <action android:name="org.mariotaku.twidere.QUOTE"/>
-                <action android:name="org.mariotaku.twidere.EDIT_DRAFT"/>
-                <action android:name="org.mariotaku.twidere.MENTION"/>
-                <action android:name="org.mariotaku.twidere.REPLY_MULTIPLE"/>
+                <action android:name="com.github.raptorz.twidereclassic.COMPOSE"/>
+                <action android:name="com.github.raptorz.twidereclassic.COMPOSE_TAKE_PHOTO"/>
+                <action android:name="com.github.raptorz.twidereclassic.COMPOSE_PICK_IMAGE"/>
+                <action android:name="com.github.raptorz.twidereclassic.REPLY"/>
+                <action android:name="com.github.raptorz.twidereclassic.QUOTE"/>
+                <action android:name="com.github.raptorz.twidereclassic.EDIT_DRAFT"/>
+                <action android:name="com.github.raptorz.twidereclassic.MENTION"/>
+                <action android:name="com.github.raptorz.twidereclassic.REPLY_MULTIPLE"/>
 
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
@@ -276,7 +276,7 @@
             android:theme="@style/Theme.Twidere.QuickSearchBar"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
-                <action android:name="org.mariotaku.twidere.GLOBAL_SEARCH"/>
+                <action android:name="com.github.raptorz.twidereclassic.GLOBAL_SEARCH"/>
 
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
@@ -288,7 +288,7 @@
             android:theme="@style/Theme.Twidere"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
-                <action android:name="org.mariotaku.twidere.TWITTER_LOGIN"/>
+                <action android:name="com.github.raptorz.twidereclassic.TWITTER_LOGIN"/>
 
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
@@ -300,7 +300,7 @@
             android:theme="@style/Theme.Twidere"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
-                <action android:name="org.mariotaku.twidere.TWITTER_BROWSER_LOGIN"/>
+                <action android:name="com.github.raptorz.twidereclassic.TWITTER_BROWSER_LOGIN"/>
 
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
@@ -312,7 +312,7 @@
 
                 <data
                     android:scheme="https"
-                    android:host="org.mariotaku.twidere"
+                    android:host="com.github.raptorz.twidereclassic"
                     android:pathPrefix="/auth/callback/mastodon"/>
             </intent-filter>
             <intent-filter>
@@ -323,7 +323,7 @@
 
                 <data
                     android:scheme="https"
-                    android:host="org.mariotaku.twidere"
+                    android:host="com.github.raptorz.twidereclassic"
                     android:pathPrefix="/auth/callback/github"/>
             </intent-filter>
         </activity>
@@ -341,11 +341,11 @@
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
-                <action android:name="org.mariotaku.twidere.SETTINGS"/>
-                <action android:name="org.mariotaku.twidere.VIEW"/>
+                <action android:name="com.github.raptorz.twidereclassic.SETTINGS"/>
+                <action android:name="com.github.raptorz.twidereclassic.VIEW"/>
 
                 <category android:name="android.intent.category.DEFAULT"/>
-                <data android:scheme="twidere.settings"/>
+                <data android:scheme="twidereclassic.settings"/>
             </intent-filter>
 
             <meta-data
@@ -358,7 +358,7 @@
             android:label="@string/select_account"
             android:theme="@style/Theme.Twidere.Dialog">
             <intent-filter>
-                <action android:name="org.mariotaku.twidere.SELECT_ACCOUNT"/>
+                <action android:name="com.github.raptorz.twidereclassic.SELECT_ACCOUNT"/>
 
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
@@ -383,7 +383,7 @@
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <category android:name="android.intent.category.DEFAULT"/>
 
-                <data android:scheme="twidere"/>
+                <data android:scheme="twidereclassic"/>
             </intent-filter>
         </activity>
         <activity
@@ -398,7 +398,7 @@
                 android:value=".activity.HomeActivity"/>
 
             <intent-filter>
-                <action android:name="org.mariotaku.twidere.VIEW_MEDIA"/>
+                <action android:name="com.github.raptorz.twidereclassic.VIEW_MEDIA"/>
 
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
@@ -415,8 +415,8 @@
             android:theme="@style/Theme.Twidere.NoDisplay"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
-                <action android:name="org.mariotaku.twidere.PICK_FILE"/>
-                <action android:name="org.mariotaku.twidere.PICK_DIRECTORY"/>
+                <action android:name="com.github.raptorz.twidereclassic.PICK_FILE"/>
+                <action android:name="com.github.raptorz.twidereclassic.PICK_DIRECTORY"/>
 
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
@@ -428,8 +428,8 @@
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
-                <action android:name="org.mariotaku.twidere.PICK_IMAGE"/>
-                <action android:name="org.mariotaku.twidere.TAKE_PHOTO"/>
+                <action android:name="com.github.raptorz.twidereclassic.PICK_IMAGE"/>
+                <action android:name="com.github.raptorz.twidereclassic.TAKE_PHOTO"/>
 
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
@@ -512,7 +512,7 @@
             android:label="@string/permissions_request"
             android:theme="@style/Theme.Twidere.Dialog">
             <intent-filter>
-                <action android:name="org.mariotaku.twidere.REQUEST_PERMISSIONS"/>
+                <action android:name="com.github.raptorz.twidereclassic.REQUEST_PERMISSIONS"/>
 
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
@@ -524,7 +524,7 @@
             android:theme="@style/Theme.Twidere.Dialog"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
-                <action android:name="org.mariotaku.twidere.SELECT_USER"/>
+                <action android:name="com.github.raptorz.twidereclassic.SELECT_USER"/>
 
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
@@ -536,7 +536,7 @@
             android:theme="@style/Theme.Twidere.Dialog"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
-                <action android:name="org.mariotaku.twidere.SELECT_USER_LIST"/>
+                <action android:name="com.github.raptorz.twidereclassic.SELECT_USER_LIST"/>
 
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
@@ -661,7 +661,7 @@
             android:label="@string/action_refresh_launch_presentations"
             android:theme="@style/Theme.Twidere.NoDisplay">
             <intent-filter>
-                <action android:name="org.mariotaku.twidere.HIDDEN_SETTINGS_ENTRY"/>
+                <action android:name="com.github.raptorz.twidereclassic.HIDDEN_SETTINGS_ENTRY"/>
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
         </activity>
@@ -737,26 +737,26 @@
 
         <provider
             android:name=".provider.TwidereDataProvider"
-            android:authorities="twidere"
+            android:authorities="com.github.raptorz.twidereclassic.provider"
             android:exported="true"
             android:label="@string/label_data_provider"
-            android:permission="org.mariotaku.twidere.permission.ACCESS_DATABASE"/>
+            android:permission="com.github.raptorz.twidereclassic.permission.ACCESS_DATABASE"/>
         <provider
             android:name=".provider.RecentSearchProvider"
-            android:authorities="org.mariotaku.twidere.provider.SearchRecentSuggestions"
+            android:authorities="com.github.raptorz.twidereclassic.provider.SearchRecentSuggestions"
             tools:ignore="ExportedContentProvider"/>
         <provider
             android:name=".provider.CacheProvider"
-            android:authorities="twidere.cache"
+            android:authorities="com.github.raptorz.twidereclassic.cache"
             android:exported="false"/>
         <provider
             android:name=".provider.ShareProvider"
-            android:authorities="twidere.share"
+            android:authorities="com.github.raptorz.twidereclassic.share"
             android:grantUriPermissions="true"
             android:exported="false"/>
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="org.mariotaku.twidere.pncfileprovider"
+            android:authorities="com.github.raptorz.twidereclassic.pncfileprovider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data
@@ -768,7 +768,7 @@
             android:name=".receiver.NotificationReceiver"
             android:exported="false">
             <intent-filter>
-                <action android:name="org.mariotaku.twidere.NOTIFICATION_DELETED"/>
+                <action android:name="com.github.raptorz.twidereclassic.NOTIFICATION_DELETED"/>
             </intent-filter>
         </receiver>
         <receiver

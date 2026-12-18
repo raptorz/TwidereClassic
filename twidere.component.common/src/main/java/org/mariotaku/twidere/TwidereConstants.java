@@ -31,13 +31,13 @@ import org.mariotaku.twidere.constant.SharedPreferenceConstants;
  */
 public interface TwidereConstants extends SharedPreferenceConstants, IntentConstants, CompatibilityConstants {
 
-    String TWIDERE_APP_NAME = "Twidere";
-    String TWIDERE_PROJECT_URL = "https://github.com/TwidereProject/";
+    String TWIDERE_APP_NAME = "TwidereClassic";
+    String TWIDERE_PROJECT_URL = "https://github.com/raptorz/TwidereClassic";
     String TWIDERE_PROJECT_EMAIL = "twidere.project@gmail.com";
-    String TWIDERE_PACKAGE_NAME = "org.mariotaku.twidere";
+    String TWIDERE_PACKAGE_NAME = "com.github.raptorz.twidereclassic";
 
-    String ACCOUNT_TYPE = "org.mariotaku.twidere.account";
-    String ACCOUNT_AUTH_TOKEN_TYPE = "org.mariotaku.twidere.account.token";
+    String ACCOUNT_TYPE = TWIDERE_PACKAGE_NAME + ".account";
+    String ACCOUNT_AUTH_TOKEN_TYPE = ACCOUNT_TYPE + ".token";
     String ACCOUNT_USER_DATA_KEY = "key";
     String ACCOUNT_USER_DATA_TYPE = "type";
     String ACCOUNT_USER_DATA_CREDS_TYPE = "creds_type";
@@ -72,8 +72,8 @@ public interface TwidereConstants extends SharedPreferenceConstants, IntentConst
     String SCHEME_HTTP = "http";
     String SCHEME_HTTPS = "https";
     String SCHEME_CONTENT = ContentResolver.SCHEME_CONTENT;
-    String SCHEME_TWIDERE = "twidere";
-    String SCHEME_TWIDERE_SETTINGS = "twidere.settings";
+    String SCHEME_TWIDERE = "twidereclassic";
+    String SCHEME_TWIDERE_SETTINGS = SCHEME_TWIDERE + ".settings";
     String SCHEME_DATA = "data";
 
     String PROTOCOL_HTTP = SCHEME_HTTP + "://";
@@ -81,8 +81,8 @@ public interface TwidereConstants extends SharedPreferenceConstants, IntentConst
     String PROTOCOL_CONTENT = SCHEME_CONTENT + "://";
     String PROTOCOL_TWIDERE = SCHEME_TWIDERE + "://";
 
-    String AUTHORITY_TWIDERE_SHARE = "twidere.share";
-    String AUTHORITY_TWIDERE_CACHE = "twidere.cache";
+    String AUTHORITY_TWIDERE_SHARE = TWIDERE_PACKAGE_NAME + ".share";
+    String AUTHORITY_TWIDERE_CACHE = TWIDERE_PACKAGE_NAME + ".cache";
 
     String AUTHORITY_USER = "user";
     String AUTHORITY_ITEMS = "items";
@@ -172,9 +172,9 @@ public interface TwidereConstants extends SharedPreferenceConstants, IntentConst
     String DEFAULT_PROTOCOL = PROTOCOL_HTTPS;
 
     String OAUTH_CALLBACK_OOB = "oob";
-    String OAUTH_CALLBACK_URL = PROTOCOL_TWIDERE + "com.twitter.oauth/";
-    String MASTODON_CALLBACK_URL = "https://org.mariotaku.twidere/auth/callback/mastodon";
-    String GITHUB_CALLBACK_URL = "https://org.mariotaku.twidere/auth/callback/github";
+    String OAUTH_CALLBACK_URL = "twidere://com.twitter.oauth/";
+    String MASTODON_CALLBACK_URL = "https://com.github.raptorz.twidereclassic/auth/callback/mastodon";
+    String GITHUB_CALLBACK_URL = "https://com.github.raptorz.twidereclassic/auth/callback/github";
 
     int REQUEST_TAKE_PHOTO = 1;
     int REQUEST_PICK_MEDIA = 2;

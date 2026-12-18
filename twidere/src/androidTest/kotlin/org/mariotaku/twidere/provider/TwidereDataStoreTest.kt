@@ -17,7 +17,7 @@ class TwidereDataStoreTest {
     fun testBaseUris() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val resolver = context.contentResolver
-        Assert.assertEquals(TwidereDataStore.BASE_CONTENT_URI, Uri.parse("content://twidere"))
+        Assert.assertEquals(TwidereDataStore.BASE_CONTENT_URI, Uri.parse("content://com.github.raptorz.twidereclassic.provider"))
         Assert.assertNull(resolver.query(TwidereDataStore.CONTENT_URI_NULL, null, null, null, null))
         Assert.assertNotNull(resolver.query(TwidereDataStore.CONTENT_URI_EMPTY, null, null, null, null))
     }
