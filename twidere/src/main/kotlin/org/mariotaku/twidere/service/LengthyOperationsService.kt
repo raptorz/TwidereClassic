@@ -80,8 +80,11 @@ import kotlin.math.min
 class LengthyOperationsService : BaseIntentService("lengthy_operations") {
 
     private val handler: Handler by lazy { Handler(Looper.getMainLooper()) }
+    private var timedOut = false
 
+    @Synchronized
     private fun startForegroundCompat(id: Int, notification: Notification) {
+        if (timedOut) return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             startForeground(id, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
         } else {
@@ -92,6 +95,13 @@ class LengthyOperationsService : BaseIntentService("lengthy_operations") {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         super.onStartCommand(intent, flags, startId)
         return Service.START_STICKY
+    }
+
+    @Synchronized
+    override fun onTimeout(startId: Int, fgsType: Int) {
+        timedOut = true
+        stopForeground(STOP_FOREGROUND_REMOVE)
+        stopSelf()
     }
 
     override fun onHandleIntent(intent: Intent?) {
