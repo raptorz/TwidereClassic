@@ -272,8 +272,8 @@ class NetworkDiagnosticsFragment : BaseFragment() {
 
         override fun onPostExecute(u: Unit) {
             val fragment = fragmentRef.get() ?: return
-            logPrintln()
-            logPrintln(("Done. You can send this log to me, and I'll contact you to solve related issue."))
+            fragment.appendMessage(LogText("\n"))
+            fragment.appendMessage(LogText("Done. You can send this log to me, and I'll contact you to solve related issue.\n"))
             fragment.logReady()
         }
 
