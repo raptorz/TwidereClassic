@@ -43,6 +43,12 @@ android {
         resValues true
     }
 
+    // F-Droid rejects the encrypted dependency information signing block.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
     defaultConfig {
         applicationId "org.mariotaku.twidere"
         minSdkVersion globalMinSdkVersion
