@@ -84,8 +84,8 @@
     <string name="api_url_format">API URL-formaat</string>
     <string name="app_description">Je eigen Twitter-app</string>
     <!-- App name, normally you don't need to translate this. -->
-    <string name="app_name">Twidere</string>
-    <string name="app_restart_confirm">Twidere zal opnieuw opstarten om instellingen toe te passen.</string>
+    <string name="app_name">TwidereClassic</string>
+    <string name="app_restart_confirm">TwidereClassic zal opnieuw opstarten om instellingen toe te passen.</string>
     <string name="appearance">Weergave</string>
     <string name="auth_type_basic">Basis</string>
     <string name="auth_type_twip_o">twip O modus</string>
@@ -99,7 +99,7 @@
     <string name="bug_reports_summary">Ondersteund door Fabric</string>
     <string name="builtin_dns_resolver">Ingebouwde DNS-resolver</string>
     <string name="cache_size_limit">Cachelimiet</string>
-    <string name="cant_load_all_replies_explanation">Vanwege de beperkingen die Twitter oplegt aan apps van andere ontwikkelaars, heeft Twidere geen toegang tot de antwoorden op een tweet. Er is geen garantie dat Twidere alle antwoorden op een tweet kan laden.</string>
+    <string name="cant_load_all_replies_explanation">Vanwege de beperkingen die Twitter oplegt aan apps van andere ontwikkelaars, heeft TwidereClassic geen toegang tot de antwoorden op een tweet. Er is geen garantie dat TwidereClassic alle antwoorden op een tweet kan laden.</string>
     <string name="cant_load_all_replies_message">Kan niet alle antwoorden laden. &lt;a href=\"#dialog\";&gt;Waarom?&lt;/a&gt;</string>
     <string name="cards">Kaarten</string>
     <string name="clear_cache">Cache leegmaken</string>
@@ -177,7 +177,7 @@
     <string name="emoji_support">Emoji ondersteuning</string>
     <string name="empty_content">Lege inhoud</string>
     <string name="error_message">Fout: <xliff:g id="message">%s</xliff:g></string>
-    <string name="error_message_device_incompatible">Dit apparaat is niet compatibel met Twidere, upgraden naar de nieuwste Android OS wordt aanbevolen. \nJe kunt de onderstaande informatie verzenden om mij te helpen dit probleem te melden bij de fabrikant van je toestel.</string>
+    <string name="error_message_device_incompatible">Dit apparaat is niet compatibel met TwidereClassic, upgraden naar de nieuwste Android OS wordt aanbevolen. \nJe kunt de onderstaande informatie verzenden om mij te helpen dit probleem te melden bij de fabrikant van je toestel.</string>
     <string name="error_message_media_upload_failed">Uploaden van media mislukt.</string>
     <string name="error_message_media_uploader_not_found">Media-uploader niet gevonden, misschien is deze verwijderd.</string>
     <string name="error_message_message_too_long">Bericht te lang.</string>
@@ -423,9 +423,9 @@
     <string name="permission_description_preferences">Lees instellingen</string>
     <string name="permission_description_read">Lees tweets en sommige opgeslagen inhoud</string>
     <string name="permission_description_refresh">Vernieuw tijdlijn (inclusief berichten)</string>
-    <string name="permission_description_shorten_status">De applicatie kan je tweet voor Twidere inkorten, daardoor heeft het toegang tot de tweet die je wilt versturen.</string>
-    <string name="permission_description_sync_timeline">Toepassing kan je leespositie voor Twidere synchroniseren, zodat het je leespositie op kan vragen.</string>
-    <string name="permission_description_upload_media">De applicatie kan media uploaden voor Twidere, dus het heeft toegang tot media in de tweet die je wilt versturen.</string>
+    <string name="permission_description_shorten_status">De applicatie kan je tweet voor TwidereClassic inkorten, daardoor heeft het toegang tot de tweet die je wilt versturen.</string>
+    <string name="permission_description_sync_timeline">Toepassing kan je leespositie voor TwidereClassic synchroniseren, zodat het je leespositie op kan vragen.</string>
+    <string name="permission_description_upload_media">De applicatie kan media uploaden voor TwidereClassic, dus het heeft toegang tot media in de tweet die je wilt versturen.</string>
     <string name="permission_description_write">Schrijven naar de database, update status</string>
     <string name="permission_label_shorten_status">Tweet inkorten</string>
     <string name="permission_label_sync_timeline">Synchroniseer tijdlijn</string>
@@ -508,7 +508,7 @@
     <string name="refresh_type_interactions">Interacties</string>
     <string name="refresh_type_messages">Berichten</string>
     <string name="remember_position">Onthoud positie</string>
-    <string name="remember_position_summary">Onthoud lijst of tab positie voor afsluiten Twidere</string>
+    <string name="remember_position_summary">Onthoud lijst of tab positie voor afsluiten TwidereClassic</string>
     <string name="remove">Verwijder</string>
     <string name="remove_from_filter">Verwijder van filter</string>
     <string name="remove_sensitive_mark">Verwijder gevoelige markering</string>
@@ -549,14 +549,14 @@
     <string name="select_user_list">Selecteer gebruikerslijst</string>
     <string name="send_anyway">Toch versturen</string>
     <string name="send_at">Versturen om</string>
-    <string name="send_crash_report">Verzend crash-rapport van Twidere</string>
+    <string name="send_crash_report">Verzend crash-rapport van TwidereClassic</string>
     <string name="send_direct_message">Stuur DM</string>
     <string name="send_follow_request">Verstuur verzoek om te volgen</string>
     <string name="sending_direct_message">Direct message aan het verzenden</string>
     <string name="sensitive_content_warning">Deze tweet kan gevoelige inhoud hebben, doorgaan?</string>
     <string name="sent_follow_request_to_user">Verstuur volgverzoek naar <xliff:g id="user">%s</xliff:g>.</string>
     <string name="server_address">Server adres</string>
-    <string name="set_consumer_key_secret_message">Twidere bereikt de tokenlimiet. Je moet een app aanmaken op https://apps.twitter.com/ en de \'consumer key\' en \'secret\' hieronder plakken.\nAls je doorgaat met de standaardkey kun je mogelijk niet inloggen.</string>
+    <string name="set_consumer_key_secret_message">TwidereClassic bereikt de tokenlimiet. Je moet een app aanmaken op https://apps.twitter.com/ en de \'consumer key\' en \'secret\' hieronder plakken.\nAls je doorgaat met de standaardkey kun je mogelijk niet inloggen.</string>
     <string name="settings_interface">Interface</string>
     <string name="settings_notifications">Notificaties</string>
     <string name="settings_refresh">Vernieuwen</string>
@@ -648,7 +648,7 @@
     <string name="title_mentions">Vermeldingen</string>
     <string name="title_nicknames">Bijnamen</string>
     <string name="title_open_source_license">Open source licentie</string>
-    <string name="title_premium_features_name">Twidere ∞</string>
+    <string name="title_premium_features_name">TwidereClassic ∞</string>
     <string name="title_search">Zoeken</string>
     <string name="title_set_nickname">Stel bijnaam in</string>
     <string name="title_status">Tweet</string>
@@ -669,7 +669,7 @@
     <!-- 'Tweet' here is a verb -->
     <string name="tweet_from_name">Tweet vanaf <xliff:g id="text">%1$s</xliff:g></string>
     <string name="tweet_hashtag">Tweet #<xliff:g id="text">%1$s</xliff:g></string>
-    <string name="twidere_test">Twidere test</string>
+    <string name="twidere_test">TwidereClassic test</string>
     <string name="type_name_to_search">Typ naam om te zoeken</string>
     <string name="type_to_compose">Typ om op te stellen</string>
     <string name="unblocked_user"><xliff:g id="user">%s</xliff:g> Gedeblokkeerd.</string>
@@ -693,8 +693,8 @@
     <string name="updating_status_notification">Tweet versturen&#8230;</string>
     <string name="uploader_version_incompatible">Incompatibele media-uploader</string>
     <string name="usage_statistics">Gebruiksstatistieken</string>
-    <string name="usage_statistics_header_summary">Twidere nam deel in enkele onderzoeksprojecten; bijdragen aan deze projecten verbetert Twidere en andere toekomstige applicaties.</string>
-    <string name="usage_statistics_notification_summary">Help ons om Twidere te verbeteren!</string>
+    <string name="usage_statistics_header_summary">TwidereClassic nam deel in enkele onderzoeksprojecten; bijdragen aan deze projecten verbetert TwidereClassic en andere toekomstige applicaties.</string>
+    <string name="usage_statistics_notification_summary">Help ons om TwidereClassic te verbeteren!</string>
     <string name="user_blocked">Deze gebruiker is geblokkeerd.</string>
     <string name="user_filter_name">Gebruiker:<xliff:g id="name">%s</xliff:g></string>
     <string name="user_list_details">Lijstdetails</string>

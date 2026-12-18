@@ -190,9 +190,9 @@
     <string name="api_url_format">قالب نشانی API</string>
     <string name="app_description">کارهٔ توییتر خودتان</string>
     <!-- App name, normally you don't need to translate this. -->
-    <string name="app_name">توییدر</string>
+    <string name="app_name">TwidereClassic</string>
     <string name="app_restart_confirm">تویدر برای اعمال تنظیمات، شروع مجدّد خواهد کرد.</string>
-    <string name="app_terminate_confirm">برای اعمال تنظیمات، توییدر خارج خواهد شد.</string>
+    <string name="app_terminate_confirm">برای اعمال تنظیمات، TwidereClassic خارج خواهد شد.</string>
     <string name="appearance">ظاهر</string>
     <string name="auth_type_basic">پایه</string>
     <string name="auth_type_oauth">OAuth</string>
@@ -209,7 +209,7 @@
     <string name="bug_reports_summary">نیرو گرفته از فابریک</string>
     <string name="builtin_dns_resolver">یابندهٔ نام دامنهٔ توکار</string>
     <string name="cache_size_limit">کران اندازهٔ انباره</string>
-    <string name="cant_load_all_replies_explanation">به خاطر محدودیت‌های توییتر برای کاره‌های توییتر شخص ثالث، توییدر به پاسخ‌ها به یک توییت دسترسی ندارد. تضمینی نیست که توییدر بتواند تمام پاسخ‌ها به یک توییت را بار کند.</string>
+    <string name="cant_load_all_replies_explanation">به خاطر محدودیت‌های توییتر برای کاره‌های توییتر شخص ثالث، TwidereClassic به پاسخ‌ها به یک توییت دسترسی ندارد. تضمینی نیست که TwidereClassic بتواند تمام پاسخ‌ها به یک توییت را بار کند.</string>
     <string name="cant_load_all_replies_message">نمی‌توان تمام پاسخ‌ها را بار کرد. &lt;a href=\"#dialog\";&gt;چرا؟&lt;/a&gt;</string>
     <string name="cards">کارت‌ها</string>
     <string name="clear_cache">پاک‌سازی انباره</string>
@@ -290,7 +290,7 @@
     <string name="empty_content">محتوای خالی</string>
     <string name="error_info_oauth_timestamp_error">لطفاً تنظیمات تاریخ و زمان سامانه‌تان را بررسی کنید.</string>
     <string name="error_message">خطا: <xliff:g id="message">%s</xliff:g></string>
-    <string name="error_message_device_incompatible">این افزاره با توییدر سازگار نیست. توصیه می‌شود به جدیدترین نگارش سیستم‌عامل اندروید ارتقا دهید.\nبرای یاری در گزارش این مشکل به سازندهٔ افزاره، می‌توانید اطّلاعات زیر را ارسال کنید.</string>
+    <string name="error_message_device_incompatible">این افزاره با TwidereClassic سازگار نیست. توصیه می‌شود به جدیدترین نگارش سیستم‌عامل اندروید ارتقا دهید.\nبرای یاری در گزارش این مشکل به سازندهٔ افزاره، می‌توانید اطّلاعات زیر را ارسال کنید.</string>
     <string name="error_message_media_message_attachment_not_supported">پیوست رسانه به پایم مستقیم پشتیبانی نمی‌شود</string>
     <string name="error_message_media_message_too_many">رسانهٔ بیش از حد</string>
     <string name="error_message_media_upload_failed">بارگذاری رسانه شکست خورد.</string>
@@ -323,7 +323,7 @@
     <string name="extra_feature_description_sync_data">هم‌گام سازی داده با دراپ‌باکس، گوگل‌درایو و…</string>
     <string name="extra_feature_title_advanced_filters">پالایه‌های پیشرفته</string>
     <!-- Enhanced (paid) features description -->
-    <string name="extra_features_description">حمایت از توییدر و گرفتن ویژگی‌های بهبودیافته</string>
+    <string name="extra_features_description">حمایت از TwidereClassic و گرفتن ویژگی‌های بهبودیافته</string>
     <string name="extra_features_pack_description">با خرید بستهٔ ویژگی‌ها برای گرفتن تمام ویژگی‌ها (شامل ویژگی‌ها در ارائه‌های آینده)</string>
     <!-- Enhanced (paid) features title -->
     <string name="extra_features_restore_purchase_hint">اگر پیش‌تر ویژگی‌های بهبودیافته را خریده‌اید، می‌توانید برای بازیابی خرید، از «بازیابی» استفاده کنید.</string>
@@ -332,7 +332,7 @@
     <string name="fast_image_loading">بار کردن تصویر سریع</string>
     <string name="fast_image_loading_summary">برای بار شدن سریع‌تر تصویرها فعّال کنید. اگر برخی تصویرها نتوانستند نمایش داده شوند، غیر فعّال کنید.</string>
     <string name="filter_everywhere">پالایش همه‌جا</string>
-    <string name="filter_everywhere_description">این‌ها در توییدر پالوده خواهند شد:\n. توییت‌های کاربر\n. توییت‌های اشاره به این کاربر\n. بازتوییت/نقل‌قول‌ها از این کاربر</string>
+    <string name="filter_everywhere_description">این‌ها در TwidereClassic پالوده خواهند شد:\n. توییت‌های کاربر\n. توییت‌های اشاره به این کاربر\n. بازتوییت/نقل‌قول‌ها از این کاربر</string>
     <string name="filter_type_keywords">کلیدواژگان</string>
     <string name="filter_type_links">پیوندها</string>
     <string name="filter_type_sources">منابع</string>
@@ -523,7 +523,7 @@
     <string name="message_account_delete_confirm">این حساب از توییتدر حذف خواهد شد.</string>
     <string name="message_api_data_corrupted">داده‌های API خراب شده است.</string>
     <string name="message_api_url_format_help">[DOMAIN]: دامنهٔ API توییتر.\nمثال: https://[DOMAIN].twitter.com با https://api.twitter.com جایگزین می‌شود.</string>
-    <string name="message_app_crashed">توییدر فروپاشید. برای کمک به حط این مشکل، گزارش خطایی بفرستید.</string>
+    <string name="message_app_crashed">TwidereClassic فروپاشید. برای کمک به حط این مشکل، گزارش خطایی بفرستید.</string>
     <string name="message_auto_refresh_confirm">برای گرفتن توییت‌های جدی به صورت خودکار، تازه‌سازی خودکار فعّال شود؟</string>
     <string name="message_blocked_user"><xliff:g id="user">%s</xliff:g> مسدود شد.</string>
     <string name="message_buffer_delete_schedule_confirm">حذف این زمان‌بندی؟</string>
@@ -535,7 +535,7 @@
     <string name="message_direct_message_sent">پیام مستقیم ارسال شد.</string>
     <string name="message_error_buffer_connection_failed">ناتوان در اتٌصال به بافر</string>
     <string name="message_error_buffer_media_not_supported">هنوز زمان‌بندی رسانه با بافر پشتیبانی نمی‌شود</string>
-    <string name="message_error_invalid_account">برخی داده‌ّای جساب خراب شده‌آند، توییدر برای جلوگیری از خرابی، آن حساب‌ها را برمی‌دارد.</string>
+    <string name="message_error_invalid_account">برخی داده‌ّای جساب خراب شده‌آند، TwidereClassic برای جلوگیری از خرابی، آن حساب‌ها را برمی‌دارد.</string>
     <string name="message_format_compose_message_convert_to_status">این توییت به عنوان پیامی به <xliff:g id="name">%1$s</xliff:g> ارسال خواهد شد، ادامه؟ تبدیل به یک توییت عادی، نویسه‌ای اضافی مصرف می‌کند.</string>
     <string name="message_format_conversation_avatar_update">آواتار گفت‌وگو عوض شد</string>
     <string name="message_format_conversation_avatar_update_by_user">‫<xliff:g example="User" id="by_user">%1$s</xliff:g> آواتار گفت‌وگو را عوض کرد</string>
@@ -548,18 +548,18 @@
     <string name="message_gif_sharing_introduction">جست‌وجو و هم‌رسانی جیف با جیفی</string>
     <string name="message_info_buffer_queue_empty">صف بافر خالی است</string>
     <string name="message_join_conversation">به گفت‌وگو پیوست.</string>
-    <string name="message_permission_request_compose_location">توییدر برای افزودن موقعیّت به توییت‌ها، نیاز به دسترسی موقعیّت دارد.</string>
-    <string name="message_permission_request_save_media">توییدر برای ذخیرهٔ رسانه، نیاز به دسترسی ذخیره دارد.</string>
-    <string name="message_permission_request_share_media">توییدر برای هم‌رسانی رسانه با برخی کاره‌ها، نیاز به دسترسی ذخیره دارد.</string>
+    <string name="message_permission_request_compose_location">TwidereClassic برای افزودن موقعیّت به توییت‌ها، نیاز به دسترسی موقعیّت دارد.</string>
+    <string name="message_permission_request_save_media">TwidereClassic برای ذخیرهٔ رسانه، نیاز به دسترسی ذخیره دارد.</string>
+    <string name="message_permission_request_share_media">TwidereClassic برای هم‌رسانی رسانه با برخی کاره‌ها، نیاز به دسترسی ذخیره دارد.</string>
     <string name="message_pin_status_confirm">این توییت سنجاق شود؟ این کار توییت سنجاق‌شدهٔ پیشین را جایگزین خواهد کرد.</string>
     <string name="message_please_wait">لطفاً صبر کنید.</string>
     <string name="message_promotions_reward">فعّال کردن تبلیغات برای استفادهٔ رایگان از تمام ویژگی‌های بهبودیافته. قول می‌دهیم اذیتتان نکنیم!</string>
-    <string name="message_status_reply_to_user_removed_explanation">توییتر همواره در پاسخ، به کاربر توییت اشاره می‌کند. اگر کاربر توییت برداشته شود، توییدر برای حفظ مفهوم، این پاسخ را به عنوان نقل‌قول می‌فرستد.</string>
+    <string name="message_status_reply_to_user_removed_explanation">توییتر همواره در پاسخ، به کاربر توییت اشاره می‌کند. اگر کاربر توییت برداشته شود، TwidereClassic برای حفظ مفهوم، این پاسخ را به عنوان نقل‌قول می‌فرستد.</string>
     <string name="message_status_scheduling_connect_buffer_hint">برای زمان‌بندی توییت‌ها حتا هنگام برون‌خط بودن، به بافر وصل شوید</string>
-    <string name="message_status_scheduling_connected_to_buffer">اکنون توییدر به بافر وصل است</string>
+    <string name="message_status_scheduling_connected_to_buffer">اکنون TwidereClassic به بافر وصل است</string>
     <string name="message_summary_type_sticker">[Sticker]</string>
-    <string name="message_sync_data_connect_hint">برای هم‌گام سازی داده، توییدر را به ذخیره‌ساز شبکه وصل کنید</string>
-    <string name="message_sync_data_synced_with_name">اکنون توییدر با <xliff:g example="ownCloud" id="name">%s</xliff:g> هم‌گام شد</string>
+    <string name="message_sync_data_connect_hint">برای هم‌گام سازی داده، TwidereClassic را به ذخیره‌ساز شبکه وصل کنید</string>
+    <string name="message_sync_data_synced_with_name">اکنون TwidereClassic با <xliff:g example="ownCloud" id="name">%s</xliff:g> هم‌گام شد</string>
     <string name="message_sync_disconnect_from_name_confirm">ارتباط با <xliff:g example="ownCloud" id="name">%s</xliff:g> قطع شود؟</string>
     <string name="message_sync_last_synced_time">آخرین هم‌گام سازی: <xliff:g example="2017/1/1 12:00" id="time">%s</xliff:g></string>
     <string name="message_tab_field_is_required">بخش <xliff:g example="Field" id="name">%s</xliff:g> موردنیاز است</string>
@@ -831,7 +831,7 @@
     <string name="refresh_type_messages">پیام‌ها</string>
     <string name="refresh_type_trends">رویدادها</string>
     <string name="remember_position">به خاطر سپردن موقعیّت</string>
-    <string name="remember_position_summary">به یاد داشتن موقعیت فهرست/برگه پیش از بستن Twidere</string>
+    <string name="remember_position_summary">به یاد داشتن موقعیت فهرست/برگه پیش از بستن TwidereClassic</string>
     <string name="remove">برداشتن</string>
     <string name="remove_from_filter">برداشتن از پالایه</string>
     <string name="remove_sensitive_mark">حذف علامت حساس</string>
@@ -876,14 +876,14 @@
     <string name="select_user_list">گزینش فهرست کاربر</string>
     <string name="send_anyway">به هرحال بفرست</string>
     <string name="send_at">ارسال در</string>
-    <string name="send_crash_report">بازخورد کرش‌های Twidere را بفرست</string>
+    <string name="send_crash_report">بازخورد کرش‌های TwidereClassic را بفرست</string>
     <string name="send_direct_message">فرستادن پیام مستقیم</string>
     <string name="send_follow_request">درخواست دنبال کردن بفرستید</string>
     <string name="sending_direct_message">فرستادن پیام مستقیم</string>
     <string name="sensitive_content_warning">ممکن است این توییت محتوای حسّاسیت برانگیر داشته باشد، ادامه دهیم؟</string>
     <string name="sent_follow_request_to_user">درخواست دنبال کردن به <xliff:g id="user">%s</xliff:g> فرستاده شد.</string>
     <string name="server_address">نشانی کارساز</string>
-    <string name="set_consumer_key_secret_message">توییدر به کران ژتون رسیده است. باید در https://apps.twitter.com/ کاره‌ای ساختع و کلید و رمز مصرف‌کننده را در زیر بچسبانید.\nاگر به استفاده از کلید پیش‌گزیده ادامه دهید، ممکن است قادر به ورود نباشید.</string>
+    <string name="set_consumer_key_secret_message">TwidereClassic به کران ژتون رسیده است. باید در https://apps.twitter.com/ کاره‌ای ساختع و کلید و رمز مصرف‌کننده را در زیر بچسبانید.\nاگر به استفاده از کلید پیش‌گزیده ادامه دهید، ممکن است قادر به ورود نباشید.</string>
     <string name="settings_interface">رابط</string>
     <string name="settings_notifications">آگاهی‌ها</string>
     <string name="settings_refresh">تازه‌سازی</string>
@@ -913,8 +913,8 @@
     <string name="sponsored_by">حمایت شده توسّط</string>
     <string name="square">چهارگوش</string>
     <string name="state_blocking">مسدود کردن</string>
-    <string name="status_format_source">‫<xliff:g example="Twidere for Android" id="source">%s</xliff:g></string>
-    <string name="status_format_time_source">‫<xliff:g example="0:00, Jan 1 2017" id="time">%1$s</xliff:g> . <xliff:g example="Twidere for Android" id="source">%2$s</xliff:g></string>
+    <string name="status_format_source">‫<xliff:g example="TwidereClassic for Android" id="source">%s</xliff:g></string>
+    <string name="status_format_time_source">‫<xliff:g example="0:00, Jan 1 2017" id="time">%1$s</xliff:g> . <xliff:g example="TwidereClassic for Android" id="source">%2$s</xliff:g></string>
     <string name="status_is_duplicate">توییتتان تکراری است.</string>
     <string name="status_menu_title_format">‫<xliff:g id="name">%1$s</xliff:g>: <xliff:g id="text">%2$s</xliff:g></string>
     <string name="status_not_updated">توییت فرستاده نشد.</string>
@@ -1003,7 +1003,7 @@
     <string name="title_nicknames">نام‌های مستعار</string>
     <string name="title_open_source_license">مجوز متن‌باز</string>
     <string name="title_pin_status_confirm">سنجاق‌کردن توییت</string>
-    <string name="title_premium_features_name">توییدر ∞</string>
+    <string name="title_premium_features_name">TwidereClassic ∞</string>
     <string name="title_promotions_reward">جایزهٔ تبلیغات</string>
     <string name="title_public_timeline">خط زمانی عمومی</string>
     <string name="title_quick_action">اقدام سریع</string>

@@ -190,9 +190,9 @@
     <string name="api_url_format">Формат API URL</string>
     <string name="app_description">Ваш собственный Твиттер-клиент</string>
     <!-- App name, normally you don't need to translate this. -->
-    <string name="app_name">Twidere</string>
-    <string name="app_restart_confirm">Twidere будет перезапущен для применения настроек.</string>
-    <string name="app_terminate_confirm">Twidere будет остановлен для применения настроек.</string>
+    <string name="app_name">TwidereClassic</string>
+    <string name="app_restart_confirm">TwidereClassic будет перезапущен для применения настроек.</string>
+    <string name="app_terminate_confirm">TwidereClassic будет остановлен для применения настроек.</string>
     <string name="appearance">Внешний вид</string>
     <string name="auth_type_basic">Простая</string>
     <string name="auth_type_oauth">OAuth</string>
@@ -209,7 +209,7 @@
     <string name="bug_reports_summary">Powered by Fabric</string>
     <string name="builtin_dns_resolver">Встроенный распознаватель DNS</string>
     <string name="cache_size_limit">Ограничение размера кэша</string>
-    <string name="cant_load_all_replies_explanation">В связи с ограничением Твиттера на сторонние твиттер-клиенты, Twidere не имеет доступа к ответам на твит, нет никакой гарантии, что Twidere может загрузить все ответы на твит :(</string>
+    <string name="cant_load_all_replies_explanation">В связи с ограничением Твиттера на сторонние твиттер-клиенты, TwidereClassic не имеет доступа к ответам на твит, нет никакой гарантии, что TwidereClassic может загрузить все ответы на твит :(</string>
     <string name="cant_load_all_replies_message">Невозможно загрузить все ответы. &lt;a href=\"#dialog\";&gt;Почему?&lt;/a&gt;</string>
     <string name="cards">Карточки</string>
     <string name="clear_cache">Очистить кэш</string>
@@ -290,7 +290,7 @@
     <string name="empty_content">Пустое содержимое</string>
     <string name="error_info_oauth_timestamp_error">Пожалуйста, проверьте ваши системную дату и настройки времени.</string>
     <string name="error_message">Ошибка: <xliff:g id="message">%s</xliff:g></string>
-    <string name="error_message_device_incompatible">Это устройство не совместимо с Twidere, рекомендуется обновление до последней версии Android.\nВы можете отправить информацию ниже, чтобы помочь мне сообщить изготовителю устройства об этой проблеме.</string>
+    <string name="error_message_device_incompatible">Это устройство не совместимо с TwidereClassic, рекомендуется обновление до последней версии Android.\nВы можете отправить информацию ниже, чтобы помочь мне сообщить изготовителю устройства об этой проблеме.</string>
     <string name="error_message_media_message_attachment_not_supported">Добавление медиа к ЛС не поддерживается</string>
     <string name="error_message_media_message_too_many">Слишком много медиа</string>
     <string name="error_message_media_upload_failed">Не удалось загрузить изображение.</string>
@@ -323,7 +323,7 @@
     <string name="extra_feature_description_sync_data">Синхронизация с Dropbox, Google Drive и др.</string>
     <string name="extra_feature_title_advanced_filters">Продвинутые фильтры</string>
     <!-- Enhanced (paid) features description -->
-    <string name="extra_features_description">Поддержать Twidere и получить дополнительные возможности</string>
+    <string name="extra_features_description">Поддержать TwidereClassic и получить дополнительные возможности</string>
     <string name="extra_features_pack_description">Или купить пакет возможностей (в том числе и будущих выпусках)</string>
     <!-- Enhanced (paid) features title -->
     <string name="extra_features_restore_purchase_hint">Если вы уже приобрели расширенные функции, можно использовать «Восстановить» для восстановления покупки.</string>
@@ -332,7 +332,7 @@
     <string name="fast_image_loading">Быстрая загрузка изображений</string>
     <string name="fast_image_loading_summary">Включите, для более быстрой загрузки изображений, отключите, если некоторые изображения не показываются.</string>
     <string name="filter_everywhere">Фильтровать везде</string>
-    <string name="filter_everywhere_description">В Twidere будут отфильтрованы:\n · Твиты пользователя\n · Упоминания пользователя\n · Ретвиты/цитаты этого пользователя</string>
+    <string name="filter_everywhere_description">В TwidereClassic будут отфильтрованы:\n · Твиты пользователя\n · Упоминания пользователя\n · Ретвиты/цитаты этого пользователя</string>
     <string name="filter_type_keywords">Ключевые слова</string>
     <string name="filter_type_links">Ссылки</string>
     <string name="filter_type_sources">Источники</string>
@@ -420,7 +420,7 @@
     <!-- Restricted. Under 17 requires accompanying parent or adult guardian. http://www.mpaa.org/film-ratings/ -->
     <string name="label_content_rating_r">18+</string>
     <string name="label_content_warning">Предупреждение о содержании</string>
-    <string name="label_data_provider">Провайдер базы данных Twidere</string>
+    <string name="label_data_provider">Провайдер базы данных TwidereClassic</string>
     <string name="label_feedback_content">Содержание</string>
     <string name="label_feedback_title">Название</string>
     <string name="label_filter_apply_to">Применить к&#8230;</string>
@@ -520,10 +520,10 @@
     <string name="mention_user">Упоминание <xliff:g id="user">%s</xliff:g></string>
     <string name="mention_user_name">Ответ <xliff:g id="name">%1$s</xliff:g></string>
     <string name="mentions_only">Только упоминания</string>
-    <string name="message_account_delete_confirm">Этот аккаунт будет удалён из Twidere.</string>
+    <string name="message_account_delete_confirm">Этот аккаунт будет удалён из TwidereClassic.</string>
     <string name="message_api_data_corrupted">Данные API повреждены</string>
     <string name="message_api_url_format_help">[DOMAIN]: Twitter API домен.\nПример: https://[DOMAIN].twitter.com/ будет заменен на https://api.twitter.com/.</string>
-    <string name="message_app_crashed">Twidere упал. Отправьте баг репорт чтобы помочь мне решить проблему.</string>
+    <string name="message_app_crashed">TwidereClassic упал. Отправьте баг репорт чтобы помочь мне решить проблему.</string>
     <string name="message_auto_refresh_confirm">Включить автоматическое обновление для получения новых твитов автоматически?</string>
     <string name="message_blocked_user"><xliff:g id="user">%s</xliff:g> заблокирован</string>
     <string name="message_buffer_delete_schedule_confirm">Удалить это расписание?</string>
@@ -535,7 +535,7 @@
     <string name="message_direct_message_sent">Личное сообщение отправлено</string>
     <string name="message_error_buffer_connection_failed">Не удалось подключиться к Buffer</string>
     <string name="message_error_buffer_media_not_supported">Расписание медиа при помощи Buffer ещё не поддерживается</string>
-    <string name="message_error_invalid_account">Некоторые учетные данные были повреждены, Twidere удалит эти учетные записи для предотвращения ошибок.</string>
+    <string name="message_error_invalid_account">Некоторые учетные данные были повреждены, TwidereClassic удалит эти учетные записи для предотвращения ошибок.</string>
     <string name="message_format_compose_message_convert_to_status">Этот твит будет отправлен как сообщение <xliff:g id="name">%1$s</xliff:g>, продолжить? Перевод в обычный твит требует дополнительного символа.</string>
     <string name="message_format_conversation_avatar_update">Аватар беседы изменён</string>
     <string name="message_format_conversation_avatar_update_by_user"><xliff:g example="User" id="by_user">%1$s</xliff:g> изменил аватар беседы</string>
@@ -548,18 +548,18 @@
     <string name="message_gif_sharing_introduction">Поиск и отправка GIF с помощью GIPHY</string>
     <string name="message_info_buffer_queue_empty">Очередь Buffer пуста</string>
     <string name="message_join_conversation">Присоединился к беседе.</string>
-    <string name="message_permission_request_compose_location">Twidere требуется разрешение расположения для добавления его в твиты.</string>
-    <string name="message_permission_request_save_media">Twidere требуется разрешение хранения для сохранения мультимедиа.</string>
-    <string name="message_permission_request_share_media">Twidere необходимо разрешение хранения для совместного использования мультимедиа для некоторых приложений.</string>
+    <string name="message_permission_request_compose_location">TwidereClassic требуется разрешение расположения для добавления его в твиты.</string>
+    <string name="message_permission_request_save_media">TwidereClassic требуется разрешение хранения для сохранения мультимедиа.</string>
+    <string name="message_permission_request_share_media">TwidereClassic необходимо разрешение хранения для совместного использования мультимедиа для некоторых приложений.</string>
     <string name="message_pin_status_confirm">Закрепить этот твит? Это открепит предыдущий твит.</string>
     <string name="message_please_wait">Пожалуйста, подождите.</string>
     <string name="message_promotions_reward">Включив рекламу вы можете пользоваться всеми премиум функциями бесплатно, мы обещаем не мешать вам!</string>
-    <string name="message_status_reply_to_user_removed_explanation">В Твиттере автор твита всегда будет упомянут в ответе. Если автор твита удалён, Twidere отправит ответ как цитату, чтобы не терялся контекст.</string>
+    <string name="message_status_reply_to_user_removed_explanation">В Твиттере автор твита всегда будет упомянут в ответе. Если автор твита удалён, TwidereClassic отправит ответ как цитату, чтобы не терялся контекст.</string>
     <string name="message_status_scheduling_connect_buffer_hint">Присоединитесь к Buffer чтобы назначать расписание твитов даже в офлайн</string>
-    <string name="message_status_scheduling_connected_to_buffer">Теперь Twidere подключен к Buffer</string>
+    <string name="message_status_scheduling_connected_to_buffer">Теперь TwidereClassic подключен к Buffer</string>
     <string name="message_summary_type_sticker">[Стикер]</string>
-    <string name="message_sync_data_connect_hint">Подключение Twidere к сетевому хранилищу для синхронизации</string>
-    <string name="message_sync_data_synced_with_name">Twidere теперь синхронизирован с <xliff:g example="ownCloud" id="name">%s </xliff:g></string>
+    <string name="message_sync_data_connect_hint">Подключение TwidereClassic к сетевому хранилищу для синхронизации</string>
+    <string name="message_sync_data_synced_with_name">TwidereClassic теперь синхронизирован с <xliff:g example="ownCloud" id="name">%s </xliff:g></string>
     <string name="message_sync_disconnect_from_name_confirm">Отключиться от <xliff:g example="ownCloud" id="name">%s </xliff:g>?</string>
     <string name="message_sync_last_synced_time">Последняя синхронизация: <xliff:g example="2017/1/1 12:00" id="time">%s </xliff:g></string>
     <string name="message_tab_field_is_required">Поле <xliff:g example="Field" id="name">%s</xliff:g> должно быть заполнено</string>
@@ -710,9 +710,9 @@
     <string name="permission_description_preferences">Просмотреть настройки</string>
     <string name="permission_description_read">Чтение твитов и некоторого предзагруженного содержимого</string>
     <string name="permission_description_refresh">Обновить ленту (вкл. личн. сообщения)</string>
-    <string name="permission_description_shorten_status">Приложение может сократить твит в Twidere, оно получит доступ к отправке твита.</string>
-    <string name="permission_description_sync_timeline">Приложение может синхронизировать позицию ленты в Twidere, оно получит доступ к чтению позиции.</string>
-    <string name="permission_description_upload_media">Приложение может загрузить медиа в Twidere, оно получит доступ к медиа при  отправке твита.</string>
+    <string name="permission_description_shorten_status">Приложение может сократить твит в TwidereClassic, оно получит доступ к отправке твита.</string>
+    <string name="permission_description_sync_timeline">Приложение может синхронизировать позицию ленты в TwidereClassic, оно получит доступ к чтению позиции.</string>
+    <string name="permission_description_upload_media">Приложение может загрузить медиа в TwidereClassic, оно получит доступ к медиа при  отправке твита.</string>
     <string name="permission_description_write">Записано в базу, обновляем статус</string>
     <string name="permission_label_shorten_status">Сокращенный твит</string>
     <string name="permission_label_sync_timeline">Синхронизировать ленту</string>
@@ -831,7 +831,7 @@
     <string name="refresh_type_messages">Сообщения</string>
     <string name="refresh_type_trends">Тренды</string>
     <string name="remember_position">Запомнить положение</string>
-    <string name="remember_position_summary">Запомнить позицию списка/вкладки перед выходом из Twidere</string>
+    <string name="remember_position_summary">Запомнить позицию списка/вкладки перед выходом из TwidereClassic</string>
     <string name="remove">Удалить</string>
     <string name="remove_from_filter">Удалить из фильтра</string>
     <string name="remove_sensitive_mark">Удалить отметку особого контента</string>
@@ -876,14 +876,14 @@
     <string name="select_user_list">Выберите список пользователей</string>
     <string name="send_anyway">Все равно послать</string>
     <string name="send_at">Отправить в</string>
-    <string name="send_crash_report">Отправить отчёт об ошибке в Twidere</string>
+    <string name="send_crash_report">Отправить отчёт об ошибке в TwidereClassic</string>
     <string name="send_direct_message">Послать ЛС</string>
     <string name="send_follow_request">Послать запрос на подписку</string>
     <string name="sending_direct_message">Отправляем личное сообщение</string>
     <string name="sensitive_content_warning">Этот твит содержит особый контент, продолжить?</string>
     <string name="sent_follow_request_to_user">Послать запрос на подписку <xliff:g id="user">%s</xliff:g>.</string>
     <string name="server_address">Адрес сервера</string>
-    <string name="set_consumer_key_secret_message">Twidere достигла лимит токенов, вы должны создать токен на https://apps.twitter.com/ и вставить персональный ключ в секретную секцию.\nЕсли вы продолжите использовать стандартный ключ, то вы не сможете войти.</string>
+    <string name="set_consumer_key_secret_message">TwidereClassic достигла лимит токенов, вы должны создать токен на https://apps.twitter.com/ и вставить персональный ключ в секретную секцию.\nЕсли вы продолжите использовать стандартный ключ, то вы не сможете войти.</string>
     <string name="settings_interface">Интерфейс</string>
     <string name="settings_notifications">Уведомления</string>
     <string name="settings_refresh">Обновления</string>
@@ -913,8 +913,8 @@
     <string name="sponsored_by">Спонсор</string>
     <string name="square">Квадрат</string>
     <string name="state_blocking">Блокировка</string>
-    <string name="status_format_source"><xliff:g example="Twidere for Android" id="source">%s </xliff:g></string>
-    <string name="status_format_time_source"><xliff:g example="0:00, Jan 1 2017" id="time">%1$s </xliff:g> · <xliff:g example="Twidere for Android" id="source">%2$s </xliff:g></string>
+    <string name="status_format_source"><xliff:g example="TwidereClassic for Android" id="source">%s </xliff:g></string>
+    <string name="status_format_time_source"><xliff:g example="0:00, Jan 1 2017" id="time">%1$s </xliff:g> · <xliff:g example="TwidereClassic for Android" id="source">%2$s </xliff:g></string>
     <string name="status_is_duplicate">Этот твит уже опубликован</string>
     <string name="status_menu_title_format"><xliff:g id="name">%1$s</xliff:g>: <xliff:g id="text">%2$s</xliff:g></string>
     <string name="status_not_updated">Твит не отправлен</string>
@@ -993,7 +993,7 @@
     <string name="title_nicknames">Имена</string>
     <string name="title_open_source_license">Лицензия открытого исходного кода</string>
     <string name="title_pin_status_confirm">Прикрепить твит</string>
-    <string name="title_premium_features_name">Twidere ∞</string>
+    <string name="title_premium_features_name">TwidereClassic ∞</string>
     <string name="title_search">Поиск</string>
     <string name="title_select_users">Выбор пользователей</string>
     <string name="title_set_nickname">Задать никнейм</string>
@@ -1021,7 +1021,7 @@
     <!-- 'Tweet' here is a verb -->
     <string name="tweet_from_name">Написать от имени <xliff:g id="text">%1$s</xliff:g></string>
     <string name="tweet_hashtag">Твит #<xliff:g id="text">%1$s</xliff:g></string>
-    <string name="twidere_test">Тест Twidere</string>
+    <string name="twidere_test">Тест TwidereClassic</string>
     <string name="type_name_to_search">Введите имя для поиска</string>
     <string name="type_to_compose">Напишите сообщение</string>
     <string name="unblocked_user">Разблокирован <xliff:g id="user">%s</xliff:g>.</string>
@@ -1045,8 +1045,8 @@
     <string name="updating_status_notification">Отправление твита&#8230;</string>
     <string name="uploader_version_incompatible">Несовместимый загрузчик медиа-файлов</string>
     <string name="usage_statistics">Статистика использования</string>
-    <string name="usage_statistics_header_summary">Twidere принимает участие в некоторых исследовательских проектах, присоединившись к которым вы сделаете Twidere и другие приложения лучше.</string>
-    <string name="usage_statistics_notification_summary">Помогите нам улучшить Twidere!</string>
+    <string name="usage_statistics_header_summary">TwidereClassic принимает участие в некоторых исследовательских проектах, присоединившись к которым вы сделаете TwidereClassic и другие приложения лучше.</string>
+    <string name="usage_statistics_notification_summary">Помогите нам улучшить TwidereClassic!</string>
     <string name="user_blocked">Заблокировать этого пользователя.</string>
     <string name="user_filter_name">Пользователь:<xliff:g id="name">%s</xliff:g></string>
     <string name="user_list_details">Детали списка</string>

@@ -190,9 +190,9 @@
     <string name="api_url_format">API URL の形式</string>
     <string name="app_description">あなた自身の Twitter アプリ</string>
     <!-- App name, normally you don't need to translate this. -->
-    <string name="app_name">Twidere</string>
-    <string name="app_restart_confirm">設定を適用するため、Twidere を再起動します</string>
-    <string name="app_terminate_confirm">設定を適用するため、Twidere を終了します</string>
+    <string name="app_name">TwidereClassic</string>
+    <string name="app_restart_confirm">設定を適用するため、TwidereClassic を再起動します</string>
+    <string name="app_terminate_confirm">設定を適用するため、TwidereClassic を終了します</string>
     <string name="appearance">外観</string>
     <string name="auth_type_basic">Basic</string>
     <string name="auth_type_oauth">OAuth</string>
@@ -209,7 +209,7 @@
     <string name="bug_reports_summary">Powered by Fabric</string>
     <string name="builtin_dns_resolver">組み込みDNSリゾルバ</string>
     <string name="cache_size_limit">キャッシュサイズの上限</string>
-    <string name="cant_load_all_replies_explanation">Twitterは、非公式のTwitterクライアントに制限を設けています。そのため、Twidereはツイートへの返信にアクセスすることができず、すべての返信を読み込むことができない可能性があります。</string>
+    <string name="cant_load_all_replies_explanation">Twitterは、非公式のTwitterクライアントに制限を設けています。そのため、TwidereClassicはツイートへの返信にアクセスすることができず、すべての返信を読み込むことができない可能性があります。</string>
     <string name="cant_load_all_replies_message">すべての返信を読み込むことができません。&lt;a href=\"#dialog\";&gt;理由を表示&lt;/a&gt;</string>
     <string name="cards">カード</string>
     <string name="clear_cache">キャッシュを消去</string>
@@ -291,7 +291,7 @@
     <string name="empty_content">コンテンツなし</string>
     <string name="error_info_oauth_timestamp_error">システムの日付と時刻の設定を確認してください。</string>
     <string name="error_message">エラー：<xliff:g id="message">%s</xliff:g></string>
-    <string name="error_message_device_incompatible">このデバイスには、Twidereとの互換性がありません。最新のAndroid OSへのアップグレードが推奨されます。\nデバイスの製造元にこの問題を報告するために、以下の情報を送信できます。</string>
+    <string name="error_message_device_incompatible">このデバイスには、TwidereClassicとの互換性がありません。最新のAndroid OSへのアップグレードが推奨されます。\nデバイスの製造元にこの問題を報告するために、以下の情報を送信できます。</string>
     <string name="error_message_media_message_attachment_not_supported">DM へのメディアの添付はサポートされていません。</string>
     <string name="error_message_media_message_too_many">メディアの件数が多すぎます。</string>
     <string name="error_message_media_upload_failed">メディアのアップロードに失敗しました。</string>
@@ -324,7 +324,7 @@
     <string name="extra_feature_description_sync_data">データを Dropbox や Google ドライブなどで同期</string>
     <string name="extra_feature_title_advanced_filters">高度なフィルター</string>
     <!-- Enhanced (paid) features description -->
-    <string name="extra_features_description">Twidere を支援して追加機能を取得</string>
+    <string name="extra_features_description">TwidereClassic を支援して追加機能を取得</string>
     <string name="extra_features_pack_description">または、追加機能パックを購入して、すべての機能 (将来追加される機能を含む) を手に入れましょう。</string>
     <!-- Enhanced (paid) features title -->
     <string name="extra_features_restore_purchase_hint">追加拡張パックを購入済みの場合、「復元」から購入情報を復元してください。</string>
@@ -333,7 +333,7 @@
     <string name="fast_image_loading">高速画像読み込み</string>
     <string name="fast_image_loading_summary">有効にすると画像を高速に読み込みます。\n画像が読み込めない場合は無効にしてください。</string>
     <string name="filter_everywhere">すべての場所にフィルターを適用</string>
-    <string name="filter_everywhere_description">Twidere の次の場所にフィルターを適用します。\n  ・ユーザーのツイート\n  ・ユーザーのメンション\n  ・ユーザーのリツイート/引用リツイート</string>
+    <string name="filter_everywhere_description">TwidereClassic の次の場所にフィルターを適用します。\n  ・ユーザーのツイート\n  ・ユーザーのメンション\n  ・ユーザーのリツイート/引用リツイート</string>
     <string name="filter_type_keywords">キーワード</string>
     <string name="filter_type_links">リンク</string>
     <string name="filter_type_sources">クライアント</string>
@@ -422,7 +422,7 @@
     <!-- Restricted. Under 17 requires accompanying parent or adult guardian. http://www.mpaa.org/film-ratings/ -->
     <string name="label_content_rating_r">R</string>
     <string name="label_content_warning">コンテンツの警告</string>
-    <string name="label_data_provider">Twidere データベースプロバイダ</string>
+    <string name="label_data_provider">TwidereClassic データベースプロバイダ</string>
     <string name="label_feedback_content">コンテンツ</string>
     <string name="label_feedback_title">タイトル</string>
     <string name="label_filter_apply_to">適用範囲</string>
@@ -522,10 +522,10 @@
     <string name="mention_user"><xliff:g id="user">%s</xliff:g>宛にツイート</string>
     <string name="mention_user_name"><xliff:g id="name">%1$s</xliff:g>宛にツイート</string>
     <string name="mentions_only">ユーザー宛のツイートのみ</string>
-    <string name="message_account_delete_confirm">Twidereからアカウントを削除します。</string>
+    <string name="message_account_delete_confirm">TwidereClassicからアカウントを削除します。</string>
     <string name="message_api_data_corrupted">APIデータが破損しています。</string>
     <string name="message_api_url_format_help">[DOMAIN]: Twitter APIのドメイン\n例: https://[DOMAIN].twitter.com/ は https://api.twitter.com/ のように置き換えられます。</string>
-    <string name="message_app_crashed">Twidere がクラッシュしてしまいました。この問題が修正できるよう、バグレポートの送信をお願いします。</string>
+    <string name="message_app_crashed">TwidereClassic がクラッシュしてしまいました。この問題が修正できるよう、バグレポートの送信をお願いします。</string>
     <string name="message_auto_refresh_confirm">自動更新を有効にして、新しいツイートを自動的に取得しますか？</string>
     <string name="message_blocked_user"><xliff:g id="user">%s</xliff:g>をブロック済み</string>
     <string name="message_buffer_delete_schedule_confirm">このスケジュールを削除しますか？</string>
@@ -537,7 +537,7 @@
     <string name="message_direct_message_sent">DMを送信しました。</string>
     <string name="message_error_buffer_connection_failed">Buffer に接続できません</string>
     <string name="message_error_buffer_media_not_supported">Bufferのメディア付きツイートの予約には、まだ対応していません</string>
-    <string name="message_error_invalid_account">いくつかのアカウントのデータが破損しています。Twidere のクラッシュを防ぐために、これらのアカウントを削除します。</string>
+    <string name="message_error_invalid_account">いくつかのアカウントのデータが破損しています。TwidereClassic のクラッシュを防ぐために、これらのアカウントを削除します。</string>
     <string name="message_format_compose_message_convert_to_status">このツイートは、<xliff:g id="name">%1$s</xliff:g> へのメッセージとして送信されます。よろしいですか？ 通常のツイートに変更すると、文字数が多くなります。</string>
     <string name="message_format_conversation_avatar_update">会話のアバターが変更されました</string>
     <string name="message_format_conversation_avatar_update_by_user">        <xliff:g example="User" id="by_user">%1$s</xliff:g> が会話のアバターを変更しました</string>
@@ -554,18 +554,18 @@
     <string name="message_info_buffer_queue_empty">Buffer のキューは空です。</string>
     <string name="message_join_conversation">会話に参加しました。</string>
     <string name="message_permission_request_compose_location">位置情報の権限は、ツイートに位置情報を追加するために必要です。</string>
-    <string name="message_permission_request_save_media">ストレージの権限は、Twidere がメディアを保存するために必要です。</string>
-    <string name="message_permission_request_share_media">ストレージの権限は、Twidere がメディアを他のアプリに共有するために必要です。</string>
+    <string name="message_permission_request_save_media">ストレージの権限は、TwidereClassic がメディアを保存するために必要です。</string>
+    <string name="message_permission_request_share_media">ストレージの権限は、TwidereClassic がメディアを他のアプリに共有するために必要です。</string>
     <string name="message_pin_status_confirm">このツイートを固定してもよろしいですか？ 以前設定した固定ツイートは解除されます。</string>
     <string name="message_please_wait">しばらくお待ちください…</string>
     <string name="message_promotions_reward">広告機能をオンにすれば、すべてのプレミアム機能が無料で使えます。
 ウルサイ通知などは一切ございません。</string>
-    <string name="message_status_reply_to_user_removed_explanation">TwitterはツイートしたユーザーのIDを常に返信に記載します。ユーザーIDを取り除いた場合、Twidereはこの返信を引用として送信し、コンテキストを保持します。</string>
+    <string name="message_status_reply_to_user_removed_explanation">TwitterはツイートしたユーザーのIDを常に返信に記載します。ユーザーIDを取り除いた場合、TwidereClassicはこの返信を引用として送信し、コンテキストを保持します。</string>
     <string name="message_status_scheduling_connect_buffer_hint">Buffer に接続すると、指定時刻のときにオフラインでも予約ツイートが行えるようになります。</string>
-    <string name="message_status_scheduling_connected_to_buffer">Twidere は Buffer に接続できるようになりました</string>
+    <string name="message_status_scheduling_connected_to_buffer">TwidereClassic は Buffer に接続できるようになりました</string>
     <string name="message_summary_type_sticker">[Sticker]</string>
-    <string name="message_sync_data_connect_hint">データを同期するために Twidere をネットワークストレージに接続する</string>
-    <string name="message_sync_data_synced_with_name">Twidere が <xliff:g example="ownCloud" id="name">%s</xliff:g> と同期されました</string>
+    <string name="message_sync_data_connect_hint">データを同期するために TwidereClassic をネットワークストレージに接続する</string>
+    <string name="message_sync_data_synced_with_name">TwidereClassic が <xliff:g example="ownCloud" id="name">%s</xliff:g> と同期されました</string>
     <string name="message_sync_disconnect_from_name_confirm"><xliff:g example="ownCloud" id="name">%s</xliff:g> から切断しますか？</string>
     <string name="message_sync_last_synced_time">最終同期: <xliff:g example="2017/1/1 12:00" id="time">%s</xliff:g></string>
     <string name="message_tab_field_is_required">フィールド \"<xliff:g example="Field" id="name">%s</xliff:g>\" が必要です</string>
@@ -716,9 +716,9 @@
     <string name="permission_description_preferences">設定の読み込み</string>
     <string name="permission_description_read">ツイートとキャッシュしたコンテンツの読み込み</string>
     <string name="permission_description_refresh">タイムラインの更新 (DMを含める)</string>
-    <string name="permission_description_shorten_status">送信するツイートへの Twidere のアクセスを許可し、ツイートを短縮できるようにします。</string>
-    <string name="permission_description_sync_timeline">既読位置情報への Twidere のアクセスを許可し、既読位置を同期できるようにします。</string>
-    <string name="permission_description_upload_media">送信するツイートのメディアへの Twidere のアクセスを許可し、メディアをアップロードできるようにします。</string>
+    <string name="permission_description_shorten_status">送信するツイートへの TwidereClassic のアクセスを許可し、ツイートを短縮できるようにします。</string>
+    <string name="permission_description_sync_timeline">既読位置情報への TwidereClassic のアクセスを許可し、既読位置を同期できるようにします。</string>
+    <string name="permission_description_upload_media">送信するツイートのメディアへの TwidereClassic のアクセスを許可し、メディアをアップロードできるようにします。</string>
     <string name="permission_description_write">データベースへの書き込み、ステータスの更新</string>
     <string name="permission_label_shorten_status">短縮ツイート</string>
     <string name="permission_label_sync_timeline">タイムライン同期</string>
@@ -844,7 +844,7 @@
     <string name="refresh_type_messages">メッセージ</string>
     <string name="refresh_type_trends">トレンド</string>
     <string name="remember_position">位置を記憶</string>
-    <string name="remember_position_summary">Twidere を閉じる時にリスト/タブの位置を記憶します。</string>
+    <string name="remember_position_summary">TwidereClassic を閉じる時にリスト/タブの位置を記憶します。</string>
     <string name="remove">削除</string>
     <string name="remove_from_filter">フィルターから削除</string>
     <string name="remove_sensitive_mark">不適切な内容のマークを消去</string>
@@ -889,14 +889,14 @@
     <string name="select_user_list">ユーザーリストを選択</string>
     <string name="send_anyway">送信する</string>
     <string name="send_at">送信</string>
-    <string name="send_crash_report">Twidereのクラッシュレポートを送信</string>
+    <string name="send_crash_report">TwidereClassicのクラッシュレポートを送信</string>
     <string name="send_direct_message">DMを送信</string>
     <string name="send_follow_request">フォローリクエストを送信</string>
     <string name="sending_direct_message">DM</string>
     <string name="sensitive_content_warning">このツイートには不適切な内容が含まれている可能性があります。続行しますか？</string>
     <string name="sent_follow_request_to_user">フォローリクエストを<xliff:g id="user">%s</xliff:g>に送信済み</string>
     <string name="server_address">サーバーのアドレス</string>
-    <string name="set_consumer_key_secret_message">Twidere はトークン規制が迫っているので、 https://apps.twitter.com/ でアプリを作成し、コンシューマーキーとシークレットを下に貼り付けて規制を回避してください。\nもしこのまま Twidere のキーを使い続けると、サインインできないかもしれません。</string>
+    <string name="set_consumer_key_secret_message">TwidereClassic はトークン規制が迫っているので、 https://apps.twitter.com/ でアプリを作成し、コンシューマーキーとシークレットを下に貼り付けて規制を回避してください。\nもしこのまま TwidereClassic のキーを使い続けると、サインインできないかもしれません。</string>
     <string name="settings_interface">インターフェース</string>
     <string name="settings_notifications">通知</string>
     <string name="settings_refresh">更新</string>
@@ -926,8 +926,8 @@
     <string name="sponsored_by">スポンサー</string>
     <string name="square">四角</string>
     <string name="state_blocking">ブロックしています</string>
-    <string name="status_format_source"><xliff:g example="Twidere for Android" id="source">%s</xliff:g></string>
-    <string name="status_format_time_source"><xliff:g example="0:00, Jan 1 2017" id="time">%1$s</xliff:g> · <xliff:g example="Twidere for Android" id="source">%2$s</xliff:g></string>
+    <string name="status_format_source"><xliff:g example="TwidereClassic for Android" id="source">%s</xliff:g></string>
+    <string name="status_format_time_source"><xliff:g example="0:00, Jan 1 2017" id="time">%1$s</xliff:g> · <xliff:g example="TwidereClassic for Android" id="source">%2$s</xliff:g></string>
     <string name="status_is_duplicate">既にあなたは同じツイートを送信済みです。</string>
     <string name="status_menu_title_format"><xliff:g id="name">%1$s</xliff:g>: <xliff:g id="text">%2$s</xliff:g></string>
     <string name="status_not_updated">ツイートは送信されませんでした。</string>
@@ -1016,7 +1016,7 @@
     <string name="title_nicknames">ニックネーム</string>
     <string name="title_open_source_license">オープンソースライセンス</string>
     <string name="title_pin_status_confirm">ツイートの固定</string>
-    <string name="title_premium_features_name">Twidere ∞</string>
+    <string name="title_premium_features_name">TwidereClassic ∞</string>
     <string name="title_promotions_reward">広告オン　特典</string>
     <string name="title_public_timeline">公開タイムライン</string>
     <string name="title_quick_action">クイック アクション</string>
@@ -1058,7 +1058,7 @@
     <!-- 'Tweet' here is a verb -->
     <string name="tweet_from_name"><xliff:g id="text">%1$s</xliff:g>からツイート投稿</string>
     <string name="tweet_hashtag">ツイート#<xliff:g id="text">%1$s</xliff:g></string>
-    <string name="twidere_test">Twidereテスト</string>
+    <string name="twidere_test">TwidereClassicテスト</string>
     <string name="type_name_to_search">検索する名前を入力</string>
     <string name="type_to_compose">メッセージを入力</string>
     <string name="unblocked_user"><xliff:g id="user">%s</xliff:g>のブロックを解除済み</string>
@@ -1082,8 +1082,8 @@
     <string name="updating_status_notification">ツイートの送信中...</string>
     <string name="uploader_version_incompatible">互換性のないメディアのアップロード先</string>
     <string name="usage_statistics">匿名利用状況データ</string>
-    <string name="usage_statistics_header_summary">Twidere は研究プロジェクトに参加しています。プロジェクトに参加する事で、Twidere や他のアプリがより良くなります。</string>
-    <string name="usage_statistics_notification_summary">Twidereの機能向上にご協力ください</string>
+    <string name="usage_statistics_header_summary">TwidereClassic は研究プロジェクトに参加しています。プロジェクトに参加する事で、TwidereClassic や他のアプリがより良くなります。</string>
+    <string name="usage_statistics_notification_summary">TwidereClassicの機能向上にご協力ください</string>
     <string name="user_blocked">このユーザーをブロックしました。</string>
     <string name="user_filter_name">ユーザー: <xliff:g id="name">%s</xliff:g></string>
     <string name="user_list_details">リストの詳細</string>

@@ -49,7 +49,7 @@
     <string name="api_url_format">API URL Τύπος</string>
     <string name="app_description">Η δική σου Twitter εφαρμογή</string>
     <!-- App name, normally you don't need to translate this. -->
-    <string name="app_name">Twidere</string>
+    <string name="app_name">TwidereClassic</string>
     <string name="auth_type_basic">Βασικός</string>
     <string name="auth_type_oauth">OAuth</string>
     <string name="auth_type_twip_o">Λειτουργία twip O</string>
@@ -83,7 +83,7 @@
     <!-- Parental Guidance Suggested. Some material may not be suitable for children. http://www.mpaa.org/film-ratings/ -->
     <!-- Parents Strongly Cautioned. Some material may be inappropriate for children under 13. http://www.mpaa.org/film-ratings/ -->
     <!-- Restricted. Under 17 requires accompanying parent or adult guardian. http://www.mpaa.org/film-ratings/ -->
-    <string name="label_data_provider">Πάροχος βάσης δεδομένων του Twidere</string>
+    <string name="label_data_provider">Πάροχος βάσης δεδομένων του TwidereClassic</string>
     <string name="label_refresh_service">Ανανέωση υπηρεσίας</string>
     <!-- Mastodon feature, post to mentioned users only -->
     <!-- Mastodon feature, post to followers only -->

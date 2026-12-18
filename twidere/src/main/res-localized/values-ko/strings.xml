@@ -190,9 +190,9 @@
     <string name="api_url_format">API 주소 형식</string>
     <string name="app_description">당신만의 트위터 앱</string>
     <!-- App name, normally you don't need to translate this. -->
-    <string name="app_name">Twidere</string>
-    <string name="app_restart_confirm">Twidere가 설정을 적용하기 위해 재시작됩니다.</string>
-    <string name="app_terminate_confirm">Twidere가 설정을 적용하기 위해 재시작됩니다.</string>
+    <string name="app_name">TwidereClassic</string>
+    <string name="app_restart_confirm">TwidereClassic가 설정을 적용하기 위해 재시작됩니다.</string>
+    <string name="app_terminate_confirm">TwidereClassic가 설정을 적용하기 위해 재시작됩니다.</string>
     <string name="appearance">모양</string>
     <string name="auth_type_basic">기본</string>
     <string name="auth_type_oauth">OAuth</string>
@@ -209,7 +209,7 @@
     <string name="bug_reports_summary">Powered by Fabric</string>
     <string name="builtin_dns_resolver">내장된 DNS 해석기 사용</string>
     <string name="cache_size_limit">캐시 크기 제한</string>
-    <string name="cant_load_all_replies_explanation">트위터의 서드파티 트위터 앱 제한 때문에 Twidere는 멘션에 접근할 수 없습니다. 따라서 Twidere는 모든 멘션을 불러올 수 없습니다.</string>
+    <string name="cant_load_all_replies_explanation">트위터의 서드파티 트위터 앱 제한 때문에 TwidereClassic는 멘션에 접근할 수 없습니다. 따라서 TwidereClassic는 모든 멘션을 불러올 수 없습니다.</string>
     <string name="cant_load_all_replies_message">모든 답글을 불러올 수 없습니다. &lt;a href=\"#dialog\";&gt;왜죠?&lt;/a&gt;</string>
     <string name="cards">카드</string>
     <string name="clear_cache">캐시 지우기</string>
@@ -290,7 +290,7 @@
     <string name="empty_content">내용 없음</string>
     <string name="error_info_oauth_timestamp_error">시스템 날짜와 시간 설정을 확인해주세요.</string>
     <string name="error_message">오류: <xliff:g id="message">%s</xliff:g></string>
-    <string name="error_message_device_incompatible">이 기기는 Twidere와 호환되지 않습니다. 최신 버전의 안드로이드 운영체제로 업데이트하시기를 권장합니다.\n아래에 정보를 남겨 주시면 기기를 제조하는 측에 전달하도록 하겠습니다.</string>
+    <string name="error_message_device_incompatible">이 기기는 TwidereClassic와 호환되지 않습니다. 최신 버전의 안드로이드 운영체제로 업데이트하시기를 권장합니다.\n아래에 정보를 남겨 주시면 기기를 제조하는 측에 전달하도록 하겠습니다.</string>
     <string name="error_message_media_message_attachment_not_supported">DM에 미디어 첨부는 지원하지 않습니다</string>
     <string name="error_message_media_message_too_many">미디어가 너무 많습니다</string>
     <string name="error_message_media_upload_failed">미디어 업로드에 실패했습니다.</string>
@@ -323,7 +323,7 @@
     <string name="extra_feature_description_sync_data">데이터를 Dropbox, Google Drive 등에 동기화하기</string>
     <string name="extra_feature_title_advanced_filters">향상된 필터</string>
     <!-- Enhanced (paid) features description -->
-    <string name="extra_features_description">Twidere를 지원하시고 확장 기능을 받으세요.</string>
+    <string name="extra_features_description">TwidereClassic를 지원하시고 확장 기능을 받으세요.</string>
     <string name="extra_features_pack_description">혹은, 앞으로의 릴리즈를 포함한 모든 기능이 담긴 기능 팩을 구매하세요.</string>
     <!-- Enhanced (paid) features title -->
     <string name="extra_features_restore_purchase_hint">이미 확장 기능을 구매하셨다면, \'복원\' 버튼을 눌러 구매 내역을 복원하세요.</string>
@@ -332,7 +332,7 @@
     <string name="fast_image_loading">빠른 이미지 불러오기</string>
     <string name="fast_image_loading_summary">이미지를 빨리 불러오려면 설정하고 이미지가 보이지 않으면 체크를 해재해 주십시오.</string>
     <string name="filter_everywhere">모든 곳에서 필터</string>
-    <string name="filter_everywhere_description">Twidere에서 다음과 같이 필터링합니다:
+    <string name="filter_everywhere_description">TwidereClassic에서 다음과 같이 필터링합니다:
   ·사용자의 트윗
   ·이 사용자에 대한 멘션
   ·이 사용자의 리트윗/인용</string>
@@ -427,7 +427,7 @@
     <!-- Restricted. Under 17 requires accompanying parent or adult guardian. http://www.mpaa.org/film-ratings/ -->
     <string name="label_content_rating_r">R</string>
     <string name="label_content_warning">콘텐츠 경고</string>
-    <string name="label_data_provider">Twidere 데이터베이스 제공자</string>
+    <string name="label_data_provider">TwidereClassic 데이터베이스 제공자</string>
     <string name="label_feedback_content">콘텐츠</string>
     <string name="label_feedback_title">제목</string>
     <string name="label_filter_scope_home">홈</string>
@@ -518,10 +518,10 @@
     <string name="mention_user"><xliff:g id="user">%s</xliff:g>님에게 멘션</string>
     <string name="mention_user_name"><xliff:g id="name">%1$s</xliff:g> 님에게 답글하기</string>
     <string name="mentions_only">멘션만</string>
-    <string name="message_account_delete_confirm">이 계정이 Twidere에서 삭제됩니다.</string>
+    <string name="message_account_delete_confirm">이 계정이 TwidereClassic에서 삭제됩니다.</string>
     <string name="message_api_data_corrupted">API 데이터가 파손되었습니다.</string>
     <string name="message_api_url_format_help">[DOMAIN]: 트위터 API 도메인.\n예: https://[DOMAIN].twitter.com/ 은 https://api.twitter.com/. 으로 교체됩니다.</string>
-    <string name="message_app_crashed">Twidere에서 버그가 발생했습니다. 이 버그를 제보해주시면 제가 문제를 해결하는 걸 도와주실 수 있습니다.</string>
+    <string name="message_app_crashed">TwidereClassic에서 버그가 발생했습니다. 이 버그를 제보해주시면 제가 문제를 해결하는 걸 도와주실 수 있습니다.</string>
     <string name="message_auto_refresh_confirm">새 트윗을 가져오도록 자동 새로고침 하시겠습니까?</string>
     <string name="message_blocked_user"><xliff:g id="user">%s</xliff:g>님을 차단했습니다.</string>
     <string name="message_buffer_delete_schedule_confirm">이 일정을 삭제하시겠습니까?</string>
@@ -533,7 +533,7 @@
     <string name="message_direct_message_sent">쪽지가 전송되었습니다.</string>
     <string name="message_error_buffer_connection_failed">Buffer에 연결할 수 없습니다</string>
     <string name="message_error_buffer_media_not_supported">Buffer로 미디어 예약 작성은 아직 지원하지 않습니다.</string>
-    <string name="message_error_invalid_account">일부 계정 데이터가 손상되어, Twidere 크래시 방질르 위해 계정을 삭제합니다.</string>
+    <string name="message_error_invalid_account">일부 계정 데이터가 손상되어, TwidereClassic 크래시 방질르 위해 계정을 삭제합니다.</string>
     <string name="message_format_compose_message_convert_to_status">이 트윗은<xliff:g id="name">%1$s</xliff:g> 메시지로 보내집니다. 계속하시겠습니까? 일반 트윗으로 변환하실 때 추가적인 문자가 들어갑니다.</string>
     <string name="message_format_conversation_avatar_update">대화 아바타 변경됨</string>
     <string name="message_format_conversation_avatar_update_by_user"><xliff:g example="User" id="by_user">%1$s</xliff:g>님이 대화 아바타를 변경했습니다.</string>
@@ -546,18 +546,18 @@
     <string name="message_gif_sharing_introduction">GIPHY로 GIF 검색 &amp; 공유하기</string>
     <string name="message_info_buffer_queue_empty">Buffer가 비어있습니다</string>
     <string name="message_join_conversation">참여 중인 대화</string>
-    <string name="message_permission_request_compose_location">Twidere가 트윗에 위치 정보를 추가하기 위해서 위치 권한이 필요합니다.</string>
-    <string name="message_permission_request_save_media">Twidere가 미디어를 저장하기 위해 저장소 권한이 필요합니다.</string>
-    <string name="message_permission_request_share_media">Twidere는 다른 앱과 미디어를 공유하기 위해 저장소 권한이 필요합니다.</string>
+    <string name="message_permission_request_compose_location">TwidereClassic가 트윗에 위치 정보를 추가하기 위해서 위치 권한이 필요합니다.</string>
+    <string name="message_permission_request_save_media">TwidereClassic가 미디어를 저장하기 위해 저장소 권한이 필요합니다.</string>
+    <string name="message_permission_request_share_media">TwidereClassic는 다른 앱과 미디어를 공유하기 위해 저장소 권한이 필요합니다.</string>
     <string name="message_pin_status_confirm">이 트윗을 고정하시겠습니까? 기존에 고정한 트윗 대신 고정됩니다.</string>
     <string name="message_please_wait">기다려 주세요.</string>
     <string name="message_promotions_reward">프로모션을 활성화해서 모든 확장 기능을 무료로 사용해보세요. 전혀 방해되지 않을 거에요!</string>
     <string name="message_status_reply_to_user_removed_explanation">트위터는 트윗 답글 시 항상 작성자에게 멘션이 가도록 하고 있습니다. 원본 글이 삭제된다면, 트위터는 문맥 보존을 위해 인용 답장을 사용합니다.</string>
     <string name="message_status_scheduling_connect_buffer_hint">오프라인 상태에서도 트윗을 예약할 수 있는 Buffer에 연결</string>
-    <string name="message_status_scheduling_connected_to_buffer">Twidere가 buffer에 연결되었습니다.</string>
+    <string name="message_status_scheduling_connected_to_buffer">TwidereClassic가 buffer에 연결되었습니다.</string>
     <string name="message_summary_type_sticker">[스티커]</string>
-    <string name="message_sync_data_connect_hint">데이터 동기화를 위해 Twidere를 네트워크 저장소와 연결</string>
-    <string name="message_sync_data_synced_with_name">지금부터 Twidere를 <xliff:g example="ownCloud" id="name">%s</xliff:g>와 동기합니다.</string>
+    <string name="message_sync_data_connect_hint">데이터 동기화를 위해 TwidereClassic를 네트워크 저장소와 연결</string>
+    <string name="message_sync_data_synced_with_name">지금부터 TwidereClassic를 <xliff:g example="ownCloud" id="name">%s</xliff:g>와 동기합니다.</string>
     <string name="message_sync_disconnect_from_name_confirm"><xliff:g example="ownCloud" id="name">%s</xliff:g>와의 연결을 끊겠습니까?</string>
     <string name="message_sync_last_synced_time">마지막 동기화: <xliff:g example="2017/1/1 12:00" id="time">%s</xliff:g></string>
     <string name="message_tab_field_is_required">필드 \"<xliff:g example="Field" id="name">%s</xliff:g>\"가 필요합니다.</string>
@@ -706,9 +706,9 @@
     <string name="permission_description_preferences">읽기 설정</string>
     <string name="permission_description_read">읽은 트윗과 캐쉬된 콘텐츠</string>
     <string name="permission_description_refresh">타임라인 새로고침 (쪽지 포함)</string>
-    <string name="permission_description_shorten_status">앱은 Twidere에서 트윗을 단축할 수 있으며, 앱이 단축된 트윗을 전송하기 위해 당신의 트윗에 접근할 수 있습니다.</string>
-    <string name="permission_description_sync_timeline">앱은 Twidere에서 읽은 위치를 동기화할 수 있으며, 앱이 읽은 위치에 접근할 수 있습니다.</string>
-    <string name="permission_description_upload_media">앱은 Twidere에서 미디어를 업로드할 수 있으며, 앱이 당신의 트윗에 있는 미디어에 접근할 수 있습니다.</string>
+    <string name="permission_description_shorten_status">앱은 TwidereClassic에서 트윗을 단축할 수 있으며, 앱이 단축된 트윗을 전송하기 위해 당신의 트윗에 접근할 수 있습니다.</string>
+    <string name="permission_description_sync_timeline">앱은 TwidereClassic에서 읽은 위치를 동기화할 수 있으며, 앱이 읽은 위치에 접근할 수 있습니다.</string>
+    <string name="permission_description_upload_media">앱은 TwidereClassic에서 미디어를 업로드할 수 있으며, 앱이 당신의 트윗에 있는 미디어에 접근할 수 있습니다.</string>
     <string name="permission_description_write">데이터베이스에 기록, 상태 변경</string>
     <string name="permission_label_shorten_status">트윗 단축</string>
     <string name="permission_label_sync_timeline">타임라인 동기화</string>
@@ -826,7 +826,7 @@
     <string name="refresh_type_messages">쪽지</string>
     <string name="refresh_type_trends">관심사</string>
     <string name="remember_position">위치 기억하기</string>
-    <string name="remember_position_summary">Twidere를 종료하기 전에 리스트, 탭의 위치를 기억합니다</string>
+    <string name="remember_position_summary">TwidereClassic를 종료하기 전에 리스트, 탭의 위치를 기억합니다</string>
     <string name="remove">제거</string>
     <string name="remove_from_filter">필터에서 제거</string>
     <string name="remove_sensitive_mark">민감한 콘텐츠 등록 해제</string>
@@ -870,14 +870,14 @@
     <string name="select_user_list">사용자 리스트 선택</string>
     <string name="send_anyway">무시하고 보내기</string>
     <string name="send_at">전송</string>
-    <string name="send_crash_report">Twidere 튕김 오류 보고하기</string>
+    <string name="send_crash_report">TwidereClassic 튕김 오류 보고하기</string>
     <string name="send_direct_message">쪽지 보내기</string>
     <string name="send_follow_request">팔로우 요청 보내기</string>
     <string name="sending_direct_message">쪽지 보내는 중</string>
     <string name="sensitive_content_warning">이 트윗은 민감한 컨텐츠를 포함하고 있을 수 있습니다. 진행 하시겠습니까?</string>
     <string name="sent_follow_request_to_user"><xliff:g id="user">%s</xliff:g>님에게 팔로우 요청을 받았습니다.</string>
     <string name="server_address">서버 주소</string>
-    <string name="set_consumer_key_secret_message">Twidere가 토큰 리밋에 걸리면, https://apps.twitter.com/ 에 접속해 어플리케이션을 만들어 컨슈머 키와 컨슈머 시크릿을 붙여넣으십시오.\n만약 기본 키를 계속 사용하면 로그인하지 못할 수도 있습니다.</string>
+    <string name="set_consumer_key_secret_message">TwidereClassic가 토큰 리밋에 걸리면, https://apps.twitter.com/ 에 접속해 어플리케이션을 만들어 컨슈머 키와 컨슈머 시크릿을 붙여넣으십시오.\n만약 기본 키를 계속 사용하면 로그인하지 못할 수도 있습니다.</string>
     <string name="settings_interface">인터페이스</string>
     <string name="settings_notifications">알림</string>
     <string name="settings_refresh">새로고침</string>
@@ -907,8 +907,8 @@
     <string name="sponsored_by">후원자</string>
     <string name="square">네모</string>
     <string name="state_blocking">차단 중</string>
-    <string name="status_format_source"><xliff:g example="Twidere for Android" id="source">%s</xliff:g></string>
-    <string name="status_format_time_source"><xliff:g example="0:00, Jan 1 2017" id="time">%1$s</xliff:g> · <xliff:g example="Twidere for Android" id="source">%2$s</xliff:g></string>
+    <string name="status_format_source"><xliff:g example="TwidereClassic for Android" id="source">%s</xliff:g></string>
+    <string name="status_format_time_source"><xliff:g example="0:00, Jan 1 2017" id="time">%1$s</xliff:g> · <xliff:g example="TwidereClassic for Android" id="source">%2$s</xliff:g></string>
     <string name="status_is_duplicate">중복된 트윗입니다.</string>
     <string name="status_menu_title_format"><xliff:g id="name">%1$s</xliff:g>:<xliff:g id="text">%2$s</xliff:g></string>
     <string name="status_not_updated">트윗이 보내지지 않았습니다.</string>
@@ -997,7 +997,7 @@
     <string name="title_nicknames">별명</string>
     <string name="title_open_source_license">오픈 소스 라이센스</string>
     <string name="title_pin_status_confirm">트윗 고정하기</string>
-    <string name="title_premium_features_name">Twidere ∞</string>
+    <string name="title_premium_features_name">TwidereClassic ∞</string>
     <string name="title_promotions_reward">프로모션 보상</string>
     <string name="title_public_timeline">공개 타임라인</string>
     <string name="title_quick_action">빠른 동작</string>
@@ -1039,7 +1039,7 @@
     <!-- 'Tweet' here is a verb -->
     <string name="tweet_from_name"><xliff:g id="text">%1$s</xliff:g>를 트윗하기</string>
     <string name="tweet_hashtag">#<xliff:g id="text">%1$s</xliff:g> 트윗</string>
-    <string name="twidere_test">Twidere 테스트</string>
+    <string name="twidere_test">TwidereClassic 테스트</string>
     <string name="type_name_to_search">검색할 이름 입력</string>
     <string name="type_to_compose">작성 유형</string>
     <string name="unblocked_user"><xliff:g id="user">%s</xliff:g>님을 차단해제했습니다.</string>
@@ -1063,8 +1063,8 @@
     <string name="updating_status_notification">트윗을 보내는 중...</string>
     <string name="uploader_version_incompatible">호환되지 않는 미디어 업로더</string>
     <string name="usage_statistics">사용 통계</string>
-    <string name="usage_statistics_header_summary">Twidere는 일부 연구 프로젝트에 참여하고 있습니다. 프로젝트에 참여하면 Twidere와 다른 앱들을 향상시킬 수 있을 것입니다.</string>
-    <string name="usage_statistics_notification_summary">Twidere를 보완하는데 도와주세요!</string>
+    <string name="usage_statistics_header_summary">TwidereClassic는 일부 연구 프로젝트에 참여하고 있습니다. 프로젝트에 참여하면 TwidereClassic와 다른 앱들을 향상시킬 수 있을 것입니다.</string>
+    <string name="usage_statistics_notification_summary">TwidereClassic를 보완하는데 도와주세요!</string>
     <string name="user_blocked">사용자 차단</string>
     <string name="user_filter_name">사용자: <xliff:g id="name">%s</xliff:g></string>
     <string name="user_list_details">리스트 상세 정보</string>

@@ -190,9 +190,9 @@
     <string name="api_url_format">Formát adresy URL rozhraní API</string>
     <string name="app_description">Vaše vlastní Twitter aplikace</string>
     <!-- App name, normally you don't need to translate this. -->
-    <string name="app_name">Twidere</string>
-    <string name="app_restart_confirm">Pro aktivaci nastavení se Twidere restartuje.</string>
-    <string name="app_terminate_confirm">Pro aktivaci nastavení se Twidere ukončí.</string>
+    <string name="app_name">TwidereClassic</string>
+    <string name="app_restart_confirm">Pro aktivaci nastavení se TwidereClassic restartuje.</string>
+    <string name="app_terminate_confirm">Pro aktivaci nastavení se TwidereClassic ukončí.</string>
     <string name="appearance">Vzhled</string>
     <string name="auth_type_basic">Základní</string>
     <string name="auth_type_oauth">OAuth</string>
@@ -209,7 +209,7 @@
     <string name="bug_reports_summary">Pohání nás Fabric</string>
     <string name="builtin_dns_resolver">Vestavěný DNS rezolvér</string>
     <string name="cache_size_limit">Maximální velikost mezipaměti</string>
-    <string name="cant_load_all_replies_explanation">Kvůli omezení Twitteru vůči twitter applikacím třetích stran nemá Twidere žádný přístup k odpovědím na tweet, nemůžeme zaručit, že Twidere bude moci načíst všechny odpovědi na tweet.</string>
+    <string name="cant_load_all_replies_explanation">Kvůli omezení Twitteru vůči twitter applikacím třetích stran nemá TwidereClassic žádný přístup k odpovědím na tweet, nemůžeme zaručit, že TwidereClassic bude moci načíst všechny odpovědi na tweet.</string>
     <string name="cant_load_all_replies_message">Nemohu načíst všechny odpovědi. &lt;a href=\"#dialog\";&gt;Proč?&lt;/a&gt;</string>
     <string name="cards">Karty</string>
     <string name="clear_cache">Vymazat mezipaměť</string>
@@ -290,7 +290,7 @@
     <string name="empty_content">Prázdný obsah</string>
     <string name="error_info_oauth_timestamp_error">Prosím, zkontrolujte nastavení data &amp; času svého systému.</string>
     <string name="error_message">Error: <xliff:g id="message">%s</xliff:g></string>
-    <string name="error_message_device_incompatible">Toto zařízení není s Twidere kompatibilní, upgrade na poslední verzi Androidu se doporučuje.\nMůžete zaslat níže uvedenou informaci a tím mi pomoci nahlásit chybu výrobci zařízení.</string>
+    <string name="error_message_device_incompatible">Toto zařízení není s TwidereClassic kompatibilní, upgrade na poslední verzi Androidu se doporučuje.\nMůžete zaslat níže uvedenou informaci a tím mi pomoci nahlásit chybu výrobci zařízení.</string>
     <string name="error_message_media_message_attachment_not_supported">Připojení médií k DM není podporováno</string>
     <string name="error_message_media_message_too_many">Příliš mnoho médií</string>
     <string name="error_message_media_upload_failed">Nahrání médií selhalo.</string>
@@ -323,7 +323,7 @@
     <string name="extra_feature_description_sync_data">Synchronizovat data s Dropbox, Google Drive atd.</string>
     <string name="extra_feature_title_advanced_filters">Pokročilé filtry</string>
     <!-- Enhanced (paid) features description -->
-    <string name="extra_features_description">Podpořte Twidere a získejte rozšířené funkce</string>
+    <string name="extra_features_description">Podpořte TwidereClassic a získejte rozšířené funkce</string>
     <string name="extra_features_pack_description">Nebo získejte všechny funkce zakoupením balíčku funkcí (včetně funkcí v budoucích verzích)</string>
     <!-- Enhanced (paid) features title -->
     <string name="extra_features_restore_purchase_hint">Pokud jste již rozšířené funkce zakoupili, můžete použít \'Obnovit\' k obnovení koupě.</string>
@@ -332,7 +332,7 @@
     <string name="fast_image_loading">Rychlý náčet obrázků</string>
     <string name="fast_image_loading_summary">Umožní rychlejší náčet obrázků, vypněte, pokud se některé obrázky nemohou zobrazit.</string>
     <string name="filter_everywhere">Fitrovat všude</string>
-    <string name="filter_everywhere_description">Toto bude v Twidere filtrováno:\n ·Tweety uživatelů\n ·Tweety zmiňující tohoto uživatele\n ·Retweety/citace tohoto uživatele</string>
+    <string name="filter_everywhere_description">Toto bude v TwidereClassic filtrováno:\n ·Tweety uživatelů\n ·Tweety zmiňující tohoto uživatele\n ·Retweety/citace tohoto uživatele</string>
     <string name="filter_type_keywords">Klíčová slova</string>
     <string name="filter_type_links">Odkazy</string>
     <string name="filter_type_sources">Zdroje</string>
@@ -420,7 +420,7 @@
     <!-- Restricted. Under 17 requires accompanying parent or adult guardian. http://www.mpaa.org/film-ratings/ -->
     <string name="label_content_rating_r">R</string>
     <string name="label_content_warning">Varování k obsahu</string>
-    <string name="label_data_provider">Poskytovatel databáze pro Twidere</string>
+    <string name="label_data_provider">Poskytovatel databáze pro TwidereClassic</string>
     <string name="label_feedback_content">Obsah</string>
     <string name="label_feedback_title">Název</string>
     <string name="label_filter_apply_to">Provést na&#8230;</string>
@@ -520,10 +520,10 @@
     <string name="mention_user">Zmínit <xliff:g id="user">%s</xliff:g></string>
     <string name="mention_user_name">Zmínit <xliff:g id="name">%1$s</xliff:g></string>
     <string name="mentions_only">Pouze zmínky</string>
-    <string name="message_account_delete_confirm">Tento účet bude z Twidere odtraněn.</string>
+    <string name="message_account_delete_confirm">Tento účet bude z TwidereClassic odtraněn.</string>
     <string name="message_api_data_corrupted">Poškozená API data.</string>
     <string name="message_api_url_format_help">[DOMAIN]: Twitter API doména.\nPříklad: https://[DOMAIN].twitter.com/ bude nahrazena na https://api.twitter.com/.</string>
-    <string name="message_app_crashed">Twidere se zbořila. Odešlete hlášení o chybě a tím mi pomůžete chybu napravit.</string>
+    <string name="message_app_crashed">TwidereClassic se zbořila. Odešlete hlášení o chybě a tím mi pomůžete chybu napravit.</string>
     <string name="message_auto_refresh_confirm">Zapnout samo-obnovení za účelem automatického načtení tweetů?</string>
     <string name="message_blocked_user"><xliff:g id="user">%s</xliff:g> blokován.</string>
     <string name="message_buffer_delete_schedule_confirm">Smazat tento plán?</string>
@@ -535,7 +535,7 @@
     <string name="message_direct_message_sent">Přímá zpráva odeslána.</string>
     <string name="message_error_buffer_connection_failed">Nemohu se spojit s Bufferem.</string>
     <string name="message_error_buffer_media_not_supported">Plánování médií s Bufferem jesště není podporováno</string>
-    <string name="message_error_invalid_account">Data některých  účtů jsou poškozená, Twidere odstraní tyto účty, aby se nezbořil.</string>
+    <string name="message_error_invalid_account">Data některých  účtů jsou poškozená, TwidereClassic odstraní tyto účty, aby se nezbořil.</string>
     <string name="message_format_compose_message_convert_to_status">Tento tweet bude odeslán jako zpráva uživateli <xliff:g id="name">%1$s</xliff:g>, pokračovat? Konverze na normální tweet přinese jeden znak navíc.</string>
     <string name="message_format_conversation_avatar_update">Avatar konverzace změněn</string>
     <string name="message_format_conversation_avatar_update_by_user"><xliff:g example="User" id="by_user">%1$s</xliff:g> změnil avatara konverzace</string>
@@ -665,7 +665,7 @@
     <string name="select_account">Vyberte účet</string>
     <string name="select_accounts">Vybrat účty</string>
     <string name="select_user">Vybrat uživatele</string>
-    <string name="send_crash_report">Odeslat hlášení o pádu Twidere</string>
+    <string name="send_crash_report">Odeslat hlášení o pádu TwidereClassic</string>
     <string name="send_direct_message">Poslat DM</string>
     <string name="server_address">Adresa serveru</string>
     <string name="settings_interface">Rozhraní</string>
@@ -730,7 +730,7 @@
     <string name="title_mentions">Zmínky</string>
     <string name="title_nicknames">Přezdívky</string>
     <string name="title_open_source_license">Licence otevřeného kódu</string>
-    <string name="title_premium_features_name">Twidere ∞</string>
+    <string name="title_premium_features_name">TwidereClassic ∞</string>
     <string name="title_retweet_quote_confirm">Retweetovat sledujícím?</string>
     <string name="title_search">Hledat</string>
     <string name="title_set_nickname">Nastavit přezdívku</string>

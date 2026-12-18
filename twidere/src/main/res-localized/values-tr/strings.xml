@@ -190,9 +190,9 @@
     <string name="api_url_format">API URL Format</string>
     <string name="app_description">Senin Twitter uygulaman</string>
     <!-- App name, normally you don't need to translate this. -->
-    <string name="app_name">Twidere</string>
-    <string name="app_restart_confirm">Ayarların etkin olması için Twidere\'yi yeniden başlat.</string>
-    <string name="app_terminate_confirm">Twidere ayarları uygulamak için kapatılacak.</string>
+    <string name="app_name">TwidereClassic</string>
+    <string name="app_restart_confirm">Ayarların etkin olması için TwidereClassic\'yi yeniden başlat.</string>
+    <string name="app_terminate_confirm">TwidereClassic ayarları uygulamak için kapatılacak.</string>
     <string name="appearance">Görünüm</string>
     <string name="auth_type_basic">Temel</string>
     <string name="auth_type_oauth">OAuth</string>
@@ -209,7 +209,7 @@
     <string name="bug_reports_summary">Fabric tarafından desteklenmektedir</string>
     <string name="builtin_dns_resolver">Yerleşik DNS çözümleyicisi</string>
     <string name="cache_size_limit">Önbellek boyutu sınırı</string>
-    <string name="cant_load_all_replies_explanation">Twitter üçüncü parti yazılımlara limit uygulamakta olup, Twidere tweet cevaplarına erişemeyebilir, bundan dolayısıyla Twidere tüm cevapları listeleme garantisini verememektedir.</string>
+    <string name="cant_load_all_replies_explanation">Twitter üçüncü parti yazılımlara limit uygulamakta olup, TwidereClassic tweet cevaplarına erişemeyebilir, bundan dolayısıyla TwidereClassic tüm cevapları listeleme garantisini verememektedir.</string>
     <string name="cant_load_all_replies_message">Tüm cevaplar yüklenemedi. &lt;a href=\"#dialog\";&gt;Neden?&lt;/a&gt;</string>
     <string name="cards">Kartlar</string>
     <string name="clear_cache">Önbelleği temizle</string>
@@ -290,7 +290,7 @@
     <string name="empty_content">Boş içerik</string>
     <string name="error_info_oauth_timestamp_error">Sistem tarihinizi kontrol edin &amp; time settings.</string>
     <string name="error_message">Hata: <xliff:g id="message">%s</xliff:g></string>
-    <string name="error_message_device_incompatible">Bu cihaz Twidere ile uyumlu değildir, en son Android işletim sistemi yükseltme önerilir.\nYardımcı olabilmek için aşağıdaki bilgileri gönderebilirsiniz.</string>
+    <string name="error_message_device_incompatible">Bu cihaz TwidereClassic ile uyumlu değildir, en son Android işletim sistemi yükseltme önerilir.\nYardımcı olabilmek için aşağıdaki bilgileri gönderebilirsiniz.</string>
     <string name="error_message_media_message_attachment_not_supported">Desteklenmeyen DM için medya ekle</string>
     <string name="error_message_media_message_too_many">Çok fazla medya</string>
     <string name="error_message_media_upload_failed">Medya aktarımı başarısız.</string>
@@ -332,7 +332,7 @@
     <string name="fast_image_loading">Hızlı foto yükleme</string>
     <string name="fast_image_loading_summary">Etkinleştirmek resimleri hızlı yüklemeyi gerçekleştirir, kapatırsanız bazı resimleri göremeyebilirsiniz.</string>
     <string name="filter_everywhere">Heryeri filtrele</string>
-    <string name="filter_everywhere_description">Şunlar Twidere\'de filtrelenecektir:\n. Kullanıcının tweetleri\n. Bu kullanıcının mentionlandığı tweetler\n. Bu kullanıcının Retweetleri/Alıntıları</string>
+    <string name="filter_everywhere_description">Şunlar TwidereClassic\'de filtrelenecektir:\n. Kullanıcının tweetleri\n. Bu kullanıcının mentionlandığı tweetler\n. Bu kullanıcının Retweetleri/Alıntıları</string>
     <string name="filter_type_keywords">Anahtar kelimeler</string>
     <string name="filter_type_links">Kısayollar</string>
     <string name="filter_type_sources">Kaynaklar</string>
@@ -419,7 +419,7 @@
     <!-- Restricted. Under 17 requires accompanying parent or adult guardian. http://www.mpaa.org/film-ratings/ -->
     <string name="label_content_rating_r">18 yaş üstü</string>
     <string name="label_content_warning">İçerik uyarısı</string>
-    <string name="label_data_provider">Twidere veritabanı sağlayıcı</string>
+    <string name="label_data_provider">TwidereClassic veritabanı sağlayıcı</string>
     <string name="label_feedback_content">İçerik</string>
     <string name="label_feedback_title">Başlık</string>
     <string name="label_filter_apply_to">&#8230;\'ya uygula</string>
@@ -518,10 +518,10 @@
     <string name="mention_user">dahil et: <xliff:g id="user">%s</xliff:g></string>
     <string name="mention_user_name"><xliff:g id="name">%1$s</xliff:g> \'e söyle</string>
     <string name="mentions_only">Sadece bahsedenler</string>
-    <string name="message_account_delete_confirm">Bu hesap Twidere\'den silinecek.</string>
+    <string name="message_account_delete_confirm">Bu hesap TwidereClassic\'den silinecek.</string>
     <string name="message_api_data_corrupted">API verisi bozulmuş.</string>
     <string name="message_api_url_format_help">[DOMAIN]: Twitter API domain.\nExample: https://[DOMAIN].twitter.com/ adı https://api.twitter.com/ için değiştirilecek.</string>
-    <string name="message_app_crashed">Twidere çöktü. Bu sorunu gidermek için hata raporu gönder.</string>
+    <string name="message_app_crashed">TwidereClassic çöktü. Bu sorunu gidermek için hata raporu gönder.</string>
     <string name="message_auto_refresh_confirm">Yeni tweetleri otomatik almak için oto yenilemek etkinleştirilsin mi?</string>
     <string name="message_blocked_user"><xliff:g id="user">%s</xliff:g> engelledi.</string>
     <string name="message_buffer_delete_schedule_confirm">Bu zamanlamayı silmek istiyor musunuz?</string>
@@ -533,7 +533,7 @@
     <string name="message_direct_message_sent">Doğrudan mesaj gönderildi.</string>
     <string name="message_error_buffer_connection_failed">Arabelleğe bağlantı kurulamadı</string>
     <string name="message_error_buffer_media_not_supported">Arabellek ile medya zamanlama henüz desteklenmiyor</string>
-    <string name="message_error_invalid_account">Bazı hesap verileri bozuk, Twidere çökmeyi önlemek için bu hesapları kaldıracak.</string>
+    <string name="message_error_invalid_account">Bazı hesap verileri bozuk, TwidereClassic çökmeyi önlemek için bu hesapları kaldıracak.</string>
     <string name="message_format_compose_message_convert_to_status">Bu tweet <xliff:g id="name">%1$s</xliff:g>\'a bir mesaj olarak gönderilecek, devam edilsin mi? Normal bir tweete dönüştürmek fazladan bir karakter kullanacaktır.</string>
     <string name="message_format_conversation_avatar_update">Konuşma avatarı değiştirildi</string>
     <string name="message_format_conversation_avatar_update_by_user"><xliff:g example="User" id="by_user">%1$s</xliff:g> konuşma avatarını değiştirdi</string>
@@ -546,18 +546,18 @@
     <string name="message_gif_sharing_introduction">GIF arama &amp; paylaşma GIPHY tarafından sağlanıyor</string>
     <string name="message_info_buffer_queue_empty">Arabellek kuyruğu boş</string>
     <string name="message_join_conversation">Sohbete katıldı.</string>
-    <string name="message_permission_request_compose_location">Twidere, tweetlerinize konum ekleyebilmek için konum iznine ihtiyaç duyuyor.</string>
-    <string name="message_permission_request_save_media">Twidere, veri saklayabilmek için depolama iznine ihtiyaç duyuyor.</string>
-    <string name="message_permission_request_share_media">Twidere, bazı uygulamalara medya paylaşmak için depolama iznine ihtiyaç duyuyor.</string>
+    <string name="message_permission_request_compose_location">TwidereClassic, tweetlerinize konum ekleyebilmek için konum iznine ihtiyaç duyuyor.</string>
+    <string name="message_permission_request_save_media">TwidereClassic, veri saklayabilmek için depolama iznine ihtiyaç duyuyor.</string>
+    <string name="message_permission_request_share_media">TwidereClassic, bazı uygulamalara medya paylaşmak için depolama iznine ihtiyaç duyuyor.</string>
     <string name="message_pin_status_confirm">Bu tweet sabitlensin mi? bu, önceden sabitlenmiş tweetin yerini alacaktır.</string>
     <string name="message_please_wait">Lütfen bekleyin.</string>
     <string name="message_promotions_reward">Bütün gelişmiş özellikleri ücretsiz kullanmak için promosyonları etkinleştirin, sizi rahatsız etmeyeceğimize söz veriyoruz!</string>
-    <string name="message_status_reply_to_user_removed_explanation">Twitter, cevaplarda tweet yazarının her zaman mentionlanmasını sağlar. Eğer tweet yazarı kaldırılmışsa, Twidere içeriği korumak için bu cevabı alıntı olarak gönderecektir.</string>
+    <string name="message_status_reply_to_user_removed_explanation">Twitter, cevaplarda tweet yazarının her zaman mentionlanmasını sağlar. Eğer tweet yazarı kaldırılmışsa, TwidereClassic içeriği korumak için bu cevabı alıntı olarak gönderecektir.</string>
     <string name="message_status_scheduling_connect_buffer_hint">Arabelleğe bağlanarak çevrimdışıyken dahi tweetleri zamanlayın</string>
-    <string name="message_status_scheduling_connected_to_buffer">Twidere artık arabelleğe bağlı</string>
+    <string name="message_status_scheduling_connected_to_buffer">TwidereClassic artık arabelleğe bağlı</string>
     <string name="message_summary_type_sticker">[Sticker]</string>
-    <string name="message_sync_data_connect_hint">Veri eşitlemek için Twidere\'yi ağ depolama alanıyla bağlayın</string>
-    <string name="message_sync_data_synced_with_name">Twidere artık <xliff:g example="ownCloud" id="name">%s </xliff:g> ile senkronize</string>
+    <string name="message_sync_data_connect_hint">Veri eşitlemek için TwidereClassic\'yi ağ depolama alanıyla bağlayın</string>
+    <string name="message_sync_data_synced_with_name">TwidereClassic artık <xliff:g example="ownCloud" id="name">%s </xliff:g> ile senkronize</string>
     <string name="message_sync_disconnect_from_name_confirm"><xliff:g example="ownCloud" id="name">%s</xliff:g> ile bağlantı kesilsin mi?</string>
     <string name="message_sync_last_synced_time">Son senkronize ediliş: <xliff:g example="2017/1/1 12:00" id="time">%s </xliff:g></string>
     <string name="message_tab_field_is_required">\"<xliff:g example="Field" id="name">%s</xliff:g>\" alanı gereklidir</string>
@@ -697,9 +697,9 @@
     <string name="permission_description_preferences">Ayarları oku</string>
     <string name="permission_description_read">Tweetleri ve önyüklenmiş bazı içerikleri oku</string>
     <string name="permission_description_refresh">Zaman akışını yenile (Direkt mesajlar dahil)</string>
-    <string name="permission_description_shorten_status">Twidere uygulaması tweet kısaltma kullanabilir, o yüzden tweet gönderme yetkisi istemektedir.</string>
-    <string name="permission_description_sync_timeline">Twidere uygulaması pozisyonunuzu görme özelliğini kullanabilir, o yüzden pozisyon görüntüleme yetkisi istemektedir.</string>
-    <string name="permission_description_upload_media">Twidere uygulaması medya gönderme özelliğini kullanmaktadır, o yüzden medya görüntüleme yetkisi istemektedir.</string>
+    <string name="permission_description_shorten_status">TwidereClassic uygulaması tweet kısaltma kullanabilir, o yüzden tweet gönderme yetkisi istemektedir.</string>
+    <string name="permission_description_sync_timeline">TwidereClassic uygulaması pozisyonunuzu görme özelliğini kullanabilir, o yüzden pozisyon görüntüleme yetkisi istemektedir.</string>
+    <string name="permission_description_upload_media">TwidereClassic uygulaması medya gönderme özelliğini kullanmaktadır, o yüzden medya görüntüleme yetkisi istemektedir.</string>
     <string name="permission_description_write">Veritabanına yaz, durumu güncelle</string>
     <string name="permission_label_shorten_status">Tweet kısalt</string>
     <string name="permission_label_sync_timeline">Zaman akışını senk. et</string>
@@ -788,7 +788,7 @@
     <string name="refresh_type_messages">Mesajlar</string>
     <string name="refresh_type_trends">Gündem</string>
     <string name="remember_position">Konumu hatırla</string>
-    <string name="remember_position_summary">Liste/Sekme konumunu Twidere kapanmadan kaydet</string>
+    <string name="remember_position_summary">Liste/Sekme konumunu TwidereClassic kapanmadan kaydet</string>
     <string name="remove">Kaldır</string>
     <string name="remove_from_filter">Filtreden kaldır</string>
     <string name="remove_sensitive_mark">Hassas işaretini kaldır</string>
@@ -833,14 +833,14 @@
     <string name="select_user_list">Kullanıci listesi seç</string>
     <string name="send_anyway">Yine de gönder</string>
     <string name="send_at">Gönder</string>
-    <string name="send_crash_report">Twidere çökme raporunu gönder</string>
+    <string name="send_crash_report">TwidereClassic çökme raporunu gönder</string>
     <string name="send_direct_message">DM gönder</string>
     <string name="send_follow_request">Takip isteği gönder</string>
     <string name="sending_direct_message">Direkt mesaj yollanıyor</string>
     <string name="sensitive_content_warning">Bu tweet hassas içeriğe sahip olabilir, devam edilsin mi?</string>
     <string name="sent_follow_request_to_user"><xliff:g id="user">%s</xliff:g> kişisine takip isteği gönderildi.</string>
     <string name="server_address">Sunucu adresi</string>
-    <string name="set_consumer_key_secret_message">Twidere token\'i sınırı geçiyorsa, https://apps.twitter.com/ adresinden bir uygulama oluşturabilir ve consumer key ve secret kısımlarına yapıştırın.\nEğer, varsayılan anahtar kullanmaya devam ederseniz oturum açmanız mümkün olmayabilir.</string>
+    <string name="set_consumer_key_secret_message">TwidereClassic token\'i sınırı geçiyorsa, https://apps.twitter.com/ adresinden bir uygulama oluşturabilir ve consumer key ve secret kısımlarına yapıştırın.\nEğer, varsayılan anahtar kullanmaya devam ederseniz oturum açmanız mümkün olmayabilir.</string>
     <string name="settings_interface">Arayüz</string>
     <string name="settings_notifications">Bildirimler</string>
     <string name="settings_refresh">Yenile</string>
@@ -870,8 +870,8 @@
     <string name="sponsored_by">Sponsor</string>
     <string name="square">Kare</string>
     <string name="state_blocking">Engelleniyor</string>
-    <string name="status_format_source"><xliff:g example="Twidere for Android" id="source">%s</xliff:g></string>
-    <string name="status_format_time_source"><xliff:g example="0:00, Jan 1 2017" id="time">%1$s</xliff:g> · <xliff:g example="Twidere for Android" id="source">%2$s</xliff:g></string>
+    <string name="status_format_source"><xliff:g example="TwidereClassic for Android" id="source">%s</xliff:g></string>
+    <string name="status_format_time_source"><xliff:g example="0:00, Jan 1 2017" id="time">%1$s</xliff:g> · <xliff:g example="TwidereClassic for Android" id="source">%2$s</xliff:g></string>
     <string name="status_is_duplicate">Aynı tweet daha önce gönderilmiş.</string>
     <string name="status_menu_title_format"><xliff:g id="name">%1$s</xliff:g>: <xliff:g id="text">%2$s</xliff:g></string>
     <string name="status_not_updated">Tweet gönderilmedi.</string>
@@ -937,7 +937,7 @@
     <string name="title_mentions">Bahsedenler</string>
     <string name="title_nicknames">Lakaplar</string>
     <string name="title_open_source_license">Açık kaynak kod lisansı</string>
-    <string name="title_premium_features_name">Twidere ∞</string>
+    <string name="title_premium_features_name">TwidereClassic ∞</string>
     <string name="title_search">Ara</string>
     <string name="title_set_nickname">Lakap ayarla</string>
     <string name="title_status">Tweet</string>
@@ -959,7 +959,7 @@
     <!-- 'Tweet' here is a verb -->
     <string name="tweet_from_name"><xliff:g id="text">%1$s</xliff:g> tarafından Tweet</string>
     <string name="tweet_hashtag">Tweet #<xliff:g id="text">%1$s</xliff:g></string>
-    <string name="twidere_test">Twidere test</string>
+    <string name="twidere_test">TwidereClassic test</string>
     <string name="type_name_to_search">İsim arama</string>
     <string name="type_to_compose">Tweet yazınız</string>
     <string name="unblocked_user"><xliff:g id="user">%s</xliff:g> engeli kaldırıldı.</string>
@@ -983,8 +983,8 @@
     <string name="updating_status_notification">Tweet gönderiliyor&#8230;</string>
     <string name="uploader_version_incompatible">Medya yükleme desteklenmiyor</string>
     <string name="usage_statistics">Kullanım istatistikleri</string>
-    <string name="usage_statistics_header_summary">Twidere bazı araştırma projelerinde yer aldı, bu projelere katılmak Twidere ve bazı diğer uygulamalar için iyi olacak.</string>
-    <string name="usage_statistics_notification_summary">Twidere\'yi geliştirmemize yardımcı ol!</string>
+    <string name="usage_statistics_header_summary">TwidereClassic bazı araştırma projelerinde yer aldı, bu projelere katılmak TwidereClassic ve bazı diğer uygulamalar için iyi olacak.</string>
+    <string name="usage_statistics_notification_summary">TwidereClassic\'yi geliştirmemize yardımcı ol!</string>
     <string name="user_blocked">Bu kullanıcıyı engellediniz.</string>
     <string name="user_filter_name">Kullanıcı: <xliff:g id="name">%s</xliff:g></string>
     <string name="user_list_details">Liste ayrıntıları</string>

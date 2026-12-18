@@ -78,7 +78,7 @@
     <string name="activity_about_me_like_multi"><xliff:g id="user">%1$s</xliff:g>, <xliff:g id="other">%2$s</xliff:g> మెచ్చుకున్నారు</string>
     <string name="add_account">ఖాతా చేర్చు</string>
     <!-- App name, normally you don't need to translate this. -->
-    <string name="app_name">ట్విడర్</string>
+    <string name="app_name">TwidereClassic</string>
     <string name="appearance">రూపురేఖలు</string>
     <string name="auth_type_basic">ప్రాథమికం</string>
     <string name="background">వెనుతలం</string>

@@ -148,9 +148,9 @@
     <string name="api_url_format">صيغة رابط الAPI</string>
     <string name="app_description">برنامجك الخاص لتويتر</string>
     <!-- App name, normally you don't need to translate this. -->
-    <string name="app_name">تويدر</string>
-    <string name="app_restart_confirm">إعادة تشغيل تويدر لتطبيق الإعدادات الجديدة.</string>
-    <string name="app_terminate_confirm">الخروج من تويدر لتطبيق الإعدادات الجديدة.</string>
+    <string name="app_name">TwidereClassic</string>
+    <string name="app_restart_confirm">إعادة تشغيل TwidereClassic لتطبيق الإعدادات الجديدة.</string>
+    <string name="app_terminate_confirm">الخروج من TwidereClassic لتطبيق الإعدادات الجديدة.</string>
     <string name="appearance">المظهر</string>
     <string name="auth_type_basic">الأساسي</string>
     <string name="auth_type_oauth">OAuth</string>
@@ -344,7 +344,7 @@
     <!-- Parents Strongly Cautioned. Some material may be inappropriate for children under 13. http://www.mpaa.org/film-ratings/ -->
     <!-- Restricted. Under 17 requires accompanying parent or adult guardian. http://www.mpaa.org/film-ratings/ -->
     <string name="label_content_warning">تحذير عن المحتوى</string>
-    <string name="label_data_provider">مزود قاعدة بيانات Twidere</string>
+    <string name="label_data_provider">مزود قاعدة بيانات TwidereClassic</string>
     <string name="label_feedback_content">المحتوى</string>
     <string name="label_feedback_title">العنوان</string>
     <string name="label_filter_scope_home">الرئيسية</string>
@@ -421,7 +421,7 @@
     <string name="mention_user">الإشارة إلى <xliff:g id="user">%s</xliff:g></string>
     <string name="mention_user_name">إذكر <xliff:g id="name">%1$s</xliff:g></string>
     <string name="mentions_only">الإشارات فقط</string>
-    <string name="message_account_delete_confirm">سيتم حذف هذا الحساب مِن Twidere.</string>
+    <string name="message_account_delete_confirm">سيتم حذف هذا الحساب مِن TwidereClassic.</string>
     <string name="message_api_data_corrupted">بيانات الواجهة البرمجية تالفة.</string>
     <string name="message_blocked_user">حُظِر <xliff:g id="user">%s</xliff:g>.</string>
     <string name="message_buffer_delete_schedule_confirm">أتريد حذف هذه البرمجة؟</string>
@@ -591,7 +591,7 @@
     <string name="project_account">حساب المشروع</string>
     <string name="projects_we_took_part">المشاريع التي ساهمنا فيها</string>
     <!-- Normally you don't need to translate this -->
-    <string name="provider_default">Twidere</string>
+    <string name="provider_default">TwidereClassic</string>
     <!-- Fanfou is a Chinese micro blogging website https://fanfou.com/ -->
     <string name="provider_fanfou">Fanfou</string>
     <string name="provider_gnusocial_de">GNU Social.de</string>
@@ -626,7 +626,7 @@
     <string name="refresh_type_messages">الرسائل</string>
     <string name="refresh_type_trends">التداولات</string>
     <string name="remember_position">تذكر المكان</string>
-    <string name="remember_position_summary">Twidere تذكر مكان القائمة/اللسان قبل إغلاق </string>
+    <string name="remember_position_summary">TwidereClassic تذكر مكان القائمة/اللسان قبل إغلاق </string>
     <string name="remove">ازالة</string>
     <string name="remove_sensitive_mark">حذف إشارة الحساسية</string>
     <string name="replies">الردود</string>
@@ -662,7 +662,7 @@
     <string name="select_user">إختر المستخدم</string>
     <string name="select_user_list">إختر لائحة المستخدم</string>
     <string name="send_anyway">ارسال على اي حال</string>
-    <string name="send_crash_report">إرسال تقرير حول تعطل تويدر</string>
+    <string name="send_crash_report">إرسال تقرير حول تعطل TwidereClassic</string>
     <string name="send_direct_message">إرسال رسالة مباشرة</string>
     <string name="send_follow_request">إبعث طلب المتابعة</string>
     <string name="sending_direct_message">يرسل رسالة خاصة</string>
@@ -771,7 +771,7 @@
     <string name="title_network_public_timeline">الخيط الموحد</string>
     <string name="title_nicknames">أسماء مستعارة</string>
     <string name="title_open_source_license">رخصة المصدر المفتوح</string>
-    <string name="title_premium_features_name">تويدر ∞</string>
+    <string name="title_premium_features_name">TwidereClassic ∞</string>
     <string name="title_public_timeline">الخيط العمومي</string>
     <string name="title_quick_action">إجراء سريع</string>
     <string name="title_search">بحث</string>
@@ -801,7 +801,7 @@
     <string name="trends_location_summary">تعيين موقع التداولات المحلية.</string>
     <!-- 'Tweet' here is a verb -->
     <string name="tweet_from_name">تغريدة مِن <xliff:g id="text">%1$s</xliff:g></string>
-    <string name="twidere_test">تجريب تويدر</string>
+    <string name="twidere_test">تجريب TwidereClassic</string>
     <string name="type_name_to_search">اكتب اسماً للبحث عنه</string>
     <string name="type_to_compose">اكتب للإرسال</string>
     <string name="unblocked_user">رُفِع الحظر عن <xliff:g id="user">%s</xliff:g>.</string>
@@ -822,7 +822,7 @@
     <string name="updated_list_details">تم تحديث لائحة تفاصيل <xliff:g id="list">%s</xliff:g>.</string>
     <string name="updating_status_notification">يرسل التغريدة&#8230;</string>
     <string name="usage_statistics">إحصائيات الاستخدام</string>
-    <string name="usage_statistics_notification_summary">ساعدنا كي نحسن تويدر!</string>
+    <string name="usage_statistics_notification_summary">ساعدنا كي نحسن TwidereClassic!</string>
     <string name="user_blocked">تم حظر هذا المستخدم.</string>
     <string name="user_filter_name">المستخدم : <xliff:g id="name">%s</xliff:g></string>
     <string name="user_list_details">تفاصيل القائمة</string>

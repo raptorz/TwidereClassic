@@ -165,9 +165,9 @@
     <string name="api_url_format">API URL-format</string>
     <string name="app_description">Din egna Twitter-app</string>
     <!-- App name, normally you don't need to translate this. -->
-    <string name="app_name">Twidere</string>
-    <string name="app_restart_confirm">Twidere kommer att starta om sig för att verkställa inställningarna.</string>
-    <string name="app_terminate_confirm">Twidere kommer att avsluta för att verkställa inställningarna.</string>
+    <string name="app_name">TwidereClassic</string>
+    <string name="app_restart_confirm">TwidereClassic kommer att starta om sig för att verkställa inställningarna.</string>
+    <string name="app_terminate_confirm">TwidereClassic kommer att avsluta för att verkställa inställningarna.</string>
     <string name="appearance">Utseende</string>
     <string name="auth_type_basic">Grundläggande</string>
     <string name="auth_type_oauth">OAuth</string>
@@ -183,7 +183,7 @@
     <string name="bug_reports_summary">Drivs av Fabric</string>
     <string name="builtin_dns_resolver">Inbyggt DNS-uppslag</string>
     <string name="cache_size_limit">Max cachestorlek</string>
-    <string name="cant_load_all_replies_explanation">På grund av Twitters begränsningar för tredjepartsklienter till Twitter, har Twidere ingen åtkomst till att besvara tweets och det finns inga garantier att Twidere kan läsa in alla svar till ett tweet.</string>
+    <string name="cant_load_all_replies_explanation">På grund av Twitters begränsningar för tredjepartsklienter till Twitter, har TwidereClassic ingen åtkomst till att besvara tweets och det finns inga garantier att TwidereClassic kan läsa in alla svar till ett tweet.</string>
     <string name="cant_load_all_replies_message">Kan inte läsa in alla svar. &lt;a href=\"#dialog\";&gt;Varför?&lt;/a&gt;</string>
     <string name="cards">Kort</string>
     <string name="clear_cache">Rensa cache</string>
@@ -264,7 +264,7 @@
     <string name="empty_content">Tomt innehåll</string>
     <string name="error_info_oauth_timestamp_error">Var god kontrollera dina systeminställningar för tid- och datum.</string>
     <string name="error_message">Fel: <xliff:g id="message">%s</xliff:g></string>
-    <string name="error_message_device_incompatible">Den här enheten är inte kompatibel med Twidere. Det är rekommenderat att du uppdaterar till senaste versionen av Android OS.\nDu kan skicka informationen nedanför för att hjälpa mig rapportera det här problemet till telefontillverkaren.</string>
+    <string name="error_message_device_incompatible">Den här enheten är inte kompatibel med TwidereClassic. Det är rekommenderat att du uppdaterar till senaste versionen av Android OS.\nDu kan skicka informationen nedanför för att hjälpa mig rapportera det här problemet till telefontillverkaren.</string>
     <string name="error_message_media_message_attachment_not_supported">Det finns inget stöd för att bifoga filer i DM</string>
     <string name="error_message_media_message_too_many">För många mediafiler</string>
     <string name="error_message_media_upload_failed">Mediauppladdningen misslyckades.</string>
@@ -294,7 +294,7 @@
     <string name="extra_feature_description_share_gif">Dela GIF i tweet</string>
     <string name="extra_feature_description_sync_data">Synkronisera data med exempelvis Dropbox eller Google Drive</string>
     <!-- Enhanced (paid) features description -->
-    <string name="extra_features_description">Stöd Twidere och få extrafunktioner</string>
+    <string name="extra_features_description">Stöd TwidereClassic och få extrafunktioner</string>
     <string name="extra_features_pack_description">Eller köp funktionspaket för att få alla funktioner (inklusive funktioner i framtida släpp)</string>
     <!-- Enhanced (paid) features title -->
     <string name="extra_features_restore_purchase_hint">Om du redan har köpt extrafunktioner kan du använda \"Återställ\" för att återställa köp.</string>
@@ -303,7 +303,7 @@
     <string name="fast_image_loading">Snabb bildinläsning</string>
     <string name="fast_image_loading_summary">Aktivera för att bilder ska läsas in snabbare, inaktivera om vissa bilder inte kan visas.</string>
     <string name="filter_everywhere">Filtrera överallt</string>
-    <string name="filter_everywhere_description">Detta kommer att filtreras i Twidere:\n ·Användarens tweets\n ·Tweets som omnämner den här användaren\n ·Retweets/Citeringar av den här användaren</string>
+    <string name="filter_everywhere_description">Detta kommer att filtreras i TwidereClassic:\n ·Användarens tweets\n ·Tweets som omnämner den här användaren\n ·Retweets/Citeringar av den här användaren</string>
     <string name="filter_type_keywords">Nyckelord</string>
     <string name="filter_type_links">Länkar</string>
     <string name="filter_type_sources">Källor</string>
@@ -388,7 +388,7 @@
     <string name="label_content_rating_pg13">13 års åldersgräns</string>
     <!-- Restricted. Under 17 requires accompanying parent or adult guardian. http://www.mpaa.org/film-ratings/ -->
     <string name="label_content_rating_r">17 års åldersgräns</string>
-    <string name="label_data_provider">Twidere databasleverantör</string>
+    <string name="label_data_provider">TwidereClassic databasleverantör</string>
     <string name="label_filters_subscription">Prenumeration</string>
     <string name="label_follow_request_sent">Förföljarfrågan skickades</string>
     <string name="label_format_buffer_time_source"><xliff:g example="12:00, April 1" id="time">%1$s</xliff:g> via <xliff:g example="api" id="source">%2$s</xliff:g></string>
@@ -461,7 +461,7 @@
     <string name="mention_user">Omnämn <xliff:g id="user">%s</xliff:g></string>
     <string name="mention_user_name">Omnämn <xliff:g id="name">%1$s</xliff:g></string>
     <string name="mentions_only">Endast omnämningar</string>
-    <string name="message_account_delete_confirm">Det här kontot kommer att tas bort från Twidere.</string>
+    <string name="message_account_delete_confirm">Det här kontot kommer att tas bort från TwidereClassic.</string>
     <string name="message_api_data_corrupted">API-data korrupterad.</string>
     <string name="message_api_url_format_help">[DOMAIN]: Twitters API-domän.\nExempel: https://[DOMAIN].twitter.com/ kommer att ersättas med https://api.twitter.com/.</string>
     <string name="message_auto_refresh_confirm">Aktivera automatiskt uppdatering för att få nya tweets automatiskt?</string>
@@ -475,7 +475,7 @@
     <string name="message_direct_message_sent">Direktmeddelande skickat.</string>
     <string name="message_error_buffer_connection_failed">Kunde inte ansluta till Buffer</string>
     <string name="message_error_buffer_media_not_supported">Det finns i nuläget inget stöd för schemaläggning av media via Buffer</string>
-    <string name="message_error_invalid_account">Viss kontodata är korrupt, Twidere kommer att ta bort dessa konto för att förhindra krasch.</string>
+    <string name="message_error_invalid_account">Viss kontodata är korrupt, TwidereClassic kommer att ta bort dessa konto för att förhindra krasch.</string>
     <string name="message_format_compose_message_convert_to_status">Det här tweetet kommer att skickas som ett meddelande till <xliff:g id="name">%1$s</xliff:g>, vill du fortsätta? Att konvertera till ett vanligt tweet använder extratecken.</string>
     <string name="message_format_conversation_avatar_update">Konversationsprofilbild ändrad</string>
     <string name="message_format_conversation_avatar_update_by_user"><xliff:g example="User" id="by_user">%1$s</xliff:g> ändrade konversationsprofilbilden</string>
@@ -488,16 +488,16 @@
     <string name="message_gif_sharing_introduction">Sök &amp; dela GIF av GIPHY</string>
     <string name="message_info_buffer_queue_empty">Buffer-kö är tom</string>
     <string name="message_join_conversation">Anslöt till konversationen.</string>
-    <string name="message_permission_request_compose_location">Twidere behöver platsbehörighet för att kunna lägga till din aktuella plats i dina tweets.</string>
-    <string name="message_permission_request_save_media">Twidere behöver lagringsåtkomst för att spara media.</string>
-    <string name="message_permission_request_share_media">Twidere behöver lagringsåtkomst för att dela media till vissa program.</string>
+    <string name="message_permission_request_compose_location">TwidereClassic behöver platsbehörighet för att kunna lägga till din aktuella plats i dina tweets.</string>
+    <string name="message_permission_request_save_media">TwidereClassic behöver lagringsåtkomst för att spara media.</string>
+    <string name="message_permission_request_share_media">TwidereClassic behöver lagringsåtkomst för att dela media till vissa program.</string>
     <string name="message_please_wait">Var god vänta.</string>
-    <string name="message_status_reply_to_user_removed_explanation">Twitter gör att tweetets användare alltid blir omnämnd i ett svar. Om användaren blev borttagen, kommer Twidere att skicka det här svaret som ett citat för att bevara kontexten.</string>
+    <string name="message_status_reply_to_user_removed_explanation">Twitter gör att tweetets användare alltid blir omnämnd i ett svar. Om användaren blev borttagen, kommer TwidereClassic att skicka det här svaret som ett citat för att bevara kontexten.</string>
     <string name="message_status_scheduling_connect_buffer_hint">Anslut till buffer för att schemalägga tweets även när du är offline</string>
-    <string name="message_status_scheduling_connected_to_buffer">Twidere är nu ansluten till buffer</string>
+    <string name="message_status_scheduling_connected_to_buffer">TwidereClassic är nu ansluten till buffer</string>
     <string name="message_summary_type_sticker">[Sticker]</string>
-    <string name="message_sync_data_connect_hint">Anslut till Twidere med nätverkslagring för att synkronisera data</string>
-    <string name="message_sync_data_synced_with_name">Twidere är nu synkroniserat med <xliff:g example="ownCloud" id="name">%s</xliff:g></string>
+    <string name="message_sync_data_connect_hint">Anslut till TwidereClassic med nätverkslagring för att synkronisera data</string>
+    <string name="message_sync_data_synced_with_name">TwidereClassic är nu synkroniserat med <xliff:g example="ownCloud" id="name">%s</xliff:g></string>
     <string name="message_sync_disconnect_from_name_confirm">Koppla ifrån <xliff:g example="ownCloud" id="name">%s</xliff:g>?</string>
     <string name="message_sync_last_synced_time">Senaste synkronisering: <xliff:g example="2017/1/1 12:00" id="time">%s</xliff:g></string>
     <string name="message_tab_field_is_required">Fältet \"<xliff:g example="Field" id="name">%s</xliff:g>\" är obligatoriskt</string>
@@ -627,9 +627,9 @@
     <string name="permission_description_preferences">Läs inställningar</string>
     <string name="permission_description_read">Läs tweets och visst cachat innehåll</string>
     <string name="permission_description_refresh">Uppdatera tidslinjen (inklusive direktmeddelanden)</string>
-    <string name="permission_description_shorten_status">Program kan korta dina tweet åt Twidere, så att det kan komma åt dina tweets att skicka.</string>
-    <string name="permission_description_sync_timeline">Program kan synkronisera läsplatsen för Twidere, så att den kan läsa din läsposition.</string>
-    <string name="permission_description_upload_media">Program kan ladda upp media åt Twidere, så att den kan komma åt media i dina tweets att skicka.</string>
+    <string name="permission_description_shorten_status">Program kan korta dina tweet åt TwidereClassic, så att det kan komma åt dina tweets att skicka.</string>
+    <string name="permission_description_sync_timeline">Program kan synkronisera läsplatsen för TwidereClassic, så att den kan läsa din läsposition.</string>
+    <string name="permission_description_upload_media">Program kan ladda upp media åt TwidereClassic, så att den kan komma åt media i dina tweets att skicka.</string>
     <string name="permission_description_write">Skriv till databasen, uppdatera status</string>
     <string name="permission_label_shorten_status">Korta av tweet</string>
     <string name="permission_label_sync_timeline">Synkronisera tidslinje</string>
@@ -738,7 +738,7 @@
     <string name="refresh_type_messages">Meddelanden</string>
     <string name="refresh_type_trends">Trender</string>
     <string name="remember_position">Kom ihåg position</string>
-    <string name="remember_position_summary">Kom ihåg listan och flikens position före nedstängning av Twidere</string>
+    <string name="remember_position_summary">Kom ihåg listan och flikens position före nedstängning av TwidereClassic</string>
     <string name="remove">Ta bort</string>
     <string name="remove_from_filter">Ta bort från filter</string>
     <string name="remove_sensitive_mark">Ta bort stötande markering</string>
@@ -779,7 +779,7 @@
     <string name="select_user_list">Välj användarlista</string>
     <string name="send_anyway">Skicka ändå</string>
     <string name="send_at">Skicka via</string>
-    <string name="send_crash_report">Skicka kraschrapport till Twidere</string>
+    <string name="send_crash_report">Skicka kraschrapport till TwidereClassic</string>
     <string name="send_direct_message">Skicka DM</string>
     <string name="send_follow_request">Skicka följarförfrågan</string>
     <string name="sending_direct_message">Skickar direkt meddelande</string>
@@ -815,7 +815,7 @@
     <string name="sponsored_by">Sponsras av</string>
     <string name="square">Fyrkantig</string>
     <string name="state_blocking">Blockerar</string>
-    <string name="status_format_source"><xliff:g example="Twidere för Android" id="source">%s</xliff:g></string>
+    <string name="status_format_source"><xliff:g example="TwidereClassic för Android" id="source">%s</xliff:g></string>
     <string name="status_is_duplicate">Ditt tweet är en dubblett.</string>
     <string name="status_not_updated">Tweetet skickades inte.</string>
     <string name="status_not_updated_summary">Tweetet kunde inte skickas och har sparats i utkastet.</string>
@@ -893,7 +893,7 @@
     <string name="title_message_conversation_info">Konversationsinformation</string>
     <string name="title_nicknames">Användarnamn</string>
     <string name="title_open_source_license">Öppen källkods-licens</string>
-    <string name="title_premium_features_name">Twidere ∞</string>
+    <string name="title_premium_features_name">TwidereClassic ∞</string>
     <string name="title_quick_action">Snabbåtgärd</string>
     <string name="title_scheduled_statuses">Schemalagda tweets</string>
     <string name="title_search">Sök</string>
@@ -927,7 +927,7 @@
     <!-- 'Tweet' here is a verb -->
     <string name="tweet_from_name">Tweet från <xliff:g id="text">%1$s</xliff:g></string>
     <string name="tweet_hashtag">Tweet #<xliff:g id="text">%1$s</xliff:g></string>
-    <string name="twidere_test">Twidere-test</string>
+    <string name="twidere_test">TwidereClassic-test</string>
     <string name="type_name_to_search">Skriv namn att söka</string>
     <string name="type_to_compose">Skriv för att komponera</string>
     <string name="unblocked_user">Avblockerade <xliff:g id="user">%s</xliff:g>.</string>
@@ -951,8 +951,8 @@
     <string name="updating_status_notification">Skickar tweetet...</string>
     <string name="uploader_version_incompatible">Inkompatibel mediauppladdare</string>
     <string name="usage_statistics">Användningsstatistik</string>
-    <string name="usage_statistics_header_summary">Twidere deltar i vissa forskningsprojekt och om du väljer delta i dessa projekt kommer du att hjälpa till med att göra Twidere och andra program bättre.</string>
-    <string name="usage_statistics_notification_summary">Hjälp oss förbättra Twidere!</string>
+    <string name="usage_statistics_header_summary">TwidereClassic deltar i vissa forskningsprojekt och om du väljer delta i dessa projekt kommer du att hjälpa till med att göra TwidereClassic och andra program bättre.</string>
+    <string name="usage_statistics_notification_summary">Hjälp oss förbättra TwidereClassic!</string>
     <string name="user_blocked">Användaren är blockerad.</string>
     <string name="user_filter_name">Användare: <xliff:g id="name">%s</xliff:g></string>
     <string name="user_list_details">Lista deajer</string>

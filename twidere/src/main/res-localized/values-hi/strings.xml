@@ -52,7 +52,7 @@
     <string name="api_url_format">एपीआई यूआरएल प्रारूप</string>
     <string name="app_description">तुम्हारा अपना ट्विटर एप्प</string>
     <!-- App name, normally you don't need to translate this. -->
-    <string name="app_name">ट्विदेर</string>
+    <string name="app_name">TwidereClassic</string>
     <string name="auth_type_basic">बुनियादी</string>
     <string name="auth_type_twip_o">twip O मोड</string>
     <string name="auto_refresh">ऑटो ताज़ा करें</string>
@@ -85,7 +85,7 @@
     <!-- Parental Guidance Suggested. Some material may not be suitable for children. http://www.mpaa.org/film-ratings/ -->
     <!-- Parents Strongly Cautioned. Some material may be inappropriate for children under 13. http://www.mpaa.org/film-ratings/ -->
     <!-- Restricted. Under 17 requires accompanying parent or adult guardian. http://www.mpaa.org/film-ratings/ -->
-    <string name="label_data_provider">ट्विदेर डेटाबेस प्रदाता</string>
+    <string name="label_data_provider">TwidereClassic डेटाबेस प्रदाता</string>
     <string name="label_refresh_service">रिफ्रेश सर्विस</string>
     <!-- Mastodon feature, post to mentioned users only -->
     <!-- Mastodon feature, post to followers only -->
@@ -137,7 +137,7 @@
     <string name="refresh_type_home">घर</string>
     <string name="refresh_type_trends">रुझान</string>
     <string name="remember_position">स्थिति याद रखें</string>
-    <string name="remember_position_summary">ट्विदेर बंद करने से पहले सूची/स्थिति टैब याद रखे</string>
+    <string name="remember_position_summary">TwidereClassic बंद करने से पहले सूची/स्थिति टैब याद रखे</string>
     <string name="reported_user_for_spam">स्पैम के लिए इस उपयोगकर्ता का शिकायत किया |</string>
     <string name="same_oauth_signing_url">ोऔथ हस्ताक्षर करने के लिए एक ही यूआरएल का उपयोग करे</string>
     <string name="search_hint">उपयोगकर्ताओं या ट्वीट्स खोजे</string>

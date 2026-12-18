@@ -190,9 +190,9 @@
     <string name="api_url_format">Format URL API</string>
     <string name="app_description">Aplikasi Twitter anda</string>
     <!-- App name, normally you don't need to translate this. -->
-    <string name="app_name">Twidere</string>
-    <string name="app_restart_confirm">Twidere akan memulai ulang untuk menerapkan pengaturan.</string>
-    <string name="app_terminate_confirm">Twidere akan berhenti untuk menerapkan setting.</string>
+    <string name="app_name">TwidereClassic</string>
+    <string name="app_restart_confirm">TwidereClassic akan memulai ulang untuk menerapkan pengaturan.</string>
+    <string name="app_terminate_confirm">TwidereClassic akan berhenti untuk menerapkan setting.</string>
     <string name="appearance">Tampilan</string>
     <string name="auth_type_basic">Dasar</string>
     <string name="auth_type_oauth">OAuth</string>
@@ -209,7 +209,7 @@
     <string name="bug_reports_summary">Didukung oleh Fabric</string>
     <string name="builtin_dns_resolver">DNS resolver bawaan</string>
     <string name="cache_size_limit">Batas ukuran cache</string>
-    <string name="cant_load_all_replies_explanation">Karena keterbatasan Twitter untuk aplikasi twitter pihak ketiga, Twidere tidak memiliki akses ke balasan untuk twit, tidak ada jaminan bahwa Twidere dapat memuat semua balasan untuk twit.</string>
+    <string name="cant_load_all_replies_explanation">Karena keterbatasan Twitter untuk aplikasi twitter pihak ketiga, TwidereClassic tidak memiliki akses ke balasan untuk twit, tidak ada jaminan bahwa TwidereClassic dapat memuat semua balasan untuk twit.</string>
     <string name="cant_load_all_replies_message">Tidak dapat memuat semua balasan. &lt;a href=\"#dialog\";&gt;Kenapa? &lt;/a&gt;</string>
     <string name="cards">Kartu</string>
     <string name="clear_cache">Bersihkan tembolok</string>
@@ -290,7 +290,7 @@
     <string name="empty_content">Konten kosong</string>
     <string name="error_info_oauth_timestamp_error">Mohon cek tanggal sistem Anda &amp; pengaturan waktu.</string>
     <string name="error_message">Kesalahan: <xliff:g id="message">%s</xliff:g></string>
-    <string name="error_message_device_incompatible">Perangkat ini tidak kompatibel dengan Twidere, dianjurkan melakukan pembaruan ke OS Android terbaru.\nAnda dapat mengirim informasi di bawah untuk membantu kami melaporkan masalah ini kepada perakit perangkat.</string>
+    <string name="error_message_device_incompatible">Perangkat ini tidak kompatibel dengan TwidereClassic, dianjurkan melakukan pembaruan ke OS Android terbaru.\nAnda dapat mengirim informasi di bawah untuk membantu kami melaporkan masalah ini kepada perakit perangkat.</string>
     <string name="error_message_media_message_attachment_not_supported">Lampirkan media ke DM tidak didukung</string>
     <string name="error_message_media_message_too_many">Terlalu banyak media</string>
     <string name="error_message_media_upload_failed">Gagal mengunggah media.</string>
@@ -323,7 +323,7 @@
     <string name="extra_feature_description_sync_data">Sinkronisasi data dengan Dropbox, Google Drive, dll</string>
     <string name="extra_feature_title_advanced_filters">Filter lanjutan</string>
     <!-- Enhanced (paid) features description -->
-    <string name="extra_features_description">Dukung Twidere dan dapatkan fitur yang telah disempurnakan</string>
+    <string name="extra_features_description">Dukung TwidereClassic dan dapatkan fitur yang telah disempurnakan</string>
     <string name="extra_features_pack_description">Atau beli paket berisikan fitur-fitur untuk mendapatkan seluruh fitur-fitur (termasuk fitur-fitur mendatang)</string>
     <!-- Enhanced (paid) features title -->
     <string name="extra_features_restore_purchase_hint">Jika anda terlanjur membeli fitur yang telah disempurnakan, anda dapat menggunakan \'Restore\' untuk membatalkan pembelian.</string>
@@ -332,7 +332,7 @@
     <string name="fast_image_loading">Memuat gambar dengan cepat</string>
     <string name="fast_image_loading_summary">Aktifkan untuk membuat gambar dimuat dengan cepat, nonaktifkan ini jika beberapa gambar tidak bisa ditampilkan.</string>
     <string name="filter_everywhere">Saring segalanya</string>
-    <string name="filter_everywhere_description">Hal berikut akan disaring pada Twidere: ·Cuitan pengguna. ·Cuitan yang menyebut akun pengguna ini. Cuitan ulang/Kutipan dari pengguna ini</string>
+    <string name="filter_everywhere_description">Hal berikut akan disaring pada TwidereClassic: ·Cuitan pengguna. ·Cuitan yang menyebut akun pengguna ini. Cuitan ulang/Kutipan dari pengguna ini</string>
     <string name="filter_type_keywords">Kata kunci</string>
     <string name="filter_type_links">Tautan</string>
     <string name="filter_type_sources">Sumber</string>
@@ -420,7 +420,7 @@
     <!-- Restricted. Under 17 requires accompanying parent or adult guardian. http://www.mpaa.org/film-ratings/ -->
     <string name="label_content_rating_r">R</string>
     <string name="label_content_warning">Peringatan konten</string>
-    <string name="label_data_provider">Penyedia database Twidere</string>
+    <string name="label_data_provider">Penyedia database TwidereClassic</string>
     <string name="label_feedback_content">Konten</string>
     <string name="label_feedback_title">Judul</string>
     <string name="label_filter_apply_to">Terapkan untuk&#8230;</string>
@@ -520,10 +520,10 @@
     <string name="mention_user">Menyebut <xliff:g id="user">%s</xliff:g></string>
     <string name="mention_user_name">Sebut <xliff:g id="name">%1$s</xliff:g></string>
     <string name="mentions_only">Hanya mention</string>
-    <string name="message_account_delete_confirm">Akun ini akan dihapus dari Twidere.</string>
+    <string name="message_account_delete_confirm">Akun ini akan dihapus dari TwidereClassic.</string>
     <string name="message_api_data_corrupted">API data rusak.</string>
     <string name="message_api_url_format_help">[DOMAIN]: Domain Twitter API.\nContoh: https://[DOMAIN].twitter.com/ akan diganti dengan https://api.twitter.com/.</string>
-    <string name="message_app_crashed">Twidere telah jatuh. Kirimkan laporan bug untuk membantu saya memecahkan masalah ini.</string>
+    <string name="message_app_crashed">TwidereClassic telah jatuh. Kirimkan laporan bug untuk membantu saya memecahkan masalah ini.</string>
     <string name="message_auto_refresh_confirm">Memperbolehkan pembaharuan otomatis untuk mendapatkan tweet secara otomatis?</string>
     <string name="message_blocked_user">Mengeblok <xliff:g id="user">%s</xliff:g>.</string>
     <string name="message_buffer_delete_schedule_confirm">Hapus jadwal ini?</string>
@@ -535,7 +535,7 @@
     <string name="message_direct_message_sent">Direct meesage terkirim.</string>
     <string name="message_error_buffer_connection_failed">Tidak dapat terhubung ke Buffer</string>
     <string name="message_error_buffer_media_not_supported">Jadwalkan media dengan Buffer belum didukung</string>
-    <string name="message_error_invalid_account">Beberapa data akun rusak, Twidere akan menghapus akun tersebut untuk mencegah kerusakan.</string>
+    <string name="message_error_invalid_account">Beberapa data akun rusak, TwidereClassic akan menghapus akun tersebut untuk mencegah kerusakan.</string>
     <string name="message_format_compose_message_convert_to_status">Tweet ini akan dikirim sebagai pesan ke &lt;xliff:g id = "name"&gt; %1$s &lt;/xliff: g&gt;, lanjutkan? Mengkonversi ke tweet normal menggunakan karakter tambahan.</string>
     <string name="message_format_conversation_avatar_update">Avatar percakapan berubah</string>
     <string name="message_format_conversation_avatar_update_by_user"><xliff:g example="User" id="by_user">%1$s</xliff:g> mengubah avatar percakapan</string>
@@ -548,18 +548,18 @@
     <string name="message_gif_sharing_introduction">Cari &amp; bagikan GIF dengan GIPHY</string>
     <string name="message_info_buffer_queue_empty">Antrian buffer kosong</string>
     <string name="message_join_conversation">Bergabung dengan percakapan.</string>
-    <string name="message_permission_request_compose_location">Twidere meminta ijin untuk menambahkan lokasi pada cuitan.</string>
-    <string name="message_permission_request_save_media">Twidere meminta ijin untuk menyimpan media pada ruang penyimpanan.</string>
-    <string name="message_permission_request_share_media">Twidere meminta ijin untuk membagikan media pada beberapa aplikasi.</string>
+    <string name="message_permission_request_compose_location">TwidereClassic meminta ijin untuk menambahkan lokasi pada cuitan.</string>
+    <string name="message_permission_request_save_media">TwidereClassic meminta ijin untuk menyimpan media pada ruang penyimpanan.</string>
+    <string name="message_permission_request_share_media">TwidereClassic meminta ijin untuk membagikan media pada beberapa aplikasi.</string>
     <string name="message_pin_status_confirm">Pin tweet ini? Ini akan menggantikan tweet yang sebelumnya disematkan.</string>
     <string name="message_please_wait">Tunggu sebentar.</string>
     <string name="message_promotions_reward">Aktifkan promosi untuk menggunakan semua fitur yang disempurnakan secara gratis, kami berjanji untuk tidak mengganggu Anda!</string>
-    <string name="message_status_reply_to_user_removed_explanation">Twitter membuat penulis tweet selalu disebutkan dalam sebuah reply. Jika penulis tweet telah dihapus, Twidere akan mengirimkan balasan ini sebagai kutipan untuk menjaga konteks.</string>
+    <string name="message_status_reply_to_user_removed_explanation">Twitter membuat penulis tweet selalu disebutkan dalam sebuah reply. Jika penulis tweet telah dihapus, TwidereClassic akan mengirimkan balasan ini sebagai kutipan untuk menjaga konteks.</string>
     <string name="message_status_scheduling_connect_buffer_hint">Sambungkan ke Buffer untuk menjadwalkan tweet bahkan secara offline</string>
-    <string name="message_status_scheduling_connected_to_buffer">Twidere sekarang terhubung ke Buffer</string>
+    <string name="message_status_scheduling_connected_to_buffer">TwidereClassic sekarang terhubung ke Buffer</string>
     <string name="message_summary_type_sticker">[Stiker]</string>
-    <string name="message_sync_data_connect_hint">Sambungkan Twidere dengan penyimpanan jaringan untuk sinkronisasi data</string>
-    <string name="message_sync_data_synced_with_name">Twidere telah disinkronisasikan dengan <xliff:g example="ownCloud" id="name">%s</xliff:g></string>
+    <string name="message_sync_data_connect_hint">Sambungkan TwidereClassic dengan penyimpanan jaringan untuk sinkronisasi data</string>
+    <string name="message_sync_data_synced_with_name">TwidereClassic telah disinkronisasikan dengan <xliff:g example="ownCloud" id="name">%s</xliff:g></string>
     <string name="message_sync_disconnect_from_name_confirm">Putuskan dari <xliff:g example="ownCloud" id="name">%s</xliff:g>?</string>
     <string name="message_sync_last_synced_time">Terakhir disinkronkan: <xliff:g example="2017/1/1 12:00" id="time">%s </xliff:g></string>
     <string name="message_tab_field_is_required">Field \"<xliff:g example="Field" id="name">%s</xliff:g>\" di perlukan</string>
@@ -710,9 +710,9 @@
     <string name="permission_description_preferences">Baca pengaturan</string>
     <string name="permission_description_read">Baca kicauan dan beberapa konten chace</string>
     <string name="permission_description_refresh">Memperbaharui timeline (termasuk direct messages)</string>
-    <string name="permission_description_shorten_status">Aplikasi dapat mempersingkat tweet untuk Twidere, sehingga dapat mengakses tweet Anda untuk mengirim.</string>
-    <string name="permission_description_sync_timeline">Aplikasi dapat menyelaraskan posisi membaca untuk Twidere, sehingga dapat mengakses posisi membaca Anda.</string>
-    <string name="permission_description_upload_media">Aplikasi dapat meng-upload media untuk Twidere, sehingga dapat mengakses media dalam tweet Anda untuk mengirim.</string>
+    <string name="permission_description_shorten_status">Aplikasi dapat mempersingkat tweet untuk TwidereClassic, sehingga dapat mengakses tweet Anda untuk mengirim.</string>
+    <string name="permission_description_sync_timeline">Aplikasi dapat menyelaraskan posisi membaca untuk TwidereClassic, sehingga dapat mengakses posisi membaca Anda.</string>
+    <string name="permission_description_upload_media">Aplikasi dapat meng-upload media untuk TwidereClassic, sehingga dapat mengakses media dalam tweet Anda untuk mengirim.</string>
     <string name="permission_description_write">Menuliskan ke database, update status</string>
     <string name="permission_label_shorten_status">Mempersingkat tweet</string>
     <string name="permission_label_sync_timeline">Sinkronkan timeline</string>
@@ -831,7 +831,7 @@
     <string name="refresh_type_messages">Pesan</string>
     <string name="refresh_type_trends">Tren</string>
     <string name="remember_position">Ingat posisi</string>
-    <string name="remember_position_summary">Ingat posisi daftar/tab sebelum menutup Twidere</string>
+    <string name="remember_position_summary">Ingat posisi daftar/tab sebelum menutup TwidereClassic</string>
     <string name="remove">Hapus</string>
     <string name="remove_from_filter">Hapus dari filter</string>
     <string name="remove_sensitive_mark">Hilangkan tanda konten sensitif</string>
@@ -876,14 +876,14 @@
     <string name="select_user_list">Memilih daftar pengguna</string>
     <string name="send_anyway">Kirim saja</string>
     <string name="send_at">Kirim pada</string>
-    <string name="send_crash_report">Kirip laporan kerusakan ke Twidere</string>
+    <string name="send_crash_report">Kirip laporan kerusakan ke TwidereClassic</string>
     <string name="send_direct_message">Kirim DM</string>
     <string name="send_follow_request">Kirim permintaan mengikuti</string>
     <string name="sending_direct_message">Kirim pesan pribadi</string>
     <string name="sensitive_content_warning">Tweet ini mungkin berisi konten yang sensitif, mau melanjutkan?</string>
     <string name="sent_follow_request_to_user">Mengirim permintaan mengikuti ke <xliff:g id="user">%s</xliff:g>.</string>
     <string name="server_address">Alamat server</string>
-    <string name="set_consumer_key_secret_message">Twidere mencapai batas token, Anda harus membuat sebuah aplikasi di https://apps.twitter.com/ kemudian menempelkan consumer key dan consumer secret dibawah ini.\nJika Anda tetap menggunakan kunci bawaan, Anda mungkin tidak dapat masuk.</string>
+    <string name="set_consumer_key_secret_message">TwidereClassic mencapai batas token, Anda harus membuat sebuah aplikasi di https://apps.twitter.com/ kemudian menempelkan consumer key dan consumer secret dibawah ini.\nJika Anda tetap menggunakan kunci bawaan, Anda mungkin tidak dapat masuk.</string>
     <string name="settings_interface">Antarmuka</string>
     <string name="settings_notifications">Notifikasi</string>
     <string name="settings_refresh">Segarkan</string>
@@ -913,8 +913,8 @@
     <string name="sponsored_by">Di sponsori oleh</string>
     <string name="square">Kotak</string>
     <string name="state_blocking">Memblokir</string>
-    <string name="status_format_source"><xliff:g example="Twidere for Android" id="source">%s</xliff:g></string>
-    <string name="status_format_time_source"><xliff:g example="0:00, Jan 1 2017" id="time">%1$s</xliff:g> · <xliff:g example="Twidere for Android" id="source">%2$s</xliff:g></string>
+    <string name="status_format_source"><xliff:g example="TwidereClassic for Android" id="source">%s</xliff:g></string>
+    <string name="status_format_time_source"><xliff:g example="0:00, Jan 1 2017" id="time">%1$s</xliff:g> · <xliff:g example="TwidereClassic for Android" id="source">%2$s</xliff:g></string>
     <string name="status_is_duplicate">Kicauan Anda duplikat.</string>
     <string name="status_menu_title_format"><xliff:g id="name">%1$s</xliff:g>: <xliff:g id="text">%2$s</xliff:g></string>
     <string name="status_not_updated">Tweet tidak terkirim.</string>
@@ -1003,7 +1003,7 @@
     <string name="title_nicknames">Nama panggilan</string>
     <string name="title_open_source_license">Lisensi Open Source</string>
     <string name="title_pin_status_confirm">Pin menciak</string>
-    <string name="title_premium_features_name">Twidere ∞</string>
+    <string name="title_premium_features_name">TwidereClassic ∞</string>
     <string name="title_promotions_reward">Hadiah promosi</string>
     <string name="title_public_timeline">Garis waktu publik</string>
     <string name="title_quick_action">Aksi Cepat</string>
@@ -1045,7 +1045,7 @@
     <!-- 'Tweet' here is a verb -->
     <string name="tweet_from_name">Tweet dari <xliff:g id="text">%1$s</xliff:g></string>
     <string name="tweet_hashtag">Tweet #<xliff:g id="text">%1$s</xliff:g></string>
-    <string name="twidere_test">Uji Twidere</string>
+    <string name="twidere_test">Uji TwidereClassic</string>
     <string name="type_name_to_search">Ketik nama untuk mencari</string>
     <string name="type_to_compose">Ketik untuk membuat baru</string>
     <string name="unblocked_user">Batal memblokir <xliff:g id="user">%s</xliff:g>.</string>
@@ -1069,8 +1069,8 @@
     <string name="updating_status_notification">Mengirim cuit&#8230;</string>
     <string name="uploader_version_incompatible">Pengunggah media tidak kompatibel</string>
     <string name="usage_statistics">Statistik penggunaan</string>
-    <string name="usage_statistics_header_summary">Twidere mengambil bagian dalam beberapa proyek penelitian, bergabung dengan proyek ini akan membuat Twidere dan beberapa aplikasi lain menjadi lebih baik.</string>
-    <string name="usage_statistics_notification_summary">Bantu kami memperbaiki Twidere!</string>
+    <string name="usage_statistics_header_summary">TwidereClassic mengambil bagian dalam beberapa proyek penelitian, bergabung dengan proyek ini akan membuat TwidereClassic dan beberapa aplikasi lain menjadi lebih baik.</string>
+    <string name="usage_statistics_notification_summary">Bantu kami memperbaiki TwidereClassic!</string>
     <string name="user_blocked">Unlock pengguna ini.</string>
     <string name="user_filter_name">Pengguna: <xliff:g id="name">%s</xliff:g></string>
     <string name="user_list_details">Daftar rincian</string>

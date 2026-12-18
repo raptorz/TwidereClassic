@@ -83,8 +83,8 @@
     <string name="api_url_format">API-URL-format</string>
     <string name="app_description">Din egen Twitter-app</string>
     <!-- App name, normally you don't need to translate this. -->
-    <string name="app_name">Twidere</string>
-    <string name="app_restart_confirm">Twidere må starte på nytt for å bruke innstillingene.</string>
+    <string name="app_name">TwidereClassic</string>
+    <string name="app_restart_confirm">TwidereClassic må starte på nytt for å bruke innstillingene.</string>
     <string name="appearance">Utseende</string>
     <string name="auth_type_basic">Basic</string>
     <string name="auth_type_oauth">OAuth</string>
@@ -96,7 +96,7 @@
     <string name="block_user_confirm_message">Blokkere <xliff:g id="name">%s</xliff:g>? Denne brukeren vil ikke kunne følge deg, omtale deg eller sende deg direktemeldinger.</string>
     <string name="bug_reports">Feilrapporter</string>
     <string name="cache_size_limit">Hurtiglager størrelsesgrense</string>
-    <string name="cant_load_all_replies_explanation">Grunnet Twitters begrensninger for tredjeparts-apper, har ikke Twidere adgang til svarene til en tweet. Det derfor ikke sikkert at Twidere kan laste inn disse.</string>
+    <string name="cant_load_all_replies_explanation">Grunnet Twitters begrensninger for tredjeparts-apper, har ikke TwidereClassic adgang til svarene til en tweet. Det derfor ikke sikkert at TwidereClassic kan laste inn disse.</string>
     <string name="cant_load_all_replies_message">Kan ikke laste inn alle svar. &lt;a href=\"#dialog\";&gt;Hvorfor?&lt;/a&gt;</string>
     <string name="cards">Kort</string>
     <string name="clear_cache">Tøm hurtiglager</string>
@@ -244,7 +244,7 @@
     <!-- Parental Guidance Suggested. Some material may not be suitable for children. http://www.mpaa.org/film-ratings/ -->
     <!-- Parents Strongly Cautioned. Some material may be inappropriate for children under 13. http://www.mpaa.org/film-ratings/ -->
     <!-- Restricted. Under 17 requires accompanying parent or adult guardian. http://www.mpaa.org/film-ratings/ -->
-    <string name="label_data_provider">Twidere database leverandør</string>
+    <string name="label_data_provider">TwidereClassic database leverandør</string>
     <string name="label_media">Media</string>
     <string name="label_original_status">Opprinnelig tweet</string>
     <string name="label_photo">Bilde</string>
@@ -371,9 +371,9 @@
     <string name="permission_description_preferences">Les innstillinger</string>
     <string name="permission_description_read">Les tweets and noe hurtiglagret innhold</string>
     <string name="permission_description_refresh">Oppdater tidslinje (inkludert direktemeldinger)</string>
-    <string name="permission_description_shorten_status">Applikasjonen kan forkorte tweets for Twidere, så den har tilgang til tweets du sender.</string>
-    <string name="permission_description_sync_timeline">Applikasjonen kan synkronisere leseposisjonen for Twidere, så den har tilgang til leseposisjonen din.</string>
-    <string name="permission_description_upload_media">Applikasjonen kan laste opp media for Twidere, så den har tilgang til media i tweets du sender.</string>
+    <string name="permission_description_shorten_status">Applikasjonen kan forkorte tweets for TwidereClassic, så den har tilgang til tweets du sender.</string>
+    <string name="permission_description_sync_timeline">Applikasjonen kan synkronisere leseposisjonen for TwidereClassic, så den har tilgang til leseposisjonen din.</string>
+    <string name="permission_description_upload_media">Applikasjonen kan laste opp media for TwidereClassic, så den har tilgang til media i tweets du sender.</string>
     <string name="permission_description_write">Skrive til database, oppdatere status</string>
     <string name="permission_label_shorten_status">Forkort tweet</string>
     <string name="permission_label_sync_timeline">Synkroniser tidslinjen</string>
@@ -447,7 +447,7 @@
     <string name="refresh_type_messages">Meldinger</string>
     <string name="refresh_type_trends">Trender</string>
     <string name="remember_position">Husk posisjon</string>
-    <string name="remember_position_summary">Husk liste- og faneplasseringen før Twidere lukkes</string>
+    <string name="remember_position_summary">Husk liste- og faneplasseringen før TwidereClassic lukkes</string>
     <string name="remove">Fjern</string>
     <string name="remove_from_filter">Fjern fra filter</string>
     <string name="remove_sensitive_mark">Fjern sensitivmarkering</string>
@@ -484,14 +484,14 @@
     <string name="select_user_list">Velg brukerliste</string>
     <string name="send_anyway">Send likevel</string>
     <string name="send_at">Send den</string>
-    <string name="send_crash_report">Send feilrapport til Twidere</string>
+    <string name="send_crash_report">Send feilrapport til TwidereClassic</string>
     <string name="send_direct_message">Send direktemelding</string>
     <string name="send_follow_request">Send følgeforespørsel</string>
     <string name="sending_direct_message">Sender direktemelding</string>
     <string name="sensitive_content_warning">Denne tweeten kan ha sensitivt innhold. Fortsette?</string>
     <string name="sent_follow_request_to_user">Sendte følgeforespørsel til <xliff:g id="user">%s</xliff:g>.</string>
     <string name="server_address">Tjeneradresse</string>
-    <string name="set_consumer_key_secret_message">Twidere er i ferd med å nå token-grensen. Opprett en app på https://apps.twitter.com/ and lime inn nøkkelen and passordet under.\nHvis du fortsetter å bruke standardnøkkelen, kan det hende du ikke får logget inn.</string>
+    <string name="set_consumer_key_secret_message">TwidereClassic er i ferd med å nå token-grensen. Opprett en app på https://apps.twitter.com/ and lime inn nøkkelen and passordet under.\nHvis du fortsetter å bruke standardnøkkelen, kan det hende du ikke får logget inn.</string>
     <string name="settings_interface">Grensesnitt</string>
     <string name="settings_notifications">Varsler</string>
     <string name="settings_refresh">Oppdater</string>
@@ -594,7 +594,7 @@
     <!-- 'Tweet' here is a verb -->
     <string name="tweet_from_name">Tweet fra <xliff:g id="text">%1$s</xliff:g></string>
     <string name="tweet_hashtag">Tweet #<xliff:g id="text">%1$s</xliff:g></string>
-    <string name="twidere_test">Twidere-test</string>
+    <string name="twidere_test">TwidereClassic-test</string>
     <string name="type_name_to_search">Skriv inn navn for å søke</string>
     <string name="type_to_compose">Skriv for å komponere</string>
     <string name="unblocked_user">Opphevet blokkering av <xliff:g id="user">%s</xliff:g>.</string>
@@ -614,8 +614,8 @@
     <string name="updated_list_details">Oppdaterte detaljer for listen «<xliff:g id="list">%s</xliff:g>».</string>
     <string name="updating_status_notification">Sender tweet&#8230;</string>
     <string name="usage_statistics">Bruksstatistikk</string>
-    <string name="usage_statistics_header_summary">Twidere tok del i noen forskningsprosjekter. Ved å bidra til disse prosjektene gjør du Twidere og fremtidige apper bedre.</string>
-    <string name="usage_statistics_notification_summary">Hjelp oss å forbedre Twidere!</string>
+    <string name="usage_statistics_header_summary">TwidereClassic tok del i noen forskningsprosjekter. Ved å bidra til disse prosjektene gjør du TwidereClassic og fremtidige apper bedre.</string>
+    <string name="usage_statistics_notification_summary">Hjelp oss å forbedre TwidereClassic!</string>
     <string name="user_blocked">Blokkerte denne brukeren.</string>
     <string name="user_filter_name">Bruker: <xliff:g id="name">%s</xliff:g></string>
     <string name="user_list_details">Listedetaljer</string>

@@ -153,9 +153,9 @@
     <string name="api_url_format">API URL Format</string>
     <string name="app_description">Ang sarili mong Twitter app</string>
     <!-- App name, normally you don't need to translate this. -->
-    <string name="app_name">Twidere</string>
-    <string name="app_restart_confirm">Mag-restart ang Twidere upang ma-apply ang mga setting.</string>
-    <string name="app_terminate_confirm">Mag-quit ang Twidere upang i-apply ang mga setting.</string>
+    <string name="app_name">TwidereClassic</string>
+    <string name="app_restart_confirm">Mag-restart ang TwidereClassic upang ma-apply ang mga setting.</string>
+    <string name="app_terminate_confirm">Mag-quit ang TwidereClassic upang i-apply ang mga setting.</string>
     <string name="appearance">Itsura</string>
     <string name="auth_type_basic">Basic</string>
     <string name="auth_type_oauth">OAuth</string>
@@ -171,16 +171,16 @@
     <string name="bug_reports_summary">Powered by Fabric</string>
     <string name="builtin_dns_resolver">Built-in DNS resolver</string>
     <string name="cache_size_limit">Cache size limit</string>
-    <string name="cant_load_all_replies_explanation">Dahil sa limitasyon ng Twitter sa pangatlong partido ng mga app ng twitter, ang Twidere ay walang access sa mga tugon sa isang tweet, walang garantiya na ang Twidere ay maaaring makakarga sa lahat ng mga tugon sa isang tweet.</string>
+    <string name="cant_load_all_replies_explanation">Dahil sa limitasyon ng Twitter sa pangatlong partido ng mga app ng twitter, ang TwidereClassic ay walang access sa mga tugon sa isang tweet, walang garantiya na ang TwidereClassic ay maaaring makakarga sa lahat ng mga tugon sa isang tweet.</string>
     <string name="cant_load_all_replies_message">Hindi ma-load ang mga kasagutan. &lt;a href=\"#dialog\";&gt;Bakit?&lt;/a&gt;</string>
     <string name="cards">Mga baraha</string>
     <string name="clear_cache">Linisin ang cache</string>
     <string name="clear_databases">Linisin ang mga database</string>
     <!-- [noun] Count label for retweets, e.g. (N retweets)-->
-    <string name="error_message_device_incompatible">Ang aparato na ito ay hindi magkaugma sa Twidere, ang pag-upgrade nito sa pinakabagong OS ng Android ay inirekomenda.\nMaaari kang magpadala ng impormasyon sa ibaba upang matulungan ako na i-ulat ang isyu na ito sa tagagawa ng aparato.</string>
+    <string name="error_message_device_incompatible">Ang aparato na ito ay hindi magkaugma sa TwidereClassic, ang pag-upgrade nito sa pinakabagong OS ng Android ay inirekomenda.\nMaaari kang magpadala ng impormasyon sa ibaba upang matulungan ako na i-ulat ang isyu na ito sa tagagawa ng aparato.</string>
     <!-- Enhanced (paid) features description -->
     <!-- Enhanced (paid) features title -->
-    <string name="filter_everywhere_description">Ang mga ito sasalain sa Twidere: \n  ·Ang mga tweet ng user\n  ·Ang mga tweet na nagbanggit sa user na ito\n  ·Ang mga Retweet/mga Sipi ng user na ito</string>
+    <string name="filter_everywhere_description">Ang mga ito sasalain sa TwidereClassic: \n  ·Ang mga tweet ng user\n  ·Ang mga tweet na nagbanggit sa user na ito\n  ·Ang mga Retweet/mga Sipi ng user na ito</string>
     <!-- GNU social group like https://quitter.se/group/qvitter -->
     <!-- GNU social group like https://quitter.se/group/qvitter -->
     <string name="hidden_settings_warning_message">HUWAG KAILANMAN baguhin ang mga pagkakatakdang mga ito kung hindi mo alam kung ano ito, o ito\'y:\n *Kikitil sa iyong pusa\n *Ilunsad ang mga armas na nuklear sa Hilagang Korea\n * Gawin ang Majo ang LAHAT ng Mahou Shoujo\n * Sirain ang daigdig</string>
@@ -198,7 +198,7 @@
     <string name="message_format_compose_message_convert_to_status">Ang tweet na ito ay ipapadala bilang isang mensahe ka <xliff:g id="name">%1$s</xliff:g>, magpatuloy? Ang pagpapalit sa isang normal na tweet ay gumagamit ng karagdagang karakter.</string>
     <string name="message_format_conversation_name_update_by_user">Binago ni <xliff:g example="User" id="by_user">%1$s</xliff:g> ang pangalan ng pagpapanayam na <xliff:g example="New name" id="name">%2$s</xliff:g></string>
     <string name="message_format_participants_join_added">Si <xliff:g example="Sender" id="sender">%1$s</xliff:g> ay idinagdag si <xliff:g example="Recipient" id="recipient">%2$s</xliff:g></string>
-    <string name="message_status_reply_to_user_removed_explanation">Ang Twitter ay ginagawa ang laging pagbanggit sa may-akda ng tweet sa isang tugon. Kapag ang may-akda ng tweet ay naalis. Ang Twidere ay magpapadala nitong tugon bilang isang sipi upang pangalagaan ang konteksto.</string>
+    <string name="message_status_reply_to_user_removed_explanation">Ang Twitter ay ginagawa ang laging pagbanggit sa may-akda ng tweet sa isang tugon. Kapag ang may-akda ng tweet ay naalis. Ang TwidereClassic ay magpapadala nitong tugon bilang isang sipi upang pangalagaan ang konteksto.</string>
     <!--
       ~ Toast messages, according to https://material.io/guidelines/style/writing.html#writing-capitalization-punctuation ,
       ~ periods should be omitted
@@ -221,7 +221,7 @@
     <!-- Normally you don't need to translate this -->
     <!-- Fanfou is a Chinese micro blogging website https://fanfou.com/ -->
     <string name="retweeted_by_name_with_count">Ni-retweet nina <xliff:g id="user_name">%1$s</xliff:g> at <xliff:g id="retweet_count">%2$d</xliff:g> iba pa</string>
-    <string name="set_consumer_key_secret_message">Ang Twidere ay umaabot na sa limitasyon ng token, kailangan mong lumikha ng app na https://apps.twitter.com/ at i-paste ang susi ng kustomer at ang sekreto sa ibaba.\nKung magpapatuloy ka sa paggamit sa naka-default na susi, maaaring hindi kana makapag-sign in.</string>
+    <string name="set_consumer_key_secret_message">Ang TwidereClassic ay umaabot na sa limitasyon ng token, kailangan mong lumikha ng app na https://apps.twitter.com/ at i-paste ang susi ng kustomer at ang sekreto sa ibaba.\nKung magpapatuloy ka sa paggamit sa naka-default na susi, maaaring hindi kana makapag-sign in.</string>
     <string name="signing_in_error_browser_sign_in_hint">May pagkakamali sa pag-sign in, maaaring kailangan mong gumamit ng paraang pag-sign in gamit ang browser. (Hindi nito papansinin ang mga pagsadyang pagkakatakda ng API habang nagsa-sign in)</string>
     <string name="status_share_subject_format_with_time">Tweet mula kay <xliff:g id="name">%1$s</xliff:g> (@<xliff:g id="screen_name">%2$s</xliff:g>), sa <xliff:g id="time">%3$s</xliff:g></string>
     <!-- [noun] Accessibility label for retweet icon -->
@@ -232,7 +232,7 @@
     <!-- [noun] Like, Formerly Twitter's favorite, in the plural -->
     <!-- 'Tweet' here is a verb -->
     <string name="unsupported_login_verification_type_name">Hindi suportadong uri ng beripikasyon sa pag-login <xliff:g id="name">%1$s</xliff:g>, mangyaring i-ulat sa suporta ng account.</string>
-    <string name="usage_statistics_header_summary">Ang Twidere ay bahagi ng iilang proyekto ng pagsasaliksik, ang pagsali sa mga proyektong ito ay ang magpapahusay sa Twidere at sa iba pang aplikasyon.</string>
+    <string name="usage_statistics_header_summary">Ang TwidereClassic ay bahagi ng iilang proyekto ng pagsasaliksik, ang pagsali sa mga proyektong ito ay ang magpapahusay sa TwidereClassic at sa iba pang aplikasyon.</string>
     <!-- User list description -->
     <!-- User list is public -->
     <!-- User list name -->

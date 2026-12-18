@@ -190,9 +190,9 @@
     <string name="api_url_format">API URL 格式</string>
     <string name="app_description">属于您的 Twitter 应用</string>
     <!-- App name, normally you don't need to translate this. -->
-    <string name="app_name">Twidere</string>
-    <string name="app_restart_confirm">Twidere 将重启以应用设置。</string>
-    <string name="app_terminate_confirm">Twidere 将退出以应用设置。</string>
+    <string name="app_name">TwidereClassic</string>
+    <string name="app_restart_confirm">TwidereClassic 将重启以应用设置。</string>
+    <string name="app_terminate_confirm">TwidereClassic 将退出以应用设置。</string>
     <string name="appearance">外观</string>
     <string name="auth_type_basic">Basic</string>
     <string name="auth_type_oauth">OAuth</string>
@@ -209,7 +209,7 @@
     <string name="bug_reports_summary">由 Fabric 提供技术支持</string>
     <string name="builtin_dns_resolver">内置 DNS 解析</string>
     <string name="cache_size_limit">缓存空间限制</string>
-    <string name="cant_load_all_replies_explanation">由于 Twitter 对第三方应用的限制，Twidere 没法查看一条推文的回复。Twidere 不能保证可以看到一条推的所有回复。</string>
+    <string name="cant_load_all_replies_explanation">由于 Twitter 对第三方应用的限制，TwidereClassic 没法查看一条推文的回复。TwidereClassic 不能保证可以看到一条推的所有回复。</string>
     <string name="cant_load_all_replies_message">不能加载所有的回复。&lt;a href=\"#dialog\";&gt;为什么？&lt;/a&gt;</string>
     <string name="cards">卡片</string>
     <string name="clear_cache">清除缓存</string>
@@ -228,7 +228,7 @@
     <string name="compact_cards_summary">在屏幕中显示更多卡片</string>
     <string name="compose_now">即时撰写</string>
     <string name="compose_now_action">“即时撰写”的默认操作</string>
-    <string name="compose_now_summary">用 Twidere 的撰写界面替代 Google Now 的上滑操作</string>
+    <string name="compose_now_summary">用 TwidereClassic 的撰写界面替代 Google Now 的上滑操作</string>
     <string name="conflicts_with_name">与 <xliff:g id="name">%s</xliff:g> 冲突</string>
     <string name="connection_timeout">连接超时</string>
     <string name="consumer_key">Consumer key</string>
@@ -290,7 +290,7 @@
     <string name="empty_content">空内容</string>
     <string name="error_info_oauth_timestamp_error">请检查您的系统日期和时间设置</string>
     <string name="error_message">发生问题：<xliff:g id="message">%s</xliff:g></string>
-    <string name="error_message_device_incompatible">这个设备与 Twidere 不兼容，建议升级到最新的系统版本。\n您可以把下面的信息发送给我，帮助我把这个问题报告给设备制造商。</string>
+    <string name="error_message_device_incompatible">这个设备与 TwidereClassic 不兼容，建议升级到最新的系统版本。\n您可以把下面的信息发送给我，帮助我把这个问题报告给设备制造商。</string>
     <string name="error_message_media_message_attachment_not_supported">不支持向私信添加媒体</string>
     <string name="error_message_media_message_too_many">媒体太多</string>
     <string name="error_message_media_upload_failed">媒体上传失败</string>
@@ -323,7 +323,7 @@
     <string name="extra_feature_description_sync_data">与 Dropbox、Google 云端硬盘等同步数据</string>
     <string name="extra_feature_title_advanced_filters">高级过滤器</string>
     <!-- Enhanced (paid) features description -->
-    <string name="extra_features_description">支持 Twidere 并获得增强功能</string>
+    <string name="extra_features_description">支持 TwidereClassic 并获得增强功能</string>
     <string name="extra_features_pack_description">或购买功能包，以获取所有功能 （包括将来的版本中的功能）</string>
     <!-- Enhanced (paid) features title -->
     <string name="extra_features_restore_purchase_hint">如果您已经购买增强功能，可以使用“恢复”来恢复购买。</string>
@@ -332,7 +332,7 @@
     <string name="fast_image_loading">快速图像载入</string>
     <string name="fast_image_loading_summary">启用可以使图片载入更快，如果一些图片不能显示的话则可以把它禁用</string>
     <string name="filter_everywhere">全面过滤</string>
-    <string name="filter_everywhere_description">这些会在 Twidere 中被过滤\n  ·用户的推文\n  ·提及用户的推文\n  ·用户的转推或引用</string>
+    <string name="filter_everywhere_description">这些会在 TwidereClassic 中被过滤\n  ·用户的推文\n  ·提及用户的推文\n  ·用户的转推或引用</string>
     <string name="filter_type_keywords">关键词</string>
     <string name="filter_type_links">链接</string>
     <string name="filter_type_sources">来源</string>
@@ -422,7 +422,7 @@
     <!-- Restricted. Under 17 requires accompanying parent or adult guardian. http://www.mpaa.org/film-ratings/ -->
     <string name="label_content_rating_r">限制级</string>
     <string name="label_content_warning">内容警告</string>
-    <string name="label_data_provider">Twidere 数据库存储</string>
+    <string name="label_data_provider">TwidereClassic 数据库存储</string>
     <string name="label_feedback_content">内容</string>
     <string name="label_feedback_title">标题</string>
     <string name="label_filter_apply_to">应用在&#8230;</string>
@@ -522,10 +522,10 @@
     <string name="mention_user">提及 <xliff:g id="user">%s</xliff:g></string>
     <string name="mention_user_name">提及 <xliff:g id="name">%1$s</xliff:g></string>
     <string name="mentions_only">仅提及</string>
-    <string name="message_account_delete_confirm">这个帐号将被从 Twidere 中删除。</string>
+    <string name="message_account_delete_confirm">这个帐号将被从 TwidereClassic 中删除。</string>
     <string name="message_api_data_corrupted">API 数据损坏</string>
     <string name="message_api_url_format_help">[DOMAIN]：Twitter API 域名\n举例： https://[DOMAIN].twitter.com/ 会被替换成 https://api.twitter.com/ 。</string>
-    <string name="message_app_crashed">Twidere 崩溃了。发送错误报告来帮我解决这个问题。</string>
+    <string name="message_app_crashed">TwidereClassic 崩溃了。发送错误报告来帮我解决这个问题。</string>
     <string name="message_auto_refresh_confirm">启用自动刷新以自动获取新推文？</string>
     <string name="message_blocked_user">阻止了 <xliff:g id="user">%s</xliff:g></string>
     <string name="message_buffer_delete_schedule_confirm">删除这个排期吗？</string>
@@ -537,7 +537,7 @@
     <string name="message_direct_message_sent">私信已发送</string>
     <string name="message_error_buffer_connection_failed">无法连接到 Buffer</string>
     <string name="message_error_buffer_media_not_supported">暂时不支持在 Buffer 中排期媒体</string>
-    <string name="message_error_invalid_account">一些帐号数据已损坏，Twidere 将删除这些帐户以避免崩溃。</string>
+    <string name="message_error_invalid_account">一些帐号数据已损坏，TwidereClassic 将删除这些帐户以避免崩溃。</string>
     <string name="message_format_compose_message_convert_to_status">这条推文将作为发送给 <xliff:g id="name">%1$s</xliff:g> 的私信，继续吗？转换成普通推文需要多使用一个字符。</string>
     <string name="message_format_conversation_avatar_update">对话头像已更改</string>
     <string name="message_format_conversation_avatar_update_by_user"><xliff:g example="User" id="by_user">%1$s</xliff:g> 更改了对话图标</string>
@@ -550,18 +550,18 @@
     <string name="message_gif_sharing_introduction">搜索并分享 GIF 动画，由 GIPHY 提供支持</string>
     <string name="message_info_buffer_queue_empty">Buffer 列表为空</string>
     <string name="message_join_conversation">加入了对话</string>
-    <string name="message_permission_request_compose_location">Twidere 需要权限来向推文添加位置</string>
-    <string name="message_permission_request_save_media">Twidere 需要存储权限来保存媒体</string>
-    <string name="message_permission_request_share_media">Twidere 需要存储权限来向一些应用分享媒体</string>
+    <string name="message_permission_request_compose_location">TwidereClassic 需要权限来向推文添加位置</string>
+    <string name="message_permission_request_save_media">TwidereClassic 需要存储权限来保存媒体</string>
+    <string name="message_permission_request_share_media">TwidereClassic 需要存储权限来向一些应用分享媒体</string>
     <string name="message_pin_status_confirm">要置顶这条推文吗？原先置顶的推文会被替代。</string>
     <string name="message_please_wait">请稍等</string>
     <string name="message_promotions_reward">启用推广就可以免费使用所有增强功能。我们承诺不会打扰您的使用体验！</string>
-    <string name="message_status_reply_to_user_removed_explanation">Twitter 使推文作者总在回复中被提及，如果推文作者的提及被移除，Twidere 将会把这条回复以引用的形式发送，以保留上下文信息。</string>
+    <string name="message_status_reply_to_user_removed_explanation">Twitter 使推文作者总在回复中被提及，如果推文作者的提及被移除，TwidereClassic 将会把这条回复以引用的形式发送，以保留上下文信息。</string>
     <string name="message_status_scheduling_connect_buffer_hint">连接到 Buffer ，即使您没有在线也可以定时发送推文</string>
-    <string name="message_status_scheduling_connected_to_buffer">Twidere 已经连接到 Buffer</string>
+    <string name="message_status_scheduling_connected_to_buffer">TwidereClassic 已经连接到 Buffer</string>
     <string name="message_summary_type_sticker">[贴纸]</string>
-    <string name="message_sync_data_connect_hint">将 Twidere 连接到网络存储来同步数据</string>
-    <string name="message_sync_data_synced_with_name">Twidere 现在已经和 <xliff:g example="ownCloud" id="name">%s</xliff:g> 同步</string>
+    <string name="message_sync_data_connect_hint">将 TwidereClassic 连接到网络存储来同步数据</string>
+    <string name="message_sync_data_synced_with_name">TwidereClassic 现在已经和 <xliff:g example="ownCloud" id="name">%s</xliff:g> 同步</string>
     <string name="message_sync_disconnect_from_name_confirm">从 <xliff:g example="ownCloud" id="name">%s</xliff:g> 断开连接？</string>
     <string name="message_sync_last_synced_time">上次同步： <xliff:g example="2017/1/1 12:00" id="time">%s</xliff:g></string>
     <string name="message_tab_field_is_required">字段 “<xliff:g example="Field" id="name">%s</xliff:g>” 必填</string>
@@ -581,7 +581,7 @@
     <!-- Toast message for enhanced (paid) features not purchased while trying to restore purchase -->
     <string name="message_toast_extra_features_not_purchased">尚未购买增强功能</string>
     <string name="message_toast_filters_import_hint">按 “+” 来导入</string>
-    <string name="message_toast_internal_storage_install_required">不支持在 SD 卡中安装 Twidere，帐号信息可能在重启后丢失。</string>
+    <string name="message_toast_internal_storage_install_required">不支持在 SD 卡中安装 TwidereClassic，帐号信息可能在重启后丢失。</string>
     <string name="message_toast_invalid_mastodon_host">无效的 Mastodon 主机</string>
     <string name="message_toast_link_copied_to_clipboard">链接已复制到剪贴板</string>
     <string name="message_toast_livewp_daydream_enabled_message">我有一份小礼物给您，去系统设置看看吧 :)</string>
@@ -712,9 +712,9 @@
     <string name="permission_description_preferences">读取设置</string>
     <string name="permission_description_read">读取推文和一些缓存的内容</string>
     <string name="permission_description_refresh">刷新时间线（包括私信）</string>
-    <string name="permission_description_shorten_status">应用程序可以为 Twidere 缩短推文，所以它可以访问您正在发送的推文。</string>
-    <string name="permission_description_sync_timeline">应用程序可以为 Twidere 同步阅读位置，所以它可以访问您的阅读位置。</string>
-    <string name="permission_description_upload_media">应用程序可以为 Twidere 上传媒体，所以它可以访问您正在发送的推文中的媒体。</string>
+    <string name="permission_description_shorten_status">应用程序可以为 TwidereClassic 缩短推文，所以它可以访问您正在发送的推文。</string>
+    <string name="permission_description_sync_timeline">应用程序可以为 TwidereClassic 同步阅读位置，所以它可以访问您的阅读位置。</string>
+    <string name="permission_description_upload_media">应用程序可以为 TwidereClassic 上传媒体，所以它可以访问您正在发送的推文中的媒体。</string>
     <string name="permission_description_write">将推文和其他一些内容写入到数据库，发送推文</string>
     <string name="permission_label_shorten_status">缩短推文</string>
     <string name="permission_label_sync_timeline">同步时间线</string>
@@ -836,7 +836,7 @@
     <string name="refresh_type_messages">私信</string>
     <string name="refresh_type_trends">话题</string>
     <string name="remember_position">记住位置</string>
-    <string name="remember_position_summary">打开 Twidere 时，恢复到退出前列表/页面的位置</string>
+    <string name="remember_position_summary">打开 TwidereClassic 时，恢复到退出前列表/页面的位置</string>
     <string name="remove">移除</string>
     <string name="remove_from_filter">从过滤器中删除</string>
     <string name="remove_sensitive_mark">删除敏感标记</string>
@@ -881,14 +881,14 @@
     <string name="select_user_list">选择列表</string>
     <string name="send_anyway">仍然发送</string>
     <string name="send_at">发送于</string>
-    <string name="send_crash_report">发送 Twidere 的崩溃报告</string>
+    <string name="send_crash_report">发送 TwidereClassic 的崩溃报告</string>
     <string name="send_direct_message">发送私信</string>
     <string name="send_follow_request">发送关注请求</string>
     <string name="sending_direct_message">发送私信</string>
     <string name="sensitive_content_warning">这条推文可能有敏感内容，继续？</string>
     <string name="sent_follow_request_to_user">向<xliff:g id="user">%s</xliff:g> 发送了关注请求</string>
     <string name="server_address">服务器地址</string>
-    <string name="set_consumer_key_secret_message">Twidere 的令牌将要用完了。您需要在 https://apps.twitter.com/ 创建一个应用并把 consumer key and secret 粘贴在下面。\n如果您继续使用默认的 key ，可能会没法登录。</string>
+    <string name="set_consumer_key_secret_message">TwidereClassic 的令牌将要用完了。您需要在 https://apps.twitter.com/ 创建一个应用并把 consumer key and secret 粘贴在下面。\n如果您继续使用默认的 key ，可能会没法登录。</string>
     <string name="settings_interface">界面</string>
     <string name="settings_notifications">通知</string>
     <string name="settings_refresh">刷新</string>
@@ -918,8 +918,8 @@
     <string name="sponsored_by">赞助</string>
     <string name="square">方形</string>
     <string name="state_blocking">正在阻止</string>
-    <string name="status_format_source"><xliff:g example="Twidere for Android" id="source">%s</xliff:g></string>
-    <string name="status_format_time_source"><xliff:g example="0:00, Jan 1 2017" id="time">%1$s</xliff:g> · <xliff:g example="Twidere for Android" id="source">%2$s</xliff:g></string>
+    <string name="status_format_source"><xliff:g example="TwidereClassic for Android" id="source">%s</xliff:g></string>
+    <string name="status_format_time_source"><xliff:g example="0:00, Jan 1 2017" id="time">%1$s</xliff:g> · <xliff:g example="TwidereClassic for Android" id="source">%2$s</xliff:g></string>
     <string name="status_is_duplicate">您发送了重复的推文</string>
     <string name="status_menu_title_format"><xliff:g id="name">%1$s</xliff:g>: <xliff:g id="text">%2$s</xliff:g></string>
     <string name="status_not_updated">推文未发送</string>
@@ -1008,7 +1008,7 @@
     <string name="title_nicknames">昵称</string>
     <string name="title_open_source_license">开源许可</string>
     <string name="title_pin_status_confirm">置顶推文</string>
-    <string name="title_premium_features_name">Twidere ∞</string>
+    <string name="title_premium_features_name">TwidereClassic ∞</string>
     <string name="title_promotions_reward">推广奖励</string>
     <string name="title_public_timeline">公共时间线</string>
     <string name="title_quick_action">快捷操作</string>
@@ -1050,7 +1050,7 @@
     <!-- 'Tweet' here is a verb -->
     <string name="tweet_from_name">用 <xliff:g id="text">%1$s</xliff:g> 发推</string>
     <string name="tweet_hashtag">发推 #<xliff:g id="text">%1$s</xliff:g></string>
-    <string name="twidere_test">Twidere 测试</string>
+    <string name="twidere_test">TwidereClassic 测试</string>
     <string name="type_name_to_search">输入姓名搜索</string>
     <string name="type_to_compose">键入信息</string>
     <string name="unblocked_user">取消阻止了 <xliff:g id="user">%s</xliff:g></string>
@@ -1074,8 +1074,8 @@
     <string name="updating_status_notification">正在发送推文&#8230;</string>
     <string name="uploader_version_incompatible">不兼容的媒体上传服务</string>
     <string name="usage_statistics">使用信息统计</string>
-    <string name="usage_statistics_header_summary">Twidere 参与了一些研究项目，加入这些项目帮助 Twidere 和更多应用做得更好。</string>
-    <string name="usage_statistics_notification_summary">帮助我们改进 Twidere！</string>
+    <string name="usage_statistics_header_summary">TwidereClassic 参与了一些研究项目，加入这些项目帮助 TwidereClassic 和更多应用做得更好。</string>
+    <string name="usage_statistics_notification_summary">帮助我们改进 TwidereClassic！</string>
     <string name="user_blocked">您阻止了这位用户</string>
     <string name="user_filter_name">用户：<xliff:g id="name">%s</xliff:g></string>
     <string name="user_list_details">列表详情</string>

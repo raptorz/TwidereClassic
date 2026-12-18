@@ -69,7 +69,7 @@
     <string name="api_url_format">פורמט URL של הAPI</string>
     <string name="app_description">אפליקציית טוויטר משלך</string>
     <!-- App name, normally you don't need to translate this. -->
-    <string name="app_name">טווידר</string>
+    <string name="app_name">TwidereClassic</string>
     <string name="auth_type_basic">בסיסי</string>
     <string name="auth_type_twip_o">בסיסי</string>
     <string name="auto_refresh">רענון אוטומטי</string>
@@ -170,7 +170,7 @@
     <!-- Parental Guidance Suggested. Some material may not be suitable for children. http://www.mpaa.org/film-ratings/ -->
     <!-- Parents Strongly Cautioned. Some material may be inappropriate for children under 13. http://www.mpaa.org/film-ratings/ -->
     <!-- Restricted. Under 17 requires accompanying parent or adult guardian. http://www.mpaa.org/film-ratings/ -->
-    <string name="label_data_provider">ספק מסד הנתונים של Twidere</string>
+    <string name="label_data_provider">ספק מסד הנתונים של TwidereClassic</string>
     <string name="label_original_status">ציוץ מקורי</string>
     <string name="label_poll">סקר</string>
     <string name="label_refresh_service">רענן שירות</string>
@@ -301,7 +301,7 @@
     <string name="refresh_type_home">בית</string>
     <string name="refresh_type_messages">הודעות</string>
     <string name="remember_position">זכור מיקום</string>
-    <string name="remember_position_summary">זכור מיקום ברשימה/כרטיסיות לפני סגירת Twidere</string>
+    <string name="remember_position_summary">זכור מיקום ברשימה/כרטיסיות לפני סגירת TwidereClassic</string>
     <string name="remove">הסר</string>
     <string name="remove_sensitive_mark">הסר סימון כתוכן רגיש</string>
     <string name="reported_user_for_spam">דיווחת על משתמש זה כמפיץ ספאם.</string>
@@ -322,7 +322,7 @@
     <string name="select_user">בחר משתמש</string>
     <string name="select_user_list">בחר רשימת משתמשים</string>
     <string name="send_anyway">שלח בכל מקרה</string>
-    <string name="send_crash_report">שלח דוח קריסה של Twidere</string>
+    <string name="send_crash_report">שלח דוח קריסה של TwidereClassic</string>
     <string name="send_follow_request">שלח בקשה לעקוב</string>
     <string name="sensitive_content_warning">ציוץ זה עלול להכיל תוכן רגיש, להמשיך?</string>
     <string name="sent_follow_request_to_user">נשלחה בקשה לעקוב אחרי <xliff:g id="user">%s</xliff:g>.</string>
@@ -402,7 +402,7 @@
     <string name="translation_destination">תרגום היעד</string>
     <string name="translators">מתרגמים</string>
     <!-- 'Tweet' here is a verb -->
-    <string name="twidere_test">בדיקת Twidere</string>
+    <string name="twidere_test">בדיקת TwidereClassic</string>
     <string name="type_name_to_search">הקלד שם כדי לחפש</string>
     <string name="unblocked_user">בוטלה החסימה של <xliff:g id="user">%s</xliff:g>.</string>
     <string name="underline">קו תחתון</string>

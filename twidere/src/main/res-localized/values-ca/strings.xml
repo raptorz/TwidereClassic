@@ -137,7 +137,7 @@
     <string name="action_sync_sync_now">Sincronitzar ara</string>
     <string name="action_take_photo">Fes una foto</string>
     <string name="action_toggle">Alternar</string>
-    <string name="action_translate">Ajudeu a traduir el Twidere</string>
+    <string name="action_translate">Ajudeu a traduir el TwidereClassic</string>
     <string name="action_twitter_mute_user">Silencia l\'usuari</string>
     <string name="action_twitter_muted_users">Usuaris silenciats</string>
     <!-- [verb] Action for unblocking user -->
@@ -182,9 +182,9 @@
     <string name="api_url_format">Format de la URL de l\'API</string>
     <string name="app_description">La vostra app de Twitter</string>
     <!-- App name, normally you don't need to translate this. -->
-    <string name="app_name">Twidere</string>
-    <string name="app_restart_confirm">Per tal d\'aplicar els canvis, el Twidere es reinciarà.</string>
-    <string name="app_terminate_confirm">Twidere es tancarà per aplicar la configuració.</string>
+    <string name="app_name">TwidereClassic</string>
+    <string name="app_restart_confirm">Per tal d\'aplicar els canvis, el TwidereClassic es reinciarà.</string>
+    <string name="app_terminate_confirm">TwidereClassic es tancarà per aplicar la configuració.</string>
     <string name="appearance">Aparença</string>
     <string name="auth_type_basic">Bàsic</string>
     <string name="auth_type_oauth">OAuth</string>
@@ -201,7 +201,7 @@
     <string name="bug_reports_summary">Funciona amb Fabric</string>
     <string name="builtin_dns_resolver">Servei DNS integrat</string>
     <string name="cache_size_limit">Límit de la mida de la memòria cau</string>
-    <string name="cant_load_all_replies_explanation">A causa de la limitació de Twitter a aplicacions d\'altri, Twidere no té accés a les respostes d\'una piulada. Per tant, no hi ha cap garantia que Twidere pugui carregar totes les respostes a una piulada.</string>
+    <string name="cant_load_all_replies_explanation">A causa de la limitació de Twitter a aplicacions d\'altri, TwidereClassic no té accés a les respostes d\'una piulada. Per tant, no hi ha cap garantia que TwidereClassic pugui carregar totes les respostes a una piulada.</string>
     <string name="cant_load_all_replies_message">No s\'han pogut carregar totes les respostes. &lt;a href=\"#dialog\";&gt;Per què?&lt;/a&gt;</string>
     <string name="cards">Targetes</string>
     <string name="clear_cache">Buida la memòria cau</string>
@@ -282,7 +282,7 @@
     <string name="empty_content">No hi ha contingut</string>
     <string name="error_info_oauth_timestamp_error">Comproveu les configuracions de data i temps del vostre sistema.</string>
     <string name="error_message">Error: <xliff:g id="message">%s</xliff:g></string>
-    <string name="error_message_device_incompatible">Aquest dispositiu no és compatible amb Twidere, recomanem actualitzar a l\'última versió d\'Android OS. \nPodeu enviar-me informació a continuació per ajudar-me a informar d\'aquest problema al fabricant del dispositiu.</string>
+    <string name="error_message_device_incompatible">Aquest dispositiu no és compatible amb TwidereClassic, recomanem actualitzar a l\'última versió d\'Android OS. \nPodeu enviar-me informació a continuació per ajudar-me a informar d\'aquest problema al fabricant del dispositiu.</string>
     <string name="error_message_media_message_attachment_not_supported">Afegir multimèdia als missatges directes no està recolzat</string>
     <string name="error_message_media_message_too_many">Massa medis multimèdia</string>
     <string name="error_message_media_upload_failed">Ha fallat la càrrega de continguts.</string>
@@ -338,7 +338,7 @@
     <string name="groups">Grups</string>
     <string name="hashtag">Etiqueta</string>
     <string name="hidden_settings">Paràmetres ocults</string>
-    <string name="hidden_settings_warning_message">MAI DE LA VIDA canvieu aquests paràmetres si no sabeu què volen dir o sinó el Twidere:\n * Convertirà tots els calçots en calçotets\n * Convertirà la Moritz en Mahou\n * I el sincrotró ALBA s\'empassarà el món sencer!</string>
+    <string name="hidden_settings_warning_message">MAI DE LA VIDA canvieu aquests paràmetres si no sabeu què volen dir o sinó el TwidereClassic:\n * Convertirà tots els calçots en calçotets\n * Convertirà la Moritz en Mahou\n * I el sincrotró ALBA s\'empassarà el món sencer!</string>
     <string name="hidden_settings_warning_title">ATENCIÓ: Aquests paràmetres són perillosos!</string>
     <string name="hide_card_actions">Amaga les accions de targeta</string>
     <string name="highlight">Ressalta</string>
@@ -377,7 +377,7 @@
     <!-- Parental Guidance Suggested. Some material may not be suitable for children. http://www.mpaa.org/film-ratings/ -->
     <!-- Parents Strongly Cautioned. Some material may be inappropriate for children under 13. http://www.mpaa.org/film-ratings/ -->
     <!-- Restricted. Under 17 requires accompanying parent or adult guardian. http://www.mpaa.org/film-ratings/ -->
-    <string name="label_data_provider">Proveïdor de la base de dades de Twidere</string>
+    <string name="label_data_provider">Proveïdor de la base de dades de TwidereClassic</string>
     <string name="label_location_your_coarse_location">La teva ubicació aproximada</string>
     <string name="label_media">Contingut multimèdia</string>
     <string name="label_original_status">Piulada original</string>
@@ -416,7 +416,7 @@
     <string name="login_type_user_settings">Paràmetres d\'usuari</string>
     <string name="login_verification">Verificació de l\'inici de sessió</string>
     <string name="login_verification_pin_hint">Busqueu el codi PIN al mòbil i copieu-lo per iniciar la sessió.</string>
-    <string name="login_verification_push_hint">Accepteu la petició de verificació de l\'aplicació de Twitter. Després, torneu a Twidere.</string>
+    <string name="login_verification_push_hint">Accepteu la petició de verificació de l\'aplicació de Twitter. Després, torneu a TwidereClassic.</string>
     <string name="long_click_to_open_menu">Clic llarg per a obrir el menú</string>
     <string name="mark_as_sensitive">Marca com a sensible</string>
     <string name="media">Contingut multimèdia</string>
@@ -525,9 +525,9 @@
     <string name="permission_description_preferences">Llegeix els paràmetres</string>
     <string name="permission_description_read">Llegeix piulades i alguns continguts ja carregats</string>
     <string name="permission_description_refresh">Actualitza la cronologia (inclou els missatges directes)</string>
-    <string name="permission_description_shorten_status">L\'aplicació pot escurçar les piulades pel Twidere. Per tant, ha de poder-les llegir.</string>
-    <string name="permission_description_sync_timeline">L\'aplicació pot sincronitzar la posició de lectura pel Twidere. Per tant, ha de tenir accés a la posició de lectura.</string>
-    <string name="permission_description_upload_media">L\'aplicació pot pujar continguts multimèdia pel Twidere. Per tant, ha de poder accedir als adjunts de les piulades abans de ser enviades.</string>
+    <string name="permission_description_shorten_status">L\'aplicació pot escurçar les piulades pel TwidereClassic. Per tant, ha de poder-les llegir.</string>
+    <string name="permission_description_sync_timeline">L\'aplicació pot sincronitzar la posició de lectura pel TwidereClassic. Per tant, ha de tenir accés a la posició de lectura.</string>
+    <string name="permission_description_upload_media">L\'aplicació pot pujar continguts multimèdia pel TwidereClassic. Per tant, ha de poder accedir als adjunts de les piulades abans de ser enviades.</string>
     <string name="permission_description_write">Escriu a la base de dades i actualitza l\'estat</string>
     <string name="permission_label_shorten_status">Escurçar piulades</string>
     <string name="permission_label_sync_timeline">Sincronitzar la cronologia</string>
@@ -553,7 +553,7 @@
     <string name="preference_title_portrait">Vertical</string>
     <string name="preference_title_storage">Emmagatzematge</string>
     <string name="preference_title_text_size">Mida del text</string>
-    <string name="preference_title_translate">Ajudeu a traduir el Twidere</string>
+    <string name="preference_title_translate">Ajudeu a traduir el TwidereClassic</string>
     <string name="preference_title_trends_location">Ubicació de les tendències</string>
     <string name="preload_wifi_only">Precarrega només a través de Wi-Fi</string>
     <string name="preview">Previsualització</string>
@@ -612,7 +612,7 @@
     <string name="refresh_type_messages">Missatges</string>
     <string name="refresh_type_trends">Tendències</string>
     <string name="remember_position">Recorda la posició</string>
-    <string name="remember_position_summary">Recorda la posició a la llista/pestanya abans de tancar Twidere</string>
+    <string name="remember_position_summary">Recorda la posició a la llista/pestanya abans de tancar TwidereClassic</string>
     <string name="remove">Suprimeix</string>
     <string name="remove_from_filter">Elimina del filtre</string>
     <string name="remove_sensitive_mark">Elimina la marca de sensible</string>
@@ -653,14 +653,14 @@
     <string name="select_user_list">Tria la llista d\'usuaris</string>
     <string name="send_anyway">Envia igualment</string>
     <string name="send_at">Enviar a</string>
-    <string name="send_crash_report">Envia un informe de fallada al Twidere</string>
+    <string name="send_crash_report">Envia un informe de fallada al TwidereClassic</string>
     <string name="send_direct_message">Envia un missatge directe</string>
     <string name="send_follow_request">Envia una petició de seguiment</string>
     <string name="sending_direct_message">S\'està enviant el missatge directe</string>
     <string name="sensitive_content_warning">Aquesta piulada pot contenir continguts sensibles. Voleu continuar?</string>
     <string name="sent_follow_request_to_user">S\'ha soŀlicitat a <xliff:g id="user">%s</xliff:g> que us segueixi.</string>
     <string name="server_address">Direcció del servidor</string>
-    <string name="set_consumer_key_secret_message">Twidere està arribant al límit d\'usuaris permesos per Twitter. Potser haureu de crear una app a https://apps.twitter.com/ i copiar les claus secreta i de consumidor.\nSi continueu fent servir la predefinida, us podeu quedar sense accés.</string>
+    <string name="set_consumer_key_secret_message">TwidereClassic està arribant al límit d\'usuaris permesos per Twitter. Potser haureu de crear una app a https://apps.twitter.com/ i copiar les claus secreta i de consumidor.\nSi continueu fent servir la predefinida, us podeu quedar sense accés.</string>
     <string name="settings_interface">Interfície</string>
     <string name="settings_notifications">Notificacions</string>
     <string name="settings_refresh">Actualitza</string>
@@ -753,7 +753,7 @@
     <string name="title_mentions">Mencions</string>
     <string name="title_nicknames">Sobrenoms</string>
     <string name="title_open_source_license">Llicència de codi obert</string>
-    <string name="title_premium_features_name">Twidere ∞</string>
+    <string name="title_premium_features_name">TwidereClassic ∞</string>
     <string name="title_search">Cerca</string>
     <string name="title_set_nickname">Establiu sobrenom</string>
     <string name="title_status">Piulada</string>
@@ -776,7 +776,7 @@
     <!-- 'Tweet' here is a verb -->
     <string name="tweet_from_name">Piulada de <xliff:g id="text">%1$s</xliff:g></string>
     <string name="tweet_hashtag">Piulada #<xliff:g id="text">%1$s</xliff:g></string>
-    <string name="twidere_test">Prova Twidere </string>
+    <string name="twidere_test">Prova TwidereClassic </string>
     <string name="type_name_to_search">Escriu el nom a cerca</string>
     <string name="type_to_compose">Escriu per redactar</string>
     <string name="unblocked_user">S\'ha desbloquejat <xliff:g id="user">%s</xliff:g>.</string>
@@ -800,8 +800,8 @@
     <string name="updating_status_notification">S\'està enviant la piulada&#8230;</string>
     <string name="uploader_version_incompatible">El carregador de continguts multimèdia és incompatible</string>
     <string name="usage_statistics">Estadístiques d\'ús</string>
-    <string name="usage_statistics_header_summary">Twidere forma part en alguns projectes d\'investigació; contribuint a aquests projectes faràs Twidere i altres aplicacions futures millor.</string>
-    <string name="usage_statistics_notification_summary">Ajuda\'ns a millorar Twidere!</string>
+    <string name="usage_statistics_header_summary">TwidereClassic forma part en alguns projectes d\'investigació; contribuint a aquests projectes faràs TwidereClassic i altres aplicacions futures millor.</string>
+    <string name="usage_statistics_notification_summary">Ajuda\'ns a millorar TwidereClassic!</string>
     <string name="user_blocked">S\'ha bloquejat aquest usuari.</string>
     <string name="user_filter_name">Usuari: <xliff:g id="name">%s</xliff:g></string>
     <string name="user_list_details">Detalls de la llista</string>

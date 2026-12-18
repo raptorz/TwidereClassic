@@ -84,9 +84,9 @@
     <string name="and_N_more">y <xliff:g id="count">%d</xliff:g> más</string>
     <string name="app_description">La to aplicación pa Twitter</string>
     <!-- App name, normally you don't need to translate this. -->
-    <string name="app_name">Twidere</string>
-    <string name="app_restart_confirm">Twidere va reaniciase p\'aplicar los axustes.</string>
-    <string name="app_terminate_confirm">Twidere va colar p\'aplicar los axustes.</string>
+    <string name="app_name">TwidereClassic</string>
+    <string name="app_restart_confirm">TwidereClassic va reaniciase p\'aplicar los axustes.</string>
+    <string name="app_terminate_confirm">TwidereClassic va colar p\'aplicar los axustes.</string>
     <string name="appearance">Aspeutu</string>
     <string name="auth_type_oauth">OAuth</string>
     <string name="auth_type_oauth2">OAuth 2</string>
@@ -183,9 +183,9 @@
     <string name="media_uploader_default">Por defeutu (Twitter)</string>
     <string name="members">Miembros</string>
     <string name="mentions_only">Namás menciones</string>
-    <string name="message_account_delete_confirm">Esta cuenta va desaniciase de Twidere.</string>
+    <string name="message_account_delete_confirm">Esta cuenta va desaniciase de TwidereClassic.</string>
     <string name="message_please_wait">Espera, por favor.</string>
-    <string name="message_status_scheduling_connected_to_buffer">Agora Twidere ta coneutáu con Buffer</string>
+    <string name="message_status_scheduling_connected_to_buffer">Agora TwidereClassic ta coneutáu con Buffer</string>
     <string name="message_summary_type_sticker">[Pegadiella]</string>
     <!--
       ~ Toast messages, according to https://material.io/guidelines/style/writing.html#writing-capitalization-punctuation ,
@@ -279,8 +279,8 @@
     <string name="source_filter_name">Orixe: <xliff:g id="name">%s</xliff:g></string>
     <string name="source_gallery">Galería</string>
     <string name="special_thanks_to">Gracies especiales a</string>
-    <string name="status_format_source"><xliff:g example="Twidere for Android" id="source">%s</xliff:g></string>
-    <string name="status_format_time_source"><xliff:g example="0:00, Jan 1 2017" id="time">%1$s</xliff:g> · <xliff:g example="Twidere for Android" id="source">%2$s</xliff:g></string>
+    <string name="status_format_source"><xliff:g example="TwidereClassic for Android" id="source">%s</xliff:g></string>
+    <string name="status_format_time_source"><xliff:g example="0:00, Jan 1 2017" id="time">%1$s</xliff:g> · <xliff:g example="TwidereClassic for Android" id="source">%2$s</xliff:g></string>
     <string name="status_menu_title_format"><xliff:g id="name">%1$s</xliff:g>: <xliff:g id="text">%2$s</xliff:g></string>
     <string name="status_share_text_format_with_link"><xliff:g id="text">%1$s</xliff:g>\n\n<xliff:g id="link">%2$s</xliff:g></string>
     <!-- [noun] Accessibility label for retweet icon -->
@@ -318,7 +318,7 @@
     <string name="title_mentions">Menciones</string>
     <string name="title_nicknames">Nomatos</string>
     <string name="title_open_source_license">Llicencia</string>
-    <string name="title_premium_features_name">Twidere ∞</string>
+    <string name="title_premium_features_name">TwidereClassic ∞</string>
     <string name="title_quick_action">Aición rápida</string>
     <string name="title_subscription_name">Nome</string>
     <string name="title_subscription_url">URL</string>

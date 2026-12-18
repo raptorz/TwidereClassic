@@ -86,8 +86,8 @@
     <string name="api_url_format">Формат API URL</string>
     <string name="app_description">Свій власний додаток Twitter</string>
     <!-- App name, normally you don't need to translate this. -->
-    <string name="app_name">Twidere</string>
-    <string name="app_restart_confirm">Twidere буде перезавантажено для прйняття налаштувань.</string>
+    <string name="app_name">TwidereClassic</string>
+    <string name="app_restart_confirm">TwidereClassic буде перезавантажено для прйняття налаштувань.</string>
     <string name="appearance">Зовнішній вигляд</string>
     <string name="auth_type_basic">Basic</string>
     <string name="auth_type_oauth">OAuth</string>
@@ -103,7 +103,7 @@
     <string name="bug_reports_summary">За підтримки Fabric</string>
     <string name="builtin_dns_resolver">Вбудований розпізнавач DNS</string>
     <string name="cache_size_limit">Обмеження розміру кешу</string>
-    <string name="cant_load_all_replies_explanation">Завдяки обмеженням, які накладає Twitter на сторонні twitter додатки, Twidere не має доступу до відповідей твіту, і немає ніякої гарантії, що Twidere зможе завантажити всі відповіді до твіту.</string>
+    <string name="cant_load_all_replies_explanation">Завдяки обмеженням, які накладає Twitter на сторонні twitter додатки, TwidereClassic не має доступу до відповідей твіту, і немає ніякої гарантії, що TwidereClassic зможе завантажити всі відповіді до твіту.</string>
     <string name="cant_load_all_replies_message">Неможливо завантажити всі відповіді. &lt;a href=\"#dialog\";&gt;Чому?&lt;/a&gt;</string>
     <string name="cards">Картки</string>
     <string name="clear_cache">Очистити кеш</string>
@@ -181,7 +181,7 @@
     <string name="emoji_support">Підтримка Емодзі</string>
     <string name="empty_content">Порожній вміст</string>
     <string name="error_message">Помилка: <xliff:g id="message">%s</xliff:g></string>
-    <string name="error_message_device_incompatible">Цей пристрій несумісний з Twidere, рекомендуємо оновлення до крайньої ОС Android.\nМожна надіслати інформацію нижче, щоб допомогти мені звернутися до виробника пристрою з цією проблемою.</string>
+    <string name="error_message_device_incompatible">Цей пристрій несумісний з TwidereClassic, рекомендуємо оновлення до крайньої ОС Android.\nМожна надіслати інформацію нижче, щоб допомогти мені звернутися до виробника пристрою з цією проблемою.</string>
     <string name="error_message_media_upload_failed">Не вдалося завантажити медіафайл.</string>
     <string name="error_message_media_uploader_not_found">Завантажувач медіафайлів не знайдено, можливо, його було видалено.</string>
     <string name="error_message_message_too_long">Повідомлення надто довге.</string>
@@ -424,9 +424,9 @@
     <string name="permission_description_preferences">Налаштування читання</string>
     <string name="permission_description_read">Читати твіти і деякий кешований вміст</string>
     <string name="permission_description_refresh">Оновити стрічку (включаючи особисті повідомленння)</string>
-    <string name="permission_description_shorten_status">Додаток може скоротити твіт для Twidere, тому зможе отримати доступ до твого нового твіту.</string>
-    <string name="permission_description_sync_timeline">Додаток може синхронізувати позицію читання для Twidere, тому матиме до неї доступ.</string>
-    <string name="permission_description_upload_media">Додаток може завантажувати медіафайли для Twidere, тому зможе отримати доступ до медіафайлів твого нового твіту.</string>
+    <string name="permission_description_shorten_status">Додаток може скоротити твіт для TwidereClassic, тому зможе отримати доступ до твого нового твіту.</string>
+    <string name="permission_description_sync_timeline">Додаток може синхронізувати позицію читання для TwidereClassic, тому матиме до неї доступ.</string>
+    <string name="permission_description_upload_media">Додаток може завантажувати медіафайли для TwidereClassic, тому зможе отримати доступ до медіафайлів твого нового твіту.</string>
     <string name="permission_description_write">Записувати у базу даних, оновлювати статус</string>
     <string name="permission_label_shorten_status">Скоротити твіт</string>
     <string name="permission_label_sync_timeline">Синхронизувати стрічку</string>
@@ -511,7 +511,7 @@
     <string name="refresh_type_messages">Повідомлення</string>
     <string name="refresh_type_trends">Тенденції</string>
     <string name="remember_position">Запам\'ятати розташування</string>
-    <string name="remember_position_summary">Запам\'ятати розташування списку/вкладки перед виходом із Twidere</string>
+    <string name="remember_position_summary">Запам\'ятати розташування списку/вкладки перед виходом із TwidereClassic</string>
     <string name="remove">Видалити</string>
     <string name="remove_from_filter">Виключити з фільтру</string>
     <string name="remove_sensitive_mark">Вилучити мітку делікатного вмісту</string>
@@ -552,14 +552,14 @@
     <string name="select_user_list">Виберіть список користувачів</string>
     <string name="send_anyway">Все одно відправити</string>
     <string name="send_at">Надіслати о</string>
-    <string name="send_crash_report">Надіслати звіт про збій Twidere</string>
+    <string name="send_crash_report">Надіслати звіт про збій TwidereClassic</string>
     <string name="send_direct_message">Надіслати ПП</string>
     <string name="send_follow_request">Надіслати запит на читання</string>
     <string name="sending_direct_message">Надсилаємо приватне повідомлення</string>
     <string name="sensitive_content_warning">Цей твіт може містити делікатний вміст, продовжити?</string>
     <string name="sent_follow_request_to_user">Надіслано запит на читання до <xliff:g id="user">%s</xliff:g>.</string>
     <string name="server_address">Адреса серверу</string>
-    <string name="set_consumer_key_secret_message">Twidere доходить до обмеження за токеном, вам потрібно створти додаток за адресою https://apps.twitter.com/ і ввести код та cекретний ключ користувача нижче.\nПри подальшому використанні усталеного токену ви не зможете увійти.</string>
+    <string name="set_consumer_key_secret_message">TwidereClassic доходить до обмеження за токеном, вам потрібно створти додаток за адресою https://apps.twitter.com/ і ввести код та cекретний ключ користувача нижче.\nПри подальшому використанні усталеного токену ви не зможете увійти.</string>
     <string name="settings_interface">Інтерфейс</string>
     <string name="settings_notifications">Сповіщення</string>
     <string name="settings_refresh">Оновлення</string>
@@ -654,7 +654,7 @@
     <string name="title_mentions">Згадки</string>
     <string name="title_nicknames">Псевдо</string>
     <string name="title_open_source_license">Ліцензія відкритого вихідного коду</string>
-    <string name="title_premium_features_name">Twidere ∞</string>
+    <string name="title_premium_features_name">TwidereClassic ∞</string>
     <string name="title_search">Пошук</string>
     <string name="title_set_nickname">Задати псевдо</string>
     <string name="title_status">Твіт</string>
@@ -676,7 +676,7 @@
     <!-- 'Tweet' here is a verb -->
     <string name="tweet_from_name">Твіт від імені <xliff:g id="text">%1$s</xliff:g></string>
     <string name="tweet_hashtag">Твіт #<xliff:g id="text">%1$s</xliff:g></string>
-    <string name="twidere_test">Тест Twidere</string>
+    <string name="twidere_test">Тест TwidereClassic</string>
     <string name="type_name_to_search">Введіть ім\'я для пошуку</string>
     <string name="type_to_compose">Напишіть повідомлення</string>
     <string name="unblocked_user">Розблоковано <xliff:g id="user">%s</xliff:g>.</string>
@@ -700,8 +700,8 @@
     <string name="updating_status_notification">Надсилання твіту&#8230;</string>
     <string name="uploader_version_incompatible">Несумісний завантажувач медіафайлів</string>
     <string name="usage_statistics">Статистика  використання</string>
-    <string name="usage_statistics_header_summary">Twidere бере участь у деяких дослідницких проектах, щоб покращити Twidere та деякі інші програми.</string>
-    <string name="usage_statistics_notification_summary">Допоможіть нам покращити Twidere!</string>
+    <string name="usage_statistics_header_summary">TwidereClassic бере участь у деяких дослідницких проектах, щоб покращити TwidereClassic та деякі інші програми.</string>
+    <string name="usage_statistics_notification_summary">Допоможіть нам покращити TwidereClassic!</string>
     <string name="user_blocked">Заблокував цього користувача.</string>
     <string name="user_filter_name">Користувач: <xliff:g id="name">%s</xliff:g></string>
     <string name="user_list_details">Дані списку</string>

@@ -86,8 +86,8 @@
     <string name="api_url_format">API-URL:n muoto</string>
     <string name="app_description">Oma Twitter-sovelluksesi</string>
     <!-- App name, normally you don't need to translate this. -->
-    <string name="app_name">Twidere</string>
-    <string name="app_restart_confirm">Twidere käynnistyy uudelleen käyttääkseen asetuksia.</string>
+    <string name="app_name">TwidereClassic</string>
+    <string name="app_restart_confirm">TwidereClassic käynnistyy uudelleen käyttääkseen asetuksia.</string>
     <string name="appearance">Ulkonäkö</string>
     <string name="auth_type_basic">Perus</string>
     <string name="auth_type_oauth">OAuth</string>
@@ -495,7 +495,7 @@
     <string name="refresh_type_messages">Viestit</string>
     <string name="refresh_type_trends">Trendit</string>
     <string name="remember_position">Muista sijainti</string>
-    <string name="remember_position_summary">Muista listan/välilehden sijainti, kun Twidere sulkeutuu</string>
+    <string name="remember_position_summary">Muista listan/välilehden sijainti, kun TwidereClassic sulkeutuu</string>
     <string name="remove">Poista</string>
     <string name="remove_from_filter">Poista suodattimesta</string>
     <string name="remove_sensitive_mark">Älä merkitse arkaluontoiseksi</string>
@@ -542,7 +542,7 @@
     <string name="sensitive_content_warning">Tämä twiitti saattaa sisältää arkaluontoista sisältöä. Haluatko jatkaa?</string>
     <string name="sent_follow_request_to_user">Seurauspyyntö lähetetty käyttäjälle <xliff:g id="user">%s</xliff:g>.</string>
     <string name="server_address">Palvelinosoite</string>
-    <string name="set_consumer_key_secret_message">Twidere on ylittämässä sallitun käyttäjämäärän. Sinun täytyy luoda sovellus osoitteessa https://apps.twitter.com/ ja liittää alle kuluttaja-avain ja -salaus.\nJos jatkat oletusavaimen käyttöä, et välttämättä pääse enää kirjautumaan sisälle.</string>
+    <string name="set_consumer_key_secret_message">TwidereClassic on ylittämässä sallitun käyttäjämäärän. Sinun täytyy luoda sovellus osoitteessa https://apps.twitter.com/ ja liittää alle kuluttaja-avain ja -salaus.\nJos jatkat oletusavaimen käyttöä, et välttämättä pääse enää kirjautumaan sisälle.</string>
     <string name="settings_interface">Käyttöliittymä</string>
     <string name="settings_notifications">Ilmoitukset</string>
     <string name="settings_refresh">Päivitys</string>
@@ -632,7 +632,7 @@
     <string name="title_mentions">Maininnat</string>
     <string name="title_nicknames">Kutsumanimet</string>
     <string name="title_open_source_license">Avoimen lähdekoodin lisenssi</string>
-    <string name="title_premium_features_name">Twidere ∞</string>
+    <string name="title_premium_features_name">TwidereClassic ∞</string>
     <string name="title_search">Hae</string>
     <string name="title_set_nickname">Aseta kutsumanimi</string>
     <string name="title_status">Twiitti</string>
@@ -676,8 +676,8 @@
     <string name="updated_list_details">Päivitettiin listan \"<xliff:g id="list">%s</xliff:g>\" lisätiedot.</string>
     <string name="updating_status_notification">Lähetetään twiittiä&#8230;</string>
     <string name="usage_statistics">Käyttötilasto</string>
-    <string name="usage_statistics_header_summary">Twidere otti osaa tutkimusprojektiin. Osallistumalla kehität Twidereä ja muita sovelluksia.</string>
-    <string name="usage_statistics_notification_summary">Auta meitä kehittämään Twidereä!</string>
+    <string name="usage_statistics_header_summary">TwidereClassic otti osaa tutkimusprojektiin. Osallistumalla kehität TwidereClassicä ja muita sovelluksia.</string>
+    <string name="usage_statistics_notification_summary">Auta meitä kehittämään TwidereClassicä!</string>
     <string name="user_blocked">Käyttäjä on estetty.</string>
     <string name="user_filter_name">Käyttäjä: <xliff:g id="name">%s</xliff:g></string>
     <string name="user_list_details">Listaa lisätiedot</string>

@@ -194,7 +194,7 @@
     <string name="refresh_type_messages">Beskeder</string>
     <string name="refresh_type_trends">Trends</string>
     <string name="remember_position">Husk placering</string>
-    <string name="remember_position_summary">Husk liste/fane position før Twidere lukkes</string>
+    <string name="remember_position_summary">Husk liste/fane position før TwidereClassic lukkes</string>
     <string name="report_for_spam">Rapporter spam</string>
     <string name="reported_user_for_spam">Rapporterede denne bruger for spam.</string>
     <string name="reported_users_for_spam">Rapporterede disse brugere for spam.</string>

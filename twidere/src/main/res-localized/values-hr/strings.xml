@@ -80,7 +80,7 @@
     <string name="and_N_more">i <xliff:g id="count">%d</xliff:g> više</string>
     <string name="api_url_format">API URL Format</string>
     <!-- App name, normally you don't need to translate this. -->
-    <string name="app_restart_confirm">Twidere će se ponovno pokrenuti za stupanje promjena na snagu.</string>
+    <string name="app_restart_confirm">TwidereClassic će se ponovno pokrenuti za stupanje promjena na snagu.</string>
     <string name="appearance">Izgled</string>
     <string name="auth_type_basic">Temeljno</string>
     <string name="auth_type_oauth">OAuth</string>
@@ -231,7 +231,7 @@
     <!-- Parental Guidance Suggested. Some material may not be suitable for children. http://www.mpaa.org/film-ratings/ -->
     <!-- Parents Strongly Cautioned. Some material may be inappropriate for children under 13. http://www.mpaa.org/film-ratings/ -->
     <!-- Restricted. Under 17 requires accompanying parent or adult guardian. http://www.mpaa.org/film-ratings/ -->
-    <string name="label_data_provider">Pružatelj baze podataka za Twidere</string>
+    <string name="label_data_provider">Pružatelj baze podataka za TwidereClassic</string>
     <string name="label_media">Medijska datoteka</string>
     <string name="label_original_status">Originalni tweet</string>
     <string name="label_photo">Fotografija</string>
@@ -354,9 +354,9 @@
     <string name="permission_description_preferences">Postavke čitanja</string>
     <string name="permission_description_read">Pročitaj tweetove i mađumemoriran sadržaj</string>
     <string name="permission_description_refresh">Osvježi timeline (uključujući izravne poruke)</string>
-    <string name="permission_description_shorten_status">Aplikacija može skratiti tweet za Twidere, tako da može pristupiti tweetu za slanje.</string>
-    <string name="permission_description_sync_timeline">Aplikacija može sinkronizirati poziciju čitanja za Twidere, tako da može pristupiti vašoj poziciji čitanja.</string>
-    <string name="permission_description_upload_media">Aplikacija može prenijeti medijske datoteke za Twidere, tako da može pristupiti medijskim datotekama u tweetu za slanje.</string>
+    <string name="permission_description_shorten_status">Aplikacija može skratiti tweet za TwidereClassic, tako da može pristupiti tweetu za slanje.</string>
+    <string name="permission_description_sync_timeline">Aplikacija može sinkronizirati poziciju čitanja za TwidereClassic, tako da može pristupiti vašoj poziciji čitanja.</string>
+    <string name="permission_description_upload_media">Aplikacija može prenijeti medijske datoteke za TwidereClassic, tako da može pristupiti medijskim datotekama u tweetu za slanje.</string>
     <string name="permission_description_write">Piši u bazu podataka, ažuriraj status</string>
     <string name="permission_label_shorten_status">Skrati tweet</string>
     <string name="permission_label_sync_timeline">Sinkronizacija timelinea</string>
@@ -428,7 +428,7 @@
     <string name="refresh_type_messages">Poruke</string>
     <string name="refresh_type_trends">Trendovi</string>
     <string name="remember_position">Zapamti poziciju</string>
-    <string name="remember_position_summary">Zapamti poziciju lista/tabova prije zatvaranja aplikacije Twidere</string>
+    <string name="remember_position_summary">Zapamti poziciju lista/tabova prije zatvaranja aplikacije TwidereClassic</string>
     <string name="remove">Ukloni</string>
     <string name="remove_from_filter">Ukloni s filtera</string>
     <string name="remove_sensitive_mark">Ukloni oznaku osjetljivosti</string>
@@ -465,14 +465,14 @@
     <string name="select_user_list">Odaberite listu korisnika</string>
     <string name="send_anyway">Svejedno pošalji</string>
     <string name="send_at">Pošalji u</string>
-    <string name="send_crash_report">Pošalji izvještaj o padu aplikacije Twidere</string>
+    <string name="send_crash_report">Pošalji izvještaj o padu aplikacije TwidereClassic</string>
     <string name="send_direct_message">Pošalji DM</string>
     <string name="send_follow_request">Pošalji zahtjev za slijeđenjem</string>
     <string name="sending_direct_message">Šaljem izravnu poruku</string>
     <string name="sensitive_content_warning">Ovaj tweet možda sadržava osjetljiv sadržaj, nastaviti?</string>
     <string name="sent_follow_request_to_user">Zahtjev za slijeđenjem poslan za <xliff:g id="user">%s</xliff:g>.</string>
     <string name="server_address">Server adresa</string>
-    <string name="set_consumer_key_secret_message">Twidere se približava limitu tokena, morat ćete stvoriti aplikaciju na https://apps.twitter.com/ i zalijepiti korisnički ključ i tajnu dolje.\nAko nastavite koristiti zadani ključ, možda se nećete moći prijaviti.</string>
+    <string name="set_consumer_key_secret_message">TwidereClassic se približava limitu tokena, morat ćete stvoriti aplikaciju na https://apps.twitter.com/ i zalijepiti korisnički ključ i tajnu dolje.\nAko nastavite koristiti zadani ključ, možda se nećete moći prijaviti.</string>
     <string name="settings_interface">Sučelje</string>
     <string name="settings_notifications">Obavijesti</string>
     <string name="settings_refresh">Osvježi</string>
@@ -573,7 +573,7 @@
     <!-- 'Tweet' here is a verb -->
     <string name="tweet_from_name">Tweet od <xliff:g id="text">%1$s</xliff:g></string>
     <string name="tweet_hashtag">Tweet #<xliff:g id="text">%1$s</xliff:g></string>
-    <string name="twidere_test">Twidere test</string>
+    <string name="twidere_test">TwidereClassic test</string>
     <string name="type_name_to_search">Upiši ime za pretragu</string>
     <string name="type_to_compose">Tipkaj za sastavljanje</string>
     <string name="unblocked_user"><xliff:g id="user">%s</xliff:g> odblokiran/-a.</string>
@@ -593,8 +593,8 @@
     <string name="updated_list_details">Ažurirana lista \"<xliff:g id="list">%s</xliff:g>\".</string>
     <string name="updating_status_notification">Šaljem tweet&#8230;</string>
     <string name="usage_statistics">Statistika korištenja</string>
-    <string name="usage_statistics_header_summary">Twidere je sudjelovao u nekim istraživačkim projektima, pridružite se tim projektima kako bi učinili Twidere i ostale aplikacije boljima.</string>
-    <string name="usage_statistics_notification_summary">Pomozite nam poboljšati Twidere!</string>
+    <string name="usage_statistics_header_summary">TwidereClassic je sudjelovao u nekim istraživačkim projektima, pridružite se tim projektima kako bi učinili TwidereClassic i ostale aplikacije boljima.</string>
+    <string name="usage_statistics_notification_summary">Pomozite nam poboljšati TwidereClassic!</string>
     <string name="user_blocked">Ovaj korisnik je blokiran.</string>
     <string name="user_filter_name">Korisnik: <xliff:g id="name">%s</xliff:g></string>
     <string name="user_list_details">Detalji o listi</string>

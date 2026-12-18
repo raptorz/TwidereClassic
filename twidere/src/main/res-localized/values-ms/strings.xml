@@ -48,7 +48,7 @@
     <string name="add_host_mapping">Tambah pemetaan hos</string>
     <string name="add_image">Tambah gambar</string>
     <!-- App name, normally you don't need to translate this. -->
-    <string name="app_name">Twidere</string>
+    <string name="app_name">TwidereClassic</string>
     <string name="background">Latar belakang</string>
     <string name="clear_databases_summary">Bersihkan semua tweet, profail, mesej. Maklumat akaun anda tidak akan hilang.</string>
     <string name="color">Warna</string>
@@ -80,7 +80,7 @@
     <!-- Parental Guidance Suggested. Some material may not be suitable for children. http://www.mpaa.org/film-ratings/ -->
     <!-- Parents Strongly Cautioned. Some material may be inappropriate for children under 13. http://www.mpaa.org/film-ratings/ -->
     <!-- Restricted. Under 17 requires accompanying parent or adult guardian. http://www.mpaa.org/film-ratings/ -->
-    <string name="label_data_provider">Pembekal pangkalan data Twidere</string>
+    <string name="label_data_provider">Pembekal pangkalan data TwidereClassic</string>
     <string name="label_original_status">Tweet asal</string>
     <!-- Mastodon feature, post to mentioned users only -->
     <!-- Mastodon feature, post to followers only -->
@@ -137,7 +137,7 @@
     <string name="refresh_type_messages">Mesej</string>
     <string name="refresh_type_trends">Trend</string>
     <string name="remember_position">Ingat kedudukan</string>
-    <string name="remember_position_summary">Ingat kedudukan senarai/tab sebelum menutup Twidere</string>
+    <string name="remember_position_summary">Ingat kedudukan senarai/tab sebelum menutup TwidereClassic</string>
     <string name="report_for_spam">Lapor spam</string>
     <string name="search_hint">Cari tweet atau pengguna</string>
     <string name="search_statuses">Cari Tweets</string>
