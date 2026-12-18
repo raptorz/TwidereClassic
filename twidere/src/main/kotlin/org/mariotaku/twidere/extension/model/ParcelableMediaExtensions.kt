@@ -3,7 +3,6 @@ package org.mariotaku.twidere.extension.model
 import android.annotation.SuppressLint
 import org.mariotaku.twidere.model.ParcelableMedia
 import org.mariotaku.twidere.util.promotion.PromotionService
-import java.util.Comparator
 
 /**
  * Created by mariotaku on 2017/1/7.
@@ -28,7 +27,7 @@ fun ParcelableMedia.getBestVideoUrlAndType(supportedTypes: Array<String>): Pair<
             val videoInfo = video_info ?: return Pair(mediaUrl, null)
             val firstMatch = videoInfo.variants.filter { variant ->
                 supportedTypes.any { it.equals(variant.content_type, ignoreCase = true) }
-            }.maxWithOrNull(Comparator.comparing(ParcelableMedia.VideoInfo.Variant::bitrate)) ?: return null
+            }.maxByOrNull(ParcelableMedia.VideoInfo.Variant::bitrate) ?: return null
             return Pair(firstMatch.url, firstMatch.content_type)
         }
         ParcelableMedia.Type.CARD_ANIMATED_GIF -> {

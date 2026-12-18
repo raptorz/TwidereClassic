@@ -33,6 +33,7 @@ import android.util.Base64
 import android.util.Log
 import android.widget.Toast
 import androidx.annotation.UiThread
+import androidx.annotation.RequiresApi
 import androidx.annotation.WorkerThread
 import androidx.core.app.NotificationCompat
 import nl.komponents.kovenant.task
@@ -98,6 +99,7 @@ class LengthyOperationsService : BaseIntentService("lengthy_operations") {
     }
 
     @Synchronized
+    @RequiresApi(35)
     override fun onTimeout(startId: Int, fgsType: Int) {
         timedOut = true
         stopForeground(STOP_FOREGROUND_REMOVE)

@@ -71,6 +71,7 @@ class SettingsDetailsFragment : BasePreferenceFragment(), OnSharedPreferenceChan
         findPreference<Preference>("local_network_permission")?.apply {
             isVisible = Build.VERSION.SDK_INT >= 37
             setOnPreferenceClickListener {
+                if (Build.VERSION.SDK_INT < 37) return@setOnPreferenceClickListener false
                 val activity = requireActivity()
                 val permission = Manifest.permission.ACCESS_LOCAL_NETWORK
                 val preferences = preferenceManager.sharedPreferences

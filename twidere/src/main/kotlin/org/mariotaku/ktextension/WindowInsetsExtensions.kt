@@ -39,6 +39,10 @@ fun WindowInsetsCompat.getSystemWindowInsets(rect: Rect) {
 inline val WindowInsets.systemWindowInsets: Rect
     @TargetApi(Build.VERSION_CODES.LOLLIPOP)
     get() {
-        val insets = getInsets(android.view.WindowInsets.Type.systemBars())
-        return Rect(insets.left, insets.top, insets.right, insets.bottom)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val insets = getInsets(android.view.WindowInsets.Type.systemBars())
+            return Rect(insets.left, insets.top, insets.right, insets.bottom)
+        }
+        return Rect(systemWindowInsetLeft, systemWindowInsetTop,
+                systemWindowInsetRight, systemWindowInsetBottom)
     }
