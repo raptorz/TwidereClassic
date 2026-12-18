@@ -43,4 +43,5 @@ twidere/fdroid
 *.backup
 .vscode
 imgenie-plugin
+/MediaViewerLibrary/
 *.bak

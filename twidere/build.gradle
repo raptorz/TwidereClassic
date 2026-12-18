@@ -276,8 +276,8 @@ dependencies {
     implementation "com.github.mariotaku.CommonsLibrary:text:${sharedVersions['MariotakuCommons']}"
     implementation "com.github.mariotaku.CommonsLibrary:text-kotlin:${sharedVersions['MariotakuCommons']}"
     implementation 'com.github.mariotaku:KPreferences:0.9.8'
-    implementation project(':MediaViewerLibrary:base')
-    implementation project(':MediaViewerLibrary:subsample-image-view')
+    implementation project(':media-viewer:base')
+    implementation project(':media-viewer:subsample-image-view')
     implementation 'com.github.mariotaku:MessageBubbleView:3.5'
     implementation "com.github.mariotaku.ObjectCursor:core:${sharedVersions['ObjectCursor']}"
     kapt "com.github.mariotaku.ObjectCursor:processor:${sharedVersions['ObjectCursor']}"
