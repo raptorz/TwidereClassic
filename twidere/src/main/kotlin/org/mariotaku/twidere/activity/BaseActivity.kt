@@ -293,7 +293,9 @@ open class BaseActivity : ChameleonActivity(), IBaseActivity<BaseActivity>, IThe
             val handlerFilter = IntentUtils.getWebLinkIntentFilter(this)
             if (handlerFilter != null) {
                 val linkIntent = Intent(this, WebLinkHandlerActivity::class.java)
-                val intent = PendingIntent.getActivity(this, 0, linkIntent, PendingIntent.FLAG_IMMUTABLE)
+                // The NFC service must fill in the scanned URI on this explicit intent.
+                val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0
+                val intent = PendingIntent.getActivity(this, 0, linkIntent, flags)
                 val intentFilter = IntentFilter(NfcAdapter.ACTION_NDEF_DISCOVERED)
                 for (i in 0 until handlerFilter.countDataSchemes()) {
                     intentFilter.addDataScheme(handlerFilter.getDataScheme(i))
