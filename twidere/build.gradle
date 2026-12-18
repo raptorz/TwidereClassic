@@ -132,6 +132,8 @@ android {
         // AndroidX Lifecycle's legacy detector crashes on the current Lint UAST.
         // The project does not use MutableLiveData.
         disable 'NullSafeMutableLiveData'
+        // AGP 9.5.3 fails to deserialize resource usage from the library modules.
+        disable 'UnusedResources', 'UnusedIds'
     }
 
     packaging {
