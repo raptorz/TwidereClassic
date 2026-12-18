@@ -113,6 +113,7 @@
         android:appCategory="social"
         android:backupAgent=".backup.TwidereBackupAgentHelper"
         android:description="@string/app_description"
+        android:enableOnBackInvokedCallback="false"
         android:fullBackupContent="true"
         android:hardwareAccelerated="true"
         android:icon="@mipmap/ic_launcher"
