@@ -22,12 +22,12 @@
 apply plugin: 'com.android.library'
 
 android {
-    compileSdkVersion globalCompileSdkVersion
+    enableKotlin = false
+    compileSdk globalCompileSdkVersion
     buildToolsVersion globalBuildToolsVersion
 
     defaultConfig {
-        minSdkVersion globalMinSdkVersion
-        targetSdkVersion globalTargetSdkVersion
+        minSdk globalMinSdkVersion
     }
 
     compileOptions {

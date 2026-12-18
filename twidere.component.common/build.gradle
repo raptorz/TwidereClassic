@@ -26,7 +26,6 @@ apply plugin: 'com.android.library'
 
 group = projectGroupId
 version = projectVersionName
-archivesBaseName = 'common-component'
 
 ext {
     projectDescription = 'Common commonent library for Twidere app'
@@ -36,7 +35,6 @@ ext {
 
 buildscript {
     repositories {
-        mavenLocal()
         mavenCentral()
 //        jcenter()
     }
@@ -47,23 +45,22 @@ buildscript {
 }
 
 repositories {
-    mavenLocal()
     mavenCentral()
 }
 
 android {
-    compileSdkVersion globalCompileSdkVersion
+    enableKotlin = false
+    compileSdk globalCompileSdkVersion
     buildToolsVersion globalBuildToolsVersion
 
     defaultConfig {
-        minSdkVersion globalMinSdkVersion
-        targetSdkVersion globalTargetSdkVersion
+        minSdk globalMinSdkVersion
     }
 
     buildTypes {
         release {
             minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 

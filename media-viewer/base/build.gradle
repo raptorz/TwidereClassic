@@ -1,17 +1,13 @@
 plugins {
     id 'com.android.library'
-    id 'org.jetbrains.kotlin.android'
 }
 
 android {
     namespace 'org.mariotaku.mediaviewer.library'
-    compileSdkVersion 35
+    compileSdk globalCompileSdkVersion
 
     defaultConfig {
-        minSdkVersion 21
-        targetSdkVersion 35
-        versionCode 19
-        versionName project.version
+        minSdk globalMinSdkVersion
     }
 
     buildFeatures {
@@ -25,9 +21,6 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
     }
 
-    kotlinOptions {
-        jvmTarget = '1.8'
-    }
 }
 
 dependencies {

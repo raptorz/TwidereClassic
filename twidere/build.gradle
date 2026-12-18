@@ -1,6 +1,5 @@
 apply plugin: 'com.android.application'
-apply plugin: 'kotlin-android'
-apply plugin: 'kotlin-kapt'
+apply plugin: 'com.android.legacy-kapt'
 
 // Disable google services plugin to avoid build issues
 buildscript {
@@ -8,7 +7,6 @@ buildscript {
         enableGoogleVariant = project.file('google-services.json').exists()
     }
     repositories {
-        mavenLocal()
         mavenCentral()
 //        jcenter()
         if (enableGoogleVariant) {
@@ -20,20 +18,18 @@ buildscript {
     }
 
     dependencies {
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:${kotlinVersion}"
         classpath 'org.apache.xmlgraphics:batik-transcoder:1.19'
         classpath 'org.apache.xmlgraphics:batik-codec:1.19'
 
         if (enableGoogleVariant) {
             // START Non-FOSS component
-            classpath 'com.google.gms:google-services:4.3.3'
+            classpath 'com.google.gms:google-services:4.6.0'
             // END Non-FOSS component
         }
     }
 }
 
 repositories {
-    mavenLocal()
     maven { url "https://s3.amazonaws.com/repo.commonsware.com" }
 }
 
@@ -44,6 +40,7 @@ android {
     buildFeatures {
         viewBinding true
         buildConfig true
+        resValues true
     }
 
     defaultConfig {
@@ -104,14 +101,14 @@ android {
 
             minifyEnabled false
             shrinkResources false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             resValue("bool", "debug", "false")
         }
     }
 
     sourceSets.each {
         it.res.srcDirs += project.files("src/${it.name}/res-localized")
-        it.java.srcDirs += "src/${it.name}/kotlin"
+        it.kotlin.srcDirs += "src/${it.name}/kotlin"
     }
 
     compileOptions {
@@ -120,7 +117,7 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
     }
 
-    aaptOptions {
+    androidResources {
         additionalParameters "--no-version-vectors"
     }
 
@@ -128,52 +125,36 @@ android {
         unitTests.returnDefaultValues = true
     }
 
-    lintOptions {
+    lint {
         checkReleaseBuilds false
         abortOnError false
         disable 'MissingTranslation', 'PluralsCandidate'
     }
 
-    packagingOptions {
-        exclude 'META-INF/*'
-        exclude 'kotlin/**.kotlin_builtins'
-        exclude 'org/osmdroid/**.png'
-        exclude 'javax/annotation/**.java'
-        exclude 'generated-sources/**'
-        exclude 'jsr305_annotations/**'
-        exclude 'error_prone/**'
-        exclude 'third_party/java_src/**'
-        exclude 'sdk-version.txt'
-        exclude 'build-data.properties'
+    packaging {
+        resources {
+            excludes.add('META-INF/*')
+            excludes.add('kotlin/**.kotlin_builtins')
+            excludes.add('org/osmdroid/**.png')
+            excludes.add('javax/annotation/**.java')
+            excludes.add('generated-sources/**')
+            excludes.add('jsr305_annotations/**')
+            excludes.add('error_prone/**')
+            excludes.add('third_party/java_src/**')
+            excludes.add('sdk-version.txt')
+            excludes.add('build-data.properties')
+        }
     }
     namespace 'org.mariotaku.twidere'
 }
 
-task buildTranslationArray {
-    def foundLocales = new StringBuilder()
-    foundLocales.append("new String[]{")
-
-    fileTree("src/main/res-localized").visit { FileVisitDetails details ->
-        if (details.file.path.endsWith("strings.xml")) {
-            def languageCode = details.file.parentFile.name.replaceAll('values-', '').replaceAll('-r', '-')
-            languageCode = (languageCode == "values") ? "en" : languageCode
-            foundLocales.append("\"").append(languageCode).append("\"").append(",")
-        }
-    }
-
-    foundLocales.append("}")
-    //Don't forget to remove the trailing comma
-    def foundLocalesString = foundLocales.toString().replaceAll(',}', '}')
-    android.defaultConfig.buildConfigField "String[]", "TRANSLATION_ARRAY", foundLocalesString
-}
-
-preBuild.dependsOn buildTranslationArray
-
-tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).all {
-    kotlinOptions {
-        jvmTarget = "1.8"
-    }
-}
+def translationLocales = fileTree("src/main/res-localized")
+        .matching { include '**/strings.xml' }
+        .files.collect { it.parentFile.name.replace('values-', '').replace('-r', '-') }
+        .collect { it == 'values' ? 'en' : it }
+        .unique().sort()
+android.defaultConfig.buildConfigField 'String[]', 'TRANSLATION_ARRAY',
+        'new String[]{' + translationLocales.collect { '"' + it + '"' }.join(',') + '}'
 
 kapt {
     correctErrorTypes = true

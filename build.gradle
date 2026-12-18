@@ -8,7 +8,8 @@ buildscript {
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.9.1'
+        classpath 'com.android.tools.build:gradle:9.5.3'
+        classpath 'com.android.tools.build:gradle-kotlin:9.5.3'
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files
     }
@@ -20,15 +21,14 @@ allprojects {
         projectVersionCode = 520
         projectVersionName = '4.1.13'
 
-        globalCompileSdkVersion = 35
-        globalBuildToolsVersion = '35.0.1'
+        globalCompileSdkVersion = 37
+        globalBuildToolsVersion = '36.0.0'
 
         globalMinSdkVersion = 21
-        globalTargetSdkVersion = 35
+        globalTargetSdkVersion = 37
     }
 
     repositories {
-        mavenLocal()
         mavenCentral()
         google()
         // This historical JitPack build serves a POM declaring master-SNAPSHOT.
@@ -53,7 +53,7 @@ allprojects {
 subprojects {
     buildscript {
         ext {
-            kotlinVersion = '1.6.10'
+            kotlinVersion = '2.2.10'
             sharedVersions = [
                     Kotlin               : "${kotlinVersion}",
 
