@@ -39,8 +39,8 @@ class DataImportActivity : BaseActivity(), DataExportImportTypeSelectorDialogFra
         when (requestCode) {
             REQUEST_PICK_FILE -> {
                 resumeFragmentsRunnable = Runnable {
-                    if (resultCode == RESULT_OK && data != null) {
-                        val path = data.data!!
+                    val path = data?.data
+                    if (resultCode == RESULT_OK && path != null) {
                         if (openImportTypeTask == null || openImportTypeTask!!.status != AsyncTask.Status.RUNNING) {
                             val file = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                                 DocumentFile.fromSingleUri(this, path)
@@ -65,9 +65,9 @@ class DataImportActivity : BaseActivity(), DataExportImportTypeSelectorDialogFra
 
     override fun onResumeFragments() {
         super.onResumeFragments()
-        if (resumeFragmentsRunnable != null) {
-            resumeFragmentsRunnable!!.run()
-        }
+        val pendingResult = resumeFragmentsRunnable
+        resumeFragmentsRunnable = null
+        pendingResult?.run()
     }
 
     override fun onPositiveButtonClicked(path: Uri?, flags: Int) {
