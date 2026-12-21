@@ -150,7 +150,6 @@
     </declare-styleable>
     <declare-styleable name="AppBarChildBehavior">
         <attr name="behavior_appBarId" format="reference"/>
-        <attr name="behavior_toolbarId" format="reference"/>
         <attr name="behavior_dependencyViewId" format="reference"/>
         <attr name="behavior_targetViewId" format="reference"/>
 

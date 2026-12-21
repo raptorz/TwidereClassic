@@ -42,7 +42,6 @@ class AppBarChildBehavior(
         attrs: AttributeSet? = null
 ) : CoordinatorLayout.Behavior<View>(context, attrs) {
     private val appBarId: Int
-    private val toolbarId: Int
     private val dependencyViewId: Int
     private val targetViewId: Int
     private val alignmentRule: Int
@@ -63,13 +62,10 @@ class AppBarChildBehavior(
     private val thisRect = Rect()
     private val targetRect = Rect()
 
-    private val tempLocation = IntArray(2)
-
 
     init {
         val a = context.obtainStyledAttributes(attrs, R.styleable.AppBarChildBehavior)
         appBarId = a.getResourceIdOrThrow(R.styleable.AppBarChildBehavior_behavior_appBarId, "appBarId")
-        toolbarId = a.getResourceIdOrThrow(R.styleable.AppBarChildBehavior_behavior_toolbarId, "toolbarId")
         dependencyViewId = a.getResourceIdOrThrow(R.styleable.AppBarChildBehavior_behavior_dependencyViewId, "dependencyViewId")
         targetViewId = a.getResourceIdOrThrow(R.styleable.AppBarChildBehavior_behavior_targetViewId, "targetViewId")
         alignmentRule = a.getIntegerOrThrow(R.styleable.AppBarChildBehavior_behavior_alignmentRule, "alignmentRule")
@@ -106,13 +102,12 @@ class AppBarChildBehavior(
     }
 
     override fun onDependentViewChanged(parent: CoordinatorLayout, child: View, dependency: View): Boolean {
-        val appBar = parent.findViewById<View>(appBarId)
+        val appBar = parent.findViewById<AppBarLayout>(appBarId)
         val target = parent.findViewById<View>(targetViewId)
-        val toolbar = parent.findViewById<View>(toolbarId)
         val behavior = (appBar.layoutParams as CoordinatorLayout.LayoutParams).behavior as AppBarLayout.Behavior
-        toolbar.getLocationOnScreen(tempLocation)
         val offset = behavior.topAndBottomOffset
-        val percent = offset / (tempLocation[1] + toolbar.height - appBar.height).toFloat()
+        val scrollRange = appBar.totalScrollRange
+        val percent = if (scrollRange > 0) (-offset.toFloat() / scrollRange).coerceIn(0f, 1f) else 0f
         transformation.onTargetChanged(child, thisRect, target, targetRect, percent, offset)
         return true
     }

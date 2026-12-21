@@ -70,7 +70,6 @@
         app:behavior_marginBottom="@dimen/element_spacing_xlarge"
         app:behavior_marginStart="@dimen/element_spacing_xlarge"
         app:behavior_targetViewId="@+id/conversationAvatar"
-        app:behavior_toolbarId="@+id/toolbar"
         app:layout_behavior="org.mariotaku.twidere.util.view.AppBarChildBehavior"
         app:sivDrawShadow="false"
         app:sivElevation="8dp"
@@ -93,7 +92,6 @@
         app:behavior_dependencyViewId="@+id/appBarIcon"
         app:behavior_marginStart="@dimen/element_spacing_normal"
         app:behavior_targetViewId="@+id/conversationTitle"
-        app:behavior_toolbarId="@+id/toolbar"
         app:layout_behavior="org.mariotaku.twidere.util.view.AppBarChildBehavior"
         tools:text="Title"/>
 
@@ -114,7 +112,6 @@
         app:behavior_marginStart="@dimen/element_spacing_normal"
         app:behavior_marginTop="@dimen/element_spacing_small"
         app:behavior_targetViewId="@+id/conversationSubtitle"
-        app:behavior_toolbarId="@+id/toolbar"
         app:layout_behavior="org.mariotaku.twidere.util.view.AppBarChildBehavior"
         tools:text="Subtitle"/>
 
