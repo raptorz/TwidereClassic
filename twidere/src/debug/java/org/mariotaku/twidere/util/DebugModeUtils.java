@@ -31,6 +31,7 @@ import org.mariotaku.stethoext.bsh.BshRuntimeReplFactoryBuilder;
 import org.mariotaku.twidere.util.net.NoIntercept;
 import org.mariotaku.twidere.util.stetho.AccountsDumperPlugin;
 
+import leakcanary.LeakCanary;
 import okhttp3.OkHttpClient;
 
 /**
@@ -54,6 +55,10 @@ public class DebugModeUtils {
 
     public static void initForApplication(final Application application) {
         if (isMainProcess(application)) {
+            // Use LeakCanary's app-cache fallback without requesting legacy storage access.
+            LeakCanary.setConfig(LeakCanary.getConfig().newBuilder()
+                    .requestWriteExternalStoragePermission(false)
+                    .build());
             Stetho.initialize(Stetho.newInitializerBuilder(application)
                     .enableDumpapp(() -> new Stetho.DefaultDumperPluginsBuilder(application)
                             .provide(new AccountsDumperPlugin(application))
