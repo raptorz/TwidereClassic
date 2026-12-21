@@ -1763,7 +1763,9 @@ class ComposeActivity : BaseActivity(), OnMenuItemClickListener, OnClickListener
             }
             TaskStarter.execute(task)
         }
-        binding.editTextContainer.touchDelegate = ComposeEditTextTouchDelegate(binding.editTextContainer, binding.editText)
+        binding.editTextContainer.addOnLayoutChangeListener { view, _, _, _, _, _, _, _, _ ->
+            view.touchDelegate = TouchDelegate(Rect(0, 0, view.width, view.height), binding.editText)
+        }
     }
 
     class RetweetProtectedStatusWarnFragment : BaseDialogFragment(), DialogInterface.OnClickListener {
@@ -2121,41 +2123,6 @@ class ComposeActivity : BaseActivity(), OnMenuItemClickListener, OnClickListener
             if (activity == null) return false
             activity.confirmAndUpdateStatus()
             return true
-        }
-    }
-
-    private class ComposeEditTextTouchDelegate(
-            val parentView: View, val delegateView: View
-    ) : TouchDelegate(Rect(), delegateView) {
-
-        private var delegateTargeted: Boolean = false
-
-        override fun onTouchEvent(event: MotionEvent): Boolean {
-            var sendToDelegate = false
-            var handled = false
-
-            when (event.action) {
-                MotionEvent.ACTION_DOWN -> {
-                    if (TwidereViewUtils.hitView(event, delegateView)) {
-                        delegateTargeted = false
-                        sendToDelegate = false
-                    } else if (TwidereViewUtils.hitView(event, parentView)) {
-                        delegateTargeted = true
-                        sendToDelegate = true
-                    }
-                }
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_MOVE -> {
-                    sendToDelegate = delegateTargeted
-                }
-                MotionEvent.ACTION_CANCEL -> {
-                    sendToDelegate = delegateTargeted
-                    delegateTargeted = false
-                }
-            }
-            if (sendToDelegate) {
-                handled = delegateView.dispatchTouchEvent(event)
-            }
-            return handled
         }
     }
 
