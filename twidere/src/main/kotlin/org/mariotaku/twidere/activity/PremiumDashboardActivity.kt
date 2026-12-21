@@ -49,6 +49,7 @@ class PremiumDashboardActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityPremiumDashboardBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        applyFixedActionBarInsets()
 
         adapter = ControllersAdapter(this, requestManager)
         binding.recyclerView.adapter = adapter

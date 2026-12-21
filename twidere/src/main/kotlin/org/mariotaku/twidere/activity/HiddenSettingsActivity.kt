@@ -29,6 +29,7 @@ class HiddenSettingsActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        applyFixedActionBarInsets()
         val fragmentArgs = Bundle()
         fragmentArgs.putInt(EXTRA_RESID, R.xml.preferences_hidden)
         val fm = supportFragmentManager

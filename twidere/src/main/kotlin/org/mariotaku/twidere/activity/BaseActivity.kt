@@ -32,14 +32,17 @@ import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
+import android.view.WindowInsets
 import android.view.WindowInsetsController
 import androidx.annotation.StyleRes
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.TwilightManagerAccessor
 import androidx.appcompat.view.menu.ActionMenuItemView
 import androidx.appcompat.widget.TwidereActionMenuView
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.OnApplyWindowInsetsListener
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.ViewCompat
 import androidx.fragment.app.Fragment
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
@@ -216,6 +219,47 @@ open class BaseActivity : ChameleonActivity(), IBaseActivity<BaseActivity>, IThe
         }
         notifyControlBarOffsetChanged()
         return insets
+    }
+
+    /** Keeps content with a conventional, fixed AppCompat action bar inside the safe area. */
+    protected fun applyFixedActionBarInsets() {
+        if (Build.VERSION.SDK_INT < 35) return
+        val content = findViewById<View>(android.R.id.content)
+        val actionBar = findViewById<View>(androidx.appcompat.R.id.action_bar_container)
+        val listener = View.OnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            updateFixedContentPadding(content, actionBar)
+        }
+        content.addOnLayoutChangeListener(listener)
+        actionBar?.addOnLayoutChangeListener(listener)
+        ViewCompat.setOnApplyWindowInsetsListener(content) { view, _ ->
+            view.post { updateFixedContentPadding(content, actionBar) }
+            WindowInsetsCompat.CONSUMED
+        }
+        ViewCompat.requestApplyInsets(content)
+    }
+
+    @RequiresApi(35)
+    protected fun updateFixedContentPadding(content: View, actionBar: View?) {
+        if (content.width == 0 || content.height == 0) return
+        val decor = window.decorView
+        val insets = decor.rootWindowInsets?.getInsets(WindowInsets.Type.systemBars() or
+                WindowInsets.Type.displayCutout() or WindowInsets.Type.ime()) ?: return
+        val contentLocation = IntArray(2).also(content::getLocationOnScreen)
+        val decorLocation = IntArray(2).also(decor::getLocationOnScreen)
+        val safeTop = decorLocation[1] + insets.top
+        val actionBarBottom = if (actionBar != null && actionBar.visibility == View.VISIBLE) {
+            IntArray(2).also(actionBar::getLocationOnScreen)[1] + actionBar.height
+        } else {
+            safeTop
+        }
+        val left = (decorLocation[0] + insets.left - contentLocation[0]).coerceAtLeast(0)
+        val top = (maxOf(safeTop, actionBarBottom) - contentLocation[1]).coerceAtLeast(0)
+        val right = (contentLocation[0] + content.width - decorLocation[0] - decor.width + insets.right).coerceAtLeast(0)
+        val bottom = (contentLocation[1] + content.height - decorLocation[1] - decor.height + insets.bottom).coerceAtLeast(0)
+        if (content.paddingLeft != left || content.paddingTop != top ||
+                content.paddingRight != right || content.paddingBottom != bottom) {
+            content.setPadding(left, top, right, bottom)
+        }
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {

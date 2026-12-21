@@ -66,6 +66,7 @@ class BrowserSignInActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityBrowserSignInBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        applyFixedActionBarInsets()
         binding.webView.webChromeClient = AuthorizationWebChromeClient(this)
         binding.webView.webViewClient = AuthorizationWebViewClient(this)
         binding.webView.isVerticalScrollBarEnabled = false

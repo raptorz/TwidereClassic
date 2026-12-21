@@ -277,28 +277,11 @@ class LinkHandlerActivity : BaseActivity(), SystemWindowInsetsCallback, IControl
 
     @RequiresApi(35)
     private fun updateEdgeToEdgePadding() {
-        val content = binding.contentFragment
-        if (content.width == 0 || content.height == 0) return
+        updateFixedContentPadding(binding.contentFragment, fixedContentActionBar)
         val decor = window.decorView
         val insets = decor.rootWindowInsets?.getInsets(WindowInsets.Type.systemBars() or
-                WindowInsets.Type.displayCutout() or WindowInsets.Type.ime()) ?: return
-        val contentLocation = IntArray(2).also(content::getLocationOnScreen)
-        val decorLocation = IntArray(2).also(decor::getLocationOnScreen)
-        val safeTop = decorLocation[1] + insets.top
-        val actionBar = fixedContentActionBar
-        val actionBarBottom = if (actionBar != null && actionBar.visibility == View.VISIBLE) {
-            IntArray(2).also(actionBar::getLocationOnScreen)[1] + actionBar.height
-        } else {
-            safeTop
-        }
-        val left = (decorLocation[0] + insets.left - contentLocation[0]).coerceAtLeast(0)
-        val top = (maxOf(safeTop, actionBarBottom) - contentLocation[1]).coerceAtLeast(0)
-        val right = (contentLocation[0] + content.width - decorLocation[0] - decor.width + insets.right).coerceAtLeast(0)
-        val bottom = (contentLocation[1] + content.height - decorLocation[1] - decor.height + insets.bottom).coerceAtLeast(0)
-        if (content.paddingLeft != left || content.paddingTop != top ||
-                content.paddingRight != right || content.paddingBottom != bottom) {
-            content.setPadding(left, top, right, bottom)
-        }
+                WindowInsets.Type.displayCutout()) ?: return
+        val safeTop = IntArray(2).also(decor::getLocationOnScreen)[1] + insets.top
         val rootLocation = IntArray(2).also(binding.contentView::getLocationOnScreen)
         binding.contentView.statusBarHeight = (safeTop - rootLocation[1]).coerceAtLeast(0)
     }

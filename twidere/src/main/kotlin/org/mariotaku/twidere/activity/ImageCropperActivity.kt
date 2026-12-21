@@ -63,6 +63,7 @@ class ImageCropperActivity : BaseActivity(), CropImageView.OnSetImageUriComplete
         super.onCreate(savedInstanceState)
         binding = ActivityCropImageBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        applyFixedActionBarInsets()
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 

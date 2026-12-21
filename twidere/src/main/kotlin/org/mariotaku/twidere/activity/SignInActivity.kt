@@ -129,6 +129,7 @@ class SignInActivity : BaseActivity(), OnClickListener, TextWatcher,
 
         binding = ActivitySignInBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        applyFixedActionBarInsets()
 
         binding.editUsername.addTextChangedListener(this)
         binding.editPassword.addTextChangedListener(this)

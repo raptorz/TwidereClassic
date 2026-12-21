@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment
 class FragmentContentActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        applyFixedActionBarInsets()
         title = intent.getStringExtra(EXTRA_TITLE)
         intent.getStringExtra(EXTRA_FRAGMENT)?.let {
             Fragment.instantiate(this, it,
