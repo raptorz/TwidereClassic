@@ -23,8 +23,10 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.graphics.Rect
 import android.net.Uri
 import android.os.BadParcelableException
+import android.os.Build
 import android.os.Bundle
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import androidx.fragment.app.Fragment
@@ -40,6 +42,8 @@ import android.view.KeyEvent
 import android.view.MenuItem
 import android.view.View
 import android.view.Window
+import android.view.WindowInsets
+import androidx.annotation.RequiresApi
 import org.mariotaku.twidere.databinding.ActivityLinkHandlerBinding
 import org.mariotaku.kpreferences.get
 import org.mariotaku.ktextension.set
@@ -90,6 +94,7 @@ class LinkHandlerActivity : BaseActivity(), SystemWindowInsetsCallback, IControl
     private var actionBarHeight: Int = 0
     private var subtitle: CharSequence? = null
     private var hideOffsetNotSupported: Boolean = false
+    private var useFixedContentInsets: Boolean = false
     private lateinit var fragmentLifecycleCallbacks: FragmentLifecycleCallbacks
 
     override val currentVisibleFragment: Fragment?
@@ -139,6 +144,8 @@ class LinkHandlerActivity : BaseActivity(), SystemWindowInsetsCallback, IControl
 
         val contentFragmentId: Int
         binding = ActivityLinkHandlerBinding.inflate(layoutInflater)
+        useFixedContentInsets = Build.VERSION.SDK_INT >= 35 &&
+                fragment !is IToolBarSupportFragment && fragment !is HideUiOnScroll
 
         if (fragment is IToolBarSupportFragment) {
             if (!fragment.setupWindow(this)) {
@@ -166,6 +173,13 @@ class LinkHandlerActivity : BaseActivity(), SystemWindowInsetsCallback, IControl
             }
             binding.contentView.applyWindowInsetsListener = this
             contentFragmentId = R.id.contentFragment
+            if (Build.VERSION.SDK_INT >= 35 && useFixedContentInsets) {
+                val listener = View.OnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+                    updateEdgeToEdgePadding()
+                }
+                binding.contentFragment.addOnLayoutChangeListener(listener)
+                fixedContentActionBar?.addOnLayoutChangeListener(listener)
+            }
         }
 
         setupActionBarOption()
@@ -230,6 +244,13 @@ class LinkHandlerActivity : BaseActivity(), SystemWindowInsetsCallback, IControl
     }
 
     override fun onApplyWindowInsets(v: View, insets: WindowInsetsCompat): WindowInsetsCompat {
+        if (Build.VERSION.SDK_INT >= 35 && useFixedContentInsets) {
+            // The content frame handles the system bars and fixed toolbar geometrically.
+            v.post { updateEdgeToEdgePadding() }
+            val result = super.onApplyWindowInsets(v, WindowInsetsCompat.CONSUMED)
+            (currentVisibleFragment as? IBaseFragment<*>)?.requestApplyInsets()
+            return result
+        }
         val result = super.onApplyWindowInsets(v, insets)
         val fragment = currentVisibleFragment
         if (fragment is IBaseFragment<*>) {
@@ -238,8 +259,48 @@ class LinkHandlerActivity : BaseActivity(), SystemWindowInsetsCallback, IControl
         if (fragment is IToolBarSupportFragment) {
             return result
         }
-        binding.contentView?.statusBarHeight = insets.systemWindowInsetTop - controlBarHeight
+        binding.contentView?.statusBarHeight = (insets.systemWindowInsetTop - controlBarHeight).coerceAtLeast(0)
         return result.consumeSystemWindowInsets()
+    }
+
+    override fun getSystemWindowInsets(caller: Fragment, insets: Rect): Boolean {
+        if (useFixedContentInsets) {
+            insets.setEmpty()
+            return true
+        }
+        return super.getSystemWindowInsets(caller, insets)
+    }
+
+    private val fixedContentActionBar: View?
+        get() = binding.toolbar?.takeIf { it.visibility == View.VISIBLE }
+                ?: findViewById<View>(androidx.appcompat.R.id.action_bar_container)
+
+    @RequiresApi(35)
+    private fun updateEdgeToEdgePadding() {
+        val content = binding.contentFragment
+        if (content.width == 0 || content.height == 0) return
+        val decor = window.decorView
+        val insets = decor.rootWindowInsets?.getInsets(WindowInsets.Type.systemBars() or
+                WindowInsets.Type.displayCutout() or WindowInsets.Type.ime()) ?: return
+        val contentLocation = IntArray(2).also(content::getLocationOnScreen)
+        val decorLocation = IntArray(2).also(decor::getLocationOnScreen)
+        val safeTop = decorLocation[1] + insets.top
+        val actionBar = fixedContentActionBar
+        val actionBarBottom = if (actionBar != null && actionBar.visibility == View.VISIBLE) {
+            IntArray(2).also(actionBar::getLocationOnScreen)[1] + actionBar.height
+        } else {
+            safeTop
+        }
+        val left = (decorLocation[0] + insets.left - contentLocation[0]).coerceAtLeast(0)
+        val top = (maxOf(safeTop, actionBarBottom) - contentLocation[1]).coerceAtLeast(0)
+        val right = (contentLocation[0] + content.width - decorLocation[0] - decor.width + insets.right).coerceAtLeast(0)
+        val bottom = (contentLocation[1] + content.height - decorLocation[1] - decor.height + insets.bottom).coerceAtLeast(0)
+        if (content.paddingLeft != left || content.paddingTop != top ||
+                content.paddingRight != right || content.paddingBottom != bottom) {
+            content.setPadding(left, top, right, bottom)
+        }
+        val rootLocation = IntArray(2).also(binding.contentView::getLocationOnScreen)
+        binding.contentView.statusBarHeight = (safeTop - rootLocation[1]).coerceAtLeast(0)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
