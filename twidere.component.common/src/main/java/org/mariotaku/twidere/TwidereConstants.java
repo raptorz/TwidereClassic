@@ -173,7 +173,7 @@ public interface TwidereConstants extends SharedPreferenceConstants, IntentConst
 
     String OAUTH_CALLBACK_OOB = "oob";
     String OAUTH_CALLBACK_URL = "twidere://com.twitter.oauth/";
-    String FANFOU_CALLBACK_URL = "com.github.raptorz.twidereclassic.oauth://fanfou/";
+    String FANFOU_CALLBACK_URL = "twidereclassic://fanfou.oauth/";
     String MASTODON_CALLBACK_URL = "https://com.github.raptorz.twidereclassic/auth/callback/mastodon";
     String GITHUB_CALLBACK_URL = "https://com.github.raptorz.twidereclassic/auth/callback/github";
 

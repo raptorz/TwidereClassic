@@ -108,14 +108,6 @@
         android:label="@string/permission_label_sync_timeline"
         android:permissionGroup="com.github.raptorz.twidereclassic.permission.PERMISSION_GROUP"/>
 
-    <queries>
-        <intent>
-            <action android:name="android.intent.action.VIEW"/>
-            <category android:name="android.intent.category.BROWSABLE"/>
-            <data android:scheme="https"/>
-        </intent>
-    </queries>
-
     <application
         android:name=".app.TwidereApplication"
         android:allowBackup="true"
@@ -333,18 +325,6 @@
                     android:scheme="https"
                     android:host="com.github.raptorz.twidereclassic"
                     android:pathPrefix="/auth/callback/github"/>
-            </intent-filter>
-        </activity>
-        <activity
-            android:name=".activity.FanfouOAuthCallbackActivity"
-            android:exported="true"
-            android:excludeFromRecents="true"
-            android:theme="@android:style/Theme.NoDisplay">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW"/>
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="com.github.raptorz.twidereclassic.oauth" android:host="fanfou" android:path="/"/>
             </intent-filter>
         </activity>
         <activity

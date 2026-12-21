@@ -23,9 +23,6 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.Dialog
 import android.content.Intent
-import android.content.ActivityNotFoundException
-import android.content.ComponentName
-import android.os.Build
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Bundle
@@ -53,6 +50,7 @@ class BrowserSignInActivity : BaseActivity() {
     override val usesWindowBackgroundStatusBar = true
 
     private lateinit var binding: ActivityBrowserSignInBinding
+    private var fanfouLoginPending = false
 
     private val isFanfouAuthorization: Boolean
         get() = intent.data?.takeIf { it.isHierarchical }?.getQueryParameter("oauth_callback") == FANFOU_CALLBACK_URL
@@ -73,75 +71,54 @@ class BrowserSignInActivity : BaseActivity() {
         binding = ActivityBrowserSignInBinding.inflate(layoutInflater)
         setContentView(binding.root)
         applyFixedActionBarInsets()
-        if (intent.data?.toString()?.startsWith(FANFOU_CALLBACK_URL) == true) {
-            Toast.makeText(this, R.string.message_toast_login_verification_failed, Toast.LENGTH_SHORT).show()
-            finish()
-            return
-        }
-        if (isFanfouAuthorization) {
-            binding.webView.visibility = View.GONE
-            binding.progressContainer.visibility = View.GONE
-            binding.openInBrowser.visibility = View.VISIBLE
-            binding.openInBrowser.setOnClickListener { openFanfouInBrowser() }
-            if (savedInstanceState == null) openFanfouInBrowser()
-            return
-        }
         binding.webView.webChromeClient = AuthorizationWebChromeClient(this)
         binding.webView.webViewClient = AuthorizationWebViewClient(this)
         binding.webView.isVerticalScrollBarEnabled = false
-        binding.webView.addJavascriptInterface(InjectorJavaScriptInterface(this), "injector")
+        if (!isFanfouAuthorization) {
+            binding.webView.addJavascriptInterface(InjectorJavaScriptInterface(this), "injector")
+        }
         binding.webView.settings.apply {
             applyDefault()
             setSupportMultipleWindows(true)
+            if (isFanfouAuthorization) {
+                domStorageEnabled = true
+                useWideViewPort = true
+                loadWithOverviewMode = true
+                builtInZoomControls = true
+                displayZoomControls = false
+            }
         }
 
+        if (isFanfouAuthorization && intent.data?.host == "fanfou.com") {
+            CookieManager.getInstance().setAcceptCookie(true)
+            fanfouLoginPending = savedInstanceState?.getBoolean(STATE_FANFOU_LOGIN_PENDING) ?: true
+            val webState = savedInstanceState?.getBundle(STATE_FANFOU_WEB_VIEW)
+            if (webState != null && binding.webView.restoreState(webState) != null) return
+            if (fanfouLoginPending) {
+                // An existing session opens the home page; otherwise Fanfou redirects to its
+                // regular login form, which supports CAPTCHA and current login requirements.
+                binding.webView.loadUrl(FANFOU_HOME_URL)
+                return
+            }
+        }
         intent.dataString?.let { binding.webView.loadUrl(it) }
     }
 
-    private fun openFanfouInBrowser() {
-        val browserIntent = Intent(Intent.ACTION_VIEW, intent.data).addCategory(Intent.CATEGORY_BROWSABLE)
-        // Resolve the default browser using a generic HTTPS URL, avoiding our own Fanfou link handler.
-        val defaultBrowser = Intent(Intent.ACTION_VIEW, Uri.parse("https://example.invalid/"))
-                .addCategory(Intent.CATEGORY_BROWSABLE).resolveActivity(packageManager)
-        val launchIntent = if (defaultBrowser != null && defaultBrowser.packageName != packageName &&
-                defaultBrowser.packageName != "android") {
-            browserIntent.setPackage(defaultBrowser.packageName)
-        } else {
-            Intent.createChooser(browserIntent, getString(R.string.action_open_in_browser)).apply {
-                if (Build.VERSION.SDK_INT >= 24) {
-                    putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(ComponentName(this@BrowserSignInActivity,
-                            WebLinkHandlerActivity::class.java)))
-                }
-            }
-        }
-        try {
-            startActivity(launchIntent)
-        } catch (e: ActivityNotFoundException) {
-            Toast.makeText(this, R.string.message_toast_login_verification_failed, Toast.LENGTH_SHORT).show()
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        if (isFanfouAuthorization) {
+            outState.putBoolean(STATE_FANFOU_LOGIN_PENDING, fanfouLoginPending)
+            outState.putBundle(STATE_FANFOU_WEB_VIEW, Bundle().also { binding.webView.saveState(it) })
         }
     }
 
-    override fun onNewIntent(intent: Intent) {
-        super.onNewIntent(intent)
-        val callback = intent.data ?: return
-        if (callback.toString().startsWith(FANFOU_CALLBACK_URL)) {
-            completeFanfouAuthorization(callback)
-        }
-    }
-
-    private fun completeFanfouAuthorization(uri: Uri): Boolean {
-        if (!isFanfouAuthorization) return false
-        val extras = intent.getBundleExtra(EXTRA_EXTRAS)
-        val requestToken = extras?.getString(EXTRA_REQUEST_TOKEN)
-        if (requestToken.isNullOrEmpty() || uri.getQueryParameter("oauth_token") != requestToken) {
-            Toast.makeText(this, R.string.message_toast_login_verification_failed, Toast.LENGTH_SHORT).show()
-            return true
-        }
-        val result = Intent().putExtra(EXTRA_EXTRAS, extras)
-        uri.getQueryParameter("oauth_verifier")?.let { result.putExtra(EXTRA_OAUTH_VERIFIER, it) }
-        setResult(Activity.RESULT_OK, result)
-        finish()
-        return true
+    private fun continueFanfouAuthorization(view: WebView, url: String) {
+        if (!fanfouLoginPending || view.url != url) return
+        val uri = Uri.parse(url)
+        if (uri.scheme != "https" || uri.host != "fanfou.com" || uri.path?.trimEnd('/') != "/home") return
+        val authorizationUrl = intent.dataString ?: return
+        fanfouLoginPending = false
+        view.loadUrl(authorizationUrl)
     }
 
     override fun onDestroy() {
@@ -151,11 +128,11 @@ class BrowserSignInActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (!isFanfouAuthorization) binding.webView.onResume()
+        binding.webView.onResume()
     }
 
     override fun onPause() {
-        if (!isFanfouAuthorization) binding.webView.onPause()
+        binding.webView.onPause()
         super.onPause()
     }
 
@@ -214,8 +191,12 @@ class BrowserSignInActivity : BaseActivity() {
 
         override fun onPageFinished(view: WebView, url: String) {
             super.onPageFinished(view, url)
-            view.loadUrl(INJECT_CONTENT)
             activity.setLoadProgressShown(false)
+            if (activity.isFanfouAuthorization) {
+                activity.continueFanfouAuthorization(view, url)
+            } else {
+                view.loadUrl(INJECT_CONTENT)
+            }
         }
 
         @Suppress("Deprecation", "OverridingDeprecatedMember")
@@ -233,7 +214,16 @@ class BrowserSignInActivity : BaseActivity() {
             data.putExtra(EXTRA_EXTRAS, activity.intent.getBundleExtra(EXTRA_EXTRAS))
             when {
                 url.startsWith(FANFOU_CALLBACK_URL) -> {
-                    return activity.completeFanfouAuthorization(Uri.parse(url))
+                    val uri = Uri.parse(url)
+                    val requestToken = activity.intent.getBundleExtra(EXTRA_EXTRAS)?.getString(EXTRA_REQUEST_TOKEN)
+                    if (!activity.isFanfouAuthorization ||
+                            requestToken.isNullOrEmpty() || uri.getQueryParameter("oauth_token") != requestToken) {
+                        Toast.makeText(activity, R.string.message_toast_login_verification_failed, Toast.LENGTH_SHORT).show()
+                        activity.setResult(Activity.RESULT_CANCELED)
+                        activity.finish()
+                        return true
+                    }
+                    uri.getQueryParameter("oauth_verifier")?.let { data.putExtra(EXTRA_OAUTH_VERIFIER, it) }
                 }
                 url.startsWith(OAUTH_CALLBACK_URL) -> {
                     val uri = Uri.parse(url)
@@ -346,6 +336,9 @@ class BrowserSignInActivity : BaseActivity() {
 
         private const val INJECT_CONTENT = "javascript:window.injector.processHTML('<head>'+document.getElementsByTagName('html')[0].innerHTML+'</head>');"
         private const val TAG_BROWSER_WINDOW = "browser_window"
+        private const val FANFOU_HOME_URL = "https://fanfou.com/home"
+        private const val STATE_FANFOU_LOGIN_PENDING = "fanfou_login_pending"
+        private const val STATE_FANFOU_WEB_VIEW = "fanfou_web_view"
 
     }
 }

@@ -811,6 +811,9 @@ class SignInActivity : BaseActivity(), OnClickListener, TextWatcher,
         @Throws(Exception::class)
         override fun performLogin(): SignInResponse {
             val context = activityRef.get() ?: throw InterruptedException()
+            if (apiConfig.type == AccountType.FANFOU) {
+                CookieManager.getInstance().flush()
+            }
             val versionSuffix = if (apiConfig.isNoVersionSuffix) null else "1.1"
             val apiUrlFormat = apiConfig.apiUrlFormat ?: throw MicroBlogException("No API URL format")
             var auth = apiConfig.getOAuthAuthorization() ?:

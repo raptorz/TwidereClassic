@@ -46,12 +46,4 @@
             android:max="100"/>
     </FrameLayout>
 
-    <Button
-        android:id="@+id/openInBrowser"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_centerInParent="true"
-        android:text="@string/action_open_in_browser"
-        android:visibility="gone"/>
-
 </RelativeLayout>
