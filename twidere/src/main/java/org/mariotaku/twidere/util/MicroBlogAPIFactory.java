@@ -219,13 +219,14 @@ public class MicroBlogAPIFactory implements TwidereConstants {
             boolean sameOAuthSigningUrl, boolean fixUrl) {
         String endpointUrl, signEndpointUrl;
         endpointUrl = getApiUrl(apiUrlFormat, domain, versionSuffix);
-        if (fixUrl) {
-            int[] authorityRange = UriUtils.getAuthorityRange(endpointUrl);
-            if (authorityRange != null && endpointUrl.regionMatches(authorityRange[0],
-                    "api.fanfou.com", 0, authorityRange[1] - authorityRange[0])) {
-                endpointUrl = endpointUrl.substring(0, authorityRange[0]) + "fanfou.com" +
-                        endpointUrl.substring(authorityRange[1]);
-            }
+        HttpUrl parsedUrl = HttpUrl.parse(endpointUrl);
+        if (parsedUrl != null && (parsedUrl.host().equals("api.fanfou.com") ||
+                parsedUrl.host().equals("api2.fanfou.com") || parsedUrl.host().equals("fanfou.com"))) {
+            // Fanfou terminates TLS at a proxy and verifies OAuth against its legacy HTTP URL.
+            String host = fixUrl || domain == null ? "fanfou.com" : "api.fanfou.com";
+            endpointUrl = parsedUrl.newBuilder().scheme("https").host(host).port(443).build().toString();
+            signEndpointUrl = parsedUrl.newBuilder().scheme("http").host(host).port(80).build().toString();
+            return new OAuthEndpoint(endpointUrl, signEndpointUrl);
         }
         if (!sameOAuthSigningUrl) {
             signEndpointUrl = getApiUrl(DEFAULT_TWITTER_API_URL_FORMAT, domain, versionSuffix);

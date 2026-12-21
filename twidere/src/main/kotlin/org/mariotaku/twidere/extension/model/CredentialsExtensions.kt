@@ -110,16 +110,11 @@ fun Credentials.getEndpoint(cls: Class<*>): Endpoint {
         }
         else -> throw UnsupportedOperationException("Unsupported class $cls")
     }
-    val endpointUrl = MicroBlogAPIFactory.getApiUrl(apiUrlFormat, domain, versionSuffix)
     if (this is OAuthCredentials) {
-        val signEndpointUrl: String = if (same_oauth_signing_url) {
-            endpointUrl
-        } else {
-            MicroBlogAPIFactory.getApiUrl(DEFAULT_TWITTER_API_URL_FORMAT, domain, versionSuffix)
-        }
-        return OAuthEndpoint(endpointUrl, signEndpointUrl)
+        return MicroBlogAPIFactory.getOAuthEndpoint(apiUrlFormat, domain, versionSuffix,
+                same_oauth_signing_url, TwitterOAuth::class.java.isAssignableFrom(cls))
     }
-    return Endpoint(endpointUrl)
+    return Endpoint(MicroBlogAPIFactory.getApiUrl(apiUrlFormat, domain, versionSuffix))
 }
 
 fun <T> Credentials.newMicroBlogInstance(context: Context, @AccountType accountType: String? = null,
