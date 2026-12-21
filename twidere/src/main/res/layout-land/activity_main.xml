@@ -50,7 +50,7 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             tools:ignore="ContentDescription"
-            tools:src="@mipmap/ic_launcher"/>
+            tools:src="@mipmap/ic_launcher_classic"/>
 
     </LinearLayout>
 

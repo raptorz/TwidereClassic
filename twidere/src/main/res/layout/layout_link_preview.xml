@@ -8,7 +8,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
         <ImageView
-            tools:src="@mipmap/ic_launcher"
+            tools:src="@mipmap/ic_launcher_classic"
             android:id="@+id/link_preview_img"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>
