@@ -34,7 +34,8 @@ Material Design ready and feature rich Twitter/Mastodon/Fanfou app for Android 5
 
 ## Build locally
 
-Use JDK 17, Android SDK Platform 37.0 and Android SDK Build Tools 36.0.0.
+Use JDK 17, Android Gradle Plugin 9.4.0, Android SDK Platform 37.0 and Android SDK
+Build Tools 36.0.0.
 Set `ANDROID_HOME` to your local Android SDK or set `sdk.dir` in the untracked
 `local.properties` file. The Gradle wrapper supplies Gradle 9.9.4.
 
