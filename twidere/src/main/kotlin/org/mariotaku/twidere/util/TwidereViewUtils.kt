@@ -1,7 +1,7 @@
 package org.mariotaku.twidere.util
 
 import android.graphics.Rect
-import android.graphics.RectF
+import android.graphics.Point
 import androidx.annotation.UiThread
 import android.view.MotionEvent
 import android.view.View
@@ -11,23 +11,25 @@ import android.view.View
  */
 object TwidereViewUtils {
 
-    private val location = IntArray(2)
-    private val rect = RectF()
     private val rootRect = Rect()
+    private val rootOffset = Point()
 
     /** Tests a MotionEvent delivered to the root view, as in Activity.dispatchTouchEvent. */
     @UiThread
     fun hitViewInRoot(event: MotionEvent, view: View): Boolean {
-        if (!view.isShown || !view.getGlobalVisibleRect(rootRect)) return false
-        return event.x >= rootRect.left && event.x < rootRect.right &&
-                event.y >= rootRect.top && event.y < rootRect.bottom
+        return hitViewInRoot(event.x, event.y, view)
     }
 
+    /** Tests a MotionEvent delivered to a view against another view in the same window. */
     @UiThread
-    fun hitView(event: MotionEvent, view: View): Boolean {
-        view.getLocationOnScreen(location)
-        rect.set(location[0].toFloat(), location[1].toFloat(), location[0].toFloat() + view.width,
-                location[1].toFloat() + view.height)
-        return rect.contains(event.rawX, event.rawY)
+    fun hitView(event: MotionEvent, source: View, target: View): Boolean {
+        if (!source.getGlobalVisibleRect(rootRect, rootOffset)) return false
+        return hitViewInRoot(event.x + rootOffset.x, event.y + rootOffset.y, target)
+    }
+
+    private fun hitViewInRoot(x: Float, y: Float, view: View): Boolean {
+        if (!view.isShown || !view.getGlobalVisibleRect(rootRect)) return false
+        return x >= rootRect.left && x < rootRect.right &&
+                y >= rootRect.top && y < rootRect.bottom
     }
 }

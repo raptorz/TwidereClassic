@@ -425,9 +425,9 @@ class AccountsDashboardFragment : BaseFragment(), LoaderCallbacks<AccountsInfo>,
         activity.closeAccountsDrawer()
     }
 
-    private fun getLocationOnScreen(view: View, rectF: RectF) {
+    private fun getLocationInWindow(view: View, rectF: RectF) {
         val location = IntArray(2)
-        view.getLocationOnScreen(location)
+        view.getLocationInWindow(location)
         rectF.set(location[0].toFloat(), location[1].toFloat(), (location[0] + view.width).toFloat(), (location[1] + view.height).toFloat())
     }
 
@@ -447,9 +447,9 @@ class AccountsDashboardFragment : BaseFragment(), LoaderCallbacks<AccountsInfo>,
         val sourceBounds = RectF()
         val destBounds = RectF()
         val snapshotBounds = RectF()
-        getLocationOnScreen(clickedImageView, sourceBounds)
-        getLocationOnScreen(currentProfileImageView, destBounds)
-        getLocationOnScreen(snapshotView, snapshotBounds)
+        getLocationInWindow(clickedImageView, sourceBounds)
+        getLocationInWindow(currentProfileImageView, destBounds)
+        getLocationInWindow(snapshotView, snapshotBounds)
         val finalScale = destBounds.width() / sourceBounds.width()
         val snapshotBitmap = TransitionUtils.createViewBitmap(clickedImageView, matrix,
                 RectF(0f, 0f, sourceBounds.width(), sourceBounds.height()))
@@ -656,9 +656,9 @@ class AccountsDashboardFragment : BaseFragment(), LoaderCallbacks<AccountsInfo>,
         }
     }
 
-    fun shouldDisableDrawerSlide(e: MotionEvent): Boolean {
+    fun shouldDisableDrawerSlide(e: MotionEvent, source: View): Boolean {
         if (accountsSelector == null) return false
-        return TwidereViewUtils.hitView(e, accountsSelector)
+        return TwidereViewUtils.hitView(e, source, accountsSelector)
     }
 
     internal class AccountSpaceViewHolder(itemView: View) : RecyclerPagerAdapter.ViewHolder(itemView)

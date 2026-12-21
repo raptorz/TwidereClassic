@@ -929,7 +929,7 @@ class HomeActivity : BaseActivity(), OnClickListener, OnPageChangeListener, Supp
         binding.homeMenu.setShouldDisableDecider(HomeDrawerLayout.ShouldDisableDecider { e ->
             val fragment = leftDrawerFragment
             if (fragment is AccountsDashboardFragment) {
-                return@ShouldDisableDecider fragment.shouldDisableDrawerSlide(e)
+                return@ShouldDisableDecider fragment.shouldDisableDrawerSlide(e, binding.homeMenu)
             }
             false
         })
