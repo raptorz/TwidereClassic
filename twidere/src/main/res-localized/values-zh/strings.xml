@@ -443,6 +443,10 @@
     <string name="label_location_precise">精确（坐标）</string>
     <string name="label_location_your_coarse_location">您的大致位置</string>
     <string name="label_mastodon_host">Mastodon 站点</string>
+    <string name="mastodon_sign_in_on_phone">在本机登录</string>
+    <string name="mastodon_sign_in_on_computer">使用电脑浏览器授权</string>
+    <string name="mastodon_computer_sign_in_hint">在已登录 Mastodon 账号的电脑浏览器中打开此链接，授权 TwidereClassic 后，将网页显示的授权码填入下方。\n\n%1$s</string>
+    <string name="mastodon_authorization_code">授权码</string>
     <string name="label_media">媒体</string>
     <string name="label_original_status">原推文</string>
     <string name="label_password">密码</string>

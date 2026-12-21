@@ -442,6 +442,10 @@
     <string name="label_location_precise">精確（座標）</string>
     <string name="label_location_your_coarse_location">您的大致位置</string>
     <string name="label_mastodon_host">Mastodon 站點</string>
+    <string name="mastodon_sign_in_on_phone">在本機登入</string>
+    <string name="mastodon_sign_in_on_computer">使用電腦瀏覽器授權</string>
+    <string name="mastodon_computer_sign_in_hint">在已登入 Mastodon 帳號的電腦瀏覽器中開啟此連結，授權 TwidereClassic 後，將網頁顯示的授權碼填入下方。\n\n%1$s</string>
+    <string name="mastodon_authorization_code">授權碼</string>
     <string name="label_media">多媒體</string>
     <string name="label_original_status">原推文</string>
     <string name="label_password">密碼</string>

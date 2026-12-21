@@ -546,6 +546,10 @@
     <string name="label_location_precise">Precise (Coordinate)</string>
     <string name="label_location_your_coarse_location">Your coarse location</string>
     <string name="label_mastodon_host">Mastodon site</string>
+    <string name="mastodon_sign_in_on_phone">Sign in on this phone</string>
+    <string name="mastodon_sign_in_on_computer">Authorize using a computer</string>
+    <string name="mastodon_computer_sign_in_hint">Open the link in a computer browser where your Mastodon account is already signed in. Authorize TwidereClassic, then enter the authorization code shown on the website.\n\n%1$s</string>
+    <string name="mastodon_authorization_code">Authorization code</string>
     <string name="label_media">Media</string>
     <string name="label_original_status">Original tweet</string>
     <string name="label_password">Password</string>
