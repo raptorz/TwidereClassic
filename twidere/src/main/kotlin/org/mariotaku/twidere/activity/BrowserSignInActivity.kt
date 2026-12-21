@@ -51,6 +51,9 @@ class BrowserSignInActivity : BaseActivity() {
 
     private lateinit var binding: ActivityBrowserSignInBinding
 
+    private val isFanfouAuthorization: Boolean
+        get() = intent.data?.takeIf { it.isHierarchical }?.getQueryParameter("oauth_callback") == FANFOU_CALLBACK_URL
+
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             android.R.id.home -> {
@@ -70,7 +73,9 @@ class BrowserSignInActivity : BaseActivity() {
         binding.webView.webChromeClient = AuthorizationWebChromeClient(this)
         binding.webView.webViewClient = AuthorizationWebViewClient(this)
         binding.webView.isVerticalScrollBarEnabled = false
-        binding.webView.addJavascriptInterface(InjectorJavaScriptInterface(this), "injector")
+        if (!isFanfouAuthorization) {
+            binding.webView.addJavascriptInterface(InjectorJavaScriptInterface(this), "injector")
+        }
         binding.webView.settings.apply {
             applyDefault()
             setSupportMultipleWindows(true)
@@ -149,7 +154,7 @@ class BrowserSignInActivity : BaseActivity() {
 
         override fun onPageFinished(view: WebView, url: String) {
             super.onPageFinished(view, url)
-            if (activity.intent.data?.getQueryParameter("oauth_callback") != FANFOU_CALLBACK_URL) {
+            if (!activity.isFanfouAuthorization) {
                 view.loadUrl(INJECT_CONTENT)
             }
             activity.setLoadProgressShown(false)
@@ -172,7 +177,7 @@ class BrowserSignInActivity : BaseActivity() {
                 url.startsWith(FANFOU_CALLBACK_URL) -> {
                     val uri = Uri.parse(url)
                     val requestToken = activity.intent.getBundleExtra(EXTRA_EXTRAS)?.getString(EXTRA_REQUEST_TOKEN)
-                    if (activity.intent.data?.getQueryParameter("oauth_callback") != FANFOU_CALLBACK_URL ||
+                    if (!activity.isFanfouAuthorization ||
                             requestToken.isNullOrEmpty() || uri.getQueryParameter("oauth_token") != requestToken) {
                         Toast.makeText(activity, R.string.message_toast_login_verification_failed, Toast.LENGTH_SHORT).show()
                         activity.setResult(Activity.RESULT_CANCELED)
