@@ -58,7 +58,7 @@ abstract class AbsContentRecyclerViewFragment<A : LoadMoreSupportAdapter<Recycle
         private set
 
     protected lateinit var binding: FragmentContentRecyclerviewBinding
-        private set
+        protected set
 
     protected val progressContainer by lazy { binding.root.findViewById<View>(R.id.progressContainer) }
     protected val errorContainer by lazy { binding.root.findViewById<View>(R.id.errorContainer) }

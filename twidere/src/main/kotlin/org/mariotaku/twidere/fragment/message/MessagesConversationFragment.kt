@@ -269,6 +269,7 @@ class MessagesConversationFragment : AbsContentListRecyclerViewFragment<Messages
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _fragmentBinding = FragmentMessagesConversationBinding.inflate(inflater, container, false)
+        binding = fragmentBinding.listContainer
         val toolbarView = fragmentBinding.toolbar.findViewById<View>(R.id.conversationTitleLayout)
         _toolbarBinding = LayoutToolbarMessageConversationTitleBinding.bind(toolbarView)
         return fragmentBinding.root
