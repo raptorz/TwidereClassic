@@ -149,22 +149,10 @@ class BrowserSignInActivity : BaseActivity() {
 
         override fun onPageFinished(view: WebView, url: String) {
             super.onPageFinished(view, url)
-            view.loadUrl(INJECT_CONTENT)
-            activity.setLoadProgressShown(false)
-            val uri = Uri.parse(url)
-            // Hack for fanfou
-            if ("fanfou.com" == uri.host) {
-                val path = uri.path
-                val paramNames = uri.queryParameterNames
-                if ("/oauth/authorize" == path && paramNames.contains("oauth_callback")) {
-                    // Sign in successful response.
-                    val intent = activity.intent
-                    val data = Intent()
-                    data.putExtra(EXTRA_EXTRAS, intent.getBundleExtra(EXTRA_EXTRAS))
-                    activity.setResult(Activity.RESULT_OK, data)
-                    activity.finish()
-                }
+            if (activity.intent.data?.getQueryParameter("oauth_callback") != FANFOU_CALLBACK_URL) {
+                view.loadUrl(INJECT_CONTENT)
             }
+            activity.setLoadProgressShown(false)
         }
 
         @Suppress("Deprecation", "OverridingDeprecatedMember")
@@ -181,6 +169,18 @@ class BrowserSignInActivity : BaseActivity() {
             val data = Intent()
             data.putExtra(EXTRA_EXTRAS, activity.intent.getBundleExtra(EXTRA_EXTRAS))
             when {
+                url.startsWith(FANFOU_CALLBACK_URL) -> {
+                    val uri = Uri.parse(url)
+                    val requestToken = activity.intent.getBundleExtra(EXTRA_EXTRAS)?.getString(EXTRA_REQUEST_TOKEN)
+                    if (activity.intent.data?.getQueryParameter("oauth_callback") != FANFOU_CALLBACK_URL ||
+                            requestToken.isNullOrEmpty() || uri.getQueryParameter("oauth_token") != requestToken) {
+                        Toast.makeText(activity, R.string.message_toast_login_verification_failed, Toast.LENGTH_SHORT).show()
+                        activity.setResult(Activity.RESULT_CANCELED)
+                        activity.finish()
+                        return true
+                    }
+                    uri.getQueryParameter("oauth_verifier")?.let { data.putExtra(EXTRA_OAUTH_VERIFIER, it) }
+                }
                 url.startsWith(OAUTH_CALLBACK_URL) -> {
                     val uri = Uri.parse(url)
                     val oauthVerifier = uri.getQueryParameter("oauth_verifier") ?: return false

@@ -327,14 +327,20 @@ class SignInActivity : BaseActivity(), OnClickListener, TextWatcher,
                     throw MicroBlogException("Invalid OAuth credentials")
             val oauth = newMicroBlogInstance(activity, endpoint, auth, apiConfig.type,
                     TwitterOAuth::class.java)
-            return@task oauth.getRequestToken(OAUTH_CALLBACK_OOB)
+            val callback = if (apiConfig.type == AccountType.FANFOU) FANFOU_CALLBACK_URL else OAUTH_CALLBACK_OOB
+            return@task oauth.getRequestToken(callback)
         }.successUi { requestToken ->
             val activity = weakThis.get() ?: return@successUi
             val intent = Intent(activity, BrowserSignInActivity::class.java)
             val apiConfig = activity.apiConfig
             val endpoint = MicroBlogAPIFactory.getOAuthSignInEndpoint(apiConfig.apiUrlFormat!!, true)
-            intent.data = Uri.parse(endpoint.construct("/oauth/authorize", arrayOf("oauth_token",
+            val authorizationUri = Uri.parse(endpoint.construct("/oauth/authorize", arrayOf("oauth_token",
                     requestToken.oauthToken)))
+            intent.data = if (apiConfig.type == AccountType.FANFOU) {
+                authorizationUri.buildUpon().appendQueryParameter("oauth_callback", FANFOU_CALLBACK_URL).build()
+            } else {
+                authorizationUri
+            }
             intent.putExtra(EXTRA_EXTRAS, Bundle {
                 this[EXTRA_REQUEST_TOKEN] = requestToken.oauthToken
                 this[EXTRA_REQUEST_TOKEN_SECRET] = requestToken.oauthTokenSecret
