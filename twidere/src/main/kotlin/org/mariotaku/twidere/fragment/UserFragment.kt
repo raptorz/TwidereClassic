@@ -1693,9 +1693,11 @@ class UserFragment : BaseFragment(), OnClickListener, OnLinkClickListener,
         get() = user != null
 
     private fun updateTitleAlpha() {
-        val location = IntArray(2)
-        profileNameContainer.findViewById<TextView>(R.id.name).getLocationInWindow(location)
-        val nameShowingRatio = (userProfileDrawer.paddingTop - location[1]) / profileNameContainer.findViewById<TextView>(R.id.name).height.toFloat()
+        val name = profileNameContainer.findViewById<TextView>(R.id.name)
+        if (name.height == 0) return
+        val nameLocation = IntArray(2).also(name::getLocationInWindow)
+        val drawerLocation = IntArray(2).also(userProfileDrawer::getLocationInWindow)
+        val nameShowingRatio = (drawerLocation[1] + userProfileDrawer.paddingTop - nameLocation[1]) / name.height.toFloat()
         val textAlpha = nameShowingRatio.coerceIn(0f, 1f)
         val titleView = ViewSupport.findViewByText(toolbar, toolbar.title)
         if (titleView != null) {

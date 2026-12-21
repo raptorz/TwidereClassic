@@ -88,7 +88,10 @@ public class HeaderDrawerLayout extends ViewGroup {
             case MotionEvent.ACTION_DOWN: {
                 mScroller.abortAnimation();
                 mTouchDown = true;
-                mTouchingScrollableContent = isScrollContentCallback(ev.getX(), ev.getY());
+                int[] location = new int[2];
+                getLocationInWindow(location);
+                mTouchingScrollableContent = isScrollContentCallback(location[0] + ev.getX(),
+                        location[1] + ev.getY());
                 mUsingDragHelper = false;
                 break;
             }
@@ -315,6 +318,7 @@ public class HeaderDrawerLayout extends ViewGroup {
 
         void fling(float velocity);
 
+        /** Coordinates are relative to the containing window. */
         boolean isScrollContent(float x, float y);
 
         void scrollBy(float dy);
