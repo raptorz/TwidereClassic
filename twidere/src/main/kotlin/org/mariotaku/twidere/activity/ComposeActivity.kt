@@ -20,8 +20,6 @@
 package org.mariotaku.twidere.activity
 
 import android.accounts.AccountManager
-import android.animation.AnimatorSet
-import android.animation.ObjectAnimator
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.Dialog
@@ -52,7 +50,6 @@ import android.text.style.*
 import android.view.*
 import android.view.View.OnClickListener
 import android.view.View.OnLongClickListener
-import android.view.animation.DecelerateInterpolator
 import android.widget.ImageView
 import android.widget.Toast
 import com.bumptech.glide.Glide
@@ -100,8 +97,6 @@ import org.mariotaku.twidere.util.dagger.GeneralComponent
 import org.mariotaku.twidere.util.premium.ExtraFeaturesService
 import org.mariotaku.twidere.util.text.StatusTextValidator
 import org.mariotaku.twidere.util.view.SimpleTextWatcher
-import org.mariotaku.twidere.util.view.ViewAnimator
-import org.mariotaku.twidere.util.view.ViewProperties
 import org.mariotaku.twidere.view.CheckableLinearLayout
 import org.mariotaku.twidere.view.ExtendedRecyclerView
 import org.mariotaku.twidere.view.ShapedImageView
@@ -128,7 +123,6 @@ class ComposeActivity : BaseActivity(), OnMenuItemClickListener, OnClickListener
     lateinit var locationManager: LocationManager
 
     private lateinit var itemTouchHelper: ItemTouchHelper
-    private lateinit var bottomMenuAnimator: ViewAnimator
     private lateinit var binding: ActivityComposeBinding
 
     private val supportMenuInflater by lazy { SupportMenuInflater(this) }
@@ -189,9 +183,11 @@ class ComposeActivity : BaseActivity(), OnMenuItemClickListener, OnClickListener
         get() = mediaPreviewAdapter.asList()
 
     private var isAccountSelectorVisible: Boolean
-        get() = bottomMenuAnimator.currentChild == binding.accountSelector
+        get() = binding.accountSelector.visibility == View.VISIBLE
         set(visible) {
-            bottomMenuAnimator.showView(if (visible) binding.accountSelector else binding.composeMenu, true)
+            // The two panels occupy the same space. Hide the inactive one before accepting touches.
+            binding.composeMenu.visibility = if (visible) View.GONE else View.VISIBLE
+            binding.accountSelector.visibility = if (visible) View.VISIBLE else View.GONE
             displaySelectedAccountsIcon()
         }
 
@@ -214,9 +210,6 @@ class ComposeActivity : BaseActivity(), OnMenuItemClickListener, OnClickListener
         nameFirst = preferences[nameFirstKey]
         binding = ActivityComposeBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
-        bottomMenuAnimator = ViewAnimator()
-        bottomMenuAnimator.setupViews()
 
         mediaPreviewAdapter = MediaPreviewAdapter(this, requestManager)
         mediaPreviewAdapter.listener = object : MediaPreviewAdapter.Listener {
@@ -339,7 +332,7 @@ class ComposeActivity : BaseActivity(), OnMenuItemClickListener, OnClickListener
             }
         }
         updateViewStyle()
-        bottomMenuAnimator.showView(binding.composeMenu, false)
+        isAccountSelectorVisible = false
         textChanged = false
 
         resetButtonsStates()
@@ -622,21 +615,11 @@ class ComposeActivity : BaseActivity(), OnMenuItemClickListener, OnClickListener
     }
 
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
-        when (ev.actionMasked) {
-            MotionEvent.ACTION_DOWN -> {
-                if (isAccountSelectorVisible && !TwidereViewUtils.hitView(ev, binding.accountSelectorButton)) {
-                    val layoutManager = binding.accountSelector.layoutManager
-                            ?: return super.dispatchTouchEvent(ev)
-                    val clickedItem = (0 until layoutManager.childCount).any {
-                        val child = layoutManager.getChildAt(it)
-                        child != null && TwidereViewUtils.hitView(ev, child)
-                    }
-                    if (!clickedItem) {
-                        isAccountSelectorVisible = false
-                        return true
-                    }
-                }
-            }
+        if (ev.actionMasked == MotionEvent.ACTION_DOWN && isAccountSelectorVisible &&
+                !TwidereViewUtils.hitViewInRoot(ev, binding.accountSelectorButton) &&
+                !TwidereViewUtils.hitViewInRoot(ev, binding.accountSelector)) {
+            isAccountSelectorVisible = false
+            return true
         }
         return super.dispatchTouchEvent(ev)
     }
@@ -644,7 +627,7 @@ class ComposeActivity : BaseActivity(), OnMenuItemClickListener, OnClickListener
     override fun onTouchEvent(event: MotionEvent): Boolean {
         if (event.action == MotionEvent.ACTION_DOWN) {
             val decorView = window.peekDecorView()
-            if (decorView != null && !TwidereViewUtils.hitView(event, decorView) && !hasComposingStatus()) {
+            if (decorView != null && !TwidereViewUtils.hitViewInRoot(event, decorView) && !hasComposingStatus()) {
                 onBackPressed()
                 return true
             }
@@ -1714,46 +1697,6 @@ class ComposeActivity : BaseActivity(), OnMenuItemClickListener, OnClickListener
         contentResolver.insert(notificationUri, null)
     }
 
-    private fun ViewAnimator.setupViews() {
-        fun AnimatorSet.setup() {
-            interpolator = DecelerateInterpolator()
-            duration = 250
-        }
-
-        addView(binding.accountSelector) { view ->
-            inAnimator = AnimatorSet().also { set ->
-                set.playTogether(
-                        ObjectAnimator.ofFloat(view, ViewProperties.TRANSLATION_X_RELATIVE, -1f, 0f),
-                        ObjectAnimator.ofFloat(view, View.ALPHA, 0f, 1f)
-                )
-                set.setup()
-            }
-            outAnimator = AnimatorSet().also { set ->
-                set.playTogether(
-                        ObjectAnimator.ofFloat(view, ViewProperties.TRANSLATION_X_RELATIVE, 0f, -1f),
-                        ObjectAnimator.ofFloat(view, View.ALPHA, 1f, 0f)
-                )
-                set.setup()
-            }
-        }
-        addView(binding.composeMenu) { view ->
-            inAnimator = AnimatorSet().also { set ->
-                set.playTogether(
-                        ObjectAnimator.ofFloat(view, ViewProperties.TRANSLATION_X_RELATIVE, 1f, 0f),
-                        ObjectAnimator.ofFloat(view, View.ALPHA, 0f, 1f)
-                )
-                set.setup()
-            }
-            outAnimator = AnimatorSet().also { set ->
-                set.playTogether(
-                        ObjectAnimator.ofFloat(view, ViewProperties.TRANSLATION_X_RELATIVE, 0f, 1f),
-                        ObjectAnimator.ofFloat(view, View.ALPHA, 1f, 0f)
-                )
-                set.setup()
-            }
-        }
-    }
-
     private fun updateViewStyle() {
         binding.accountProfileImage.style = preferences[profileImageStyleKey]
     }
@@ -1952,11 +1895,9 @@ class ComposeActivity : BaseActivity(), OnMenuItemClickListener, OnClickListener
 
         init {
             itemView.setOnClickListener {
-                (itemView as CheckableLinearLayout).toggle()
                 adapter.toggleSelection(layoutPosition)
             }
             itemView.setOnLongClickListener {
-                (itemView as CheckableLinearLayout).toggle()
                 adapter.setSelection(layoutPosition)
                 return@setOnLongClickListener true
             }
@@ -1964,6 +1905,10 @@ class ComposeActivity : BaseActivity(), OnMenuItemClickListener, OnClickListener
         }
 
         fun showAccount(adapter: AccountIconsAdapter, account: AccountDetails, isSelected: Boolean) {
+            val checkable = itemView as CheckableLinearLayout
+            if (checkable.isChecked != isSelected) {
+                checkable.isChecked = isSelected
+            }
             itemView.alpha = if (isSelected) 1f else 0.33f
             val context = adapter.context
             adapter.requestManager.loadProfileImage(context, account, adapter.profileImageStyle).into(iconView)
