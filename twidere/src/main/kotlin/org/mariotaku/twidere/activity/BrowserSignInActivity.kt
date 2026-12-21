@@ -23,6 +23,9 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.Dialog
 import android.content.Intent
+import android.content.ActivityNotFoundException
+import android.content.ComponentName
+import android.os.Build
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Bundle
@@ -70,18 +73,75 @@ class BrowserSignInActivity : BaseActivity() {
         binding = ActivityBrowserSignInBinding.inflate(layoutInflater)
         setContentView(binding.root)
         applyFixedActionBarInsets()
+        if (intent.data?.toString()?.startsWith(FANFOU_CALLBACK_URL) == true) {
+            Toast.makeText(this, R.string.message_toast_login_verification_failed, Toast.LENGTH_SHORT).show()
+            finish()
+            return
+        }
+        if (isFanfouAuthorization) {
+            binding.webView.visibility = View.GONE
+            binding.progressContainer.visibility = View.GONE
+            binding.openInBrowser.visibility = View.VISIBLE
+            binding.openInBrowser.setOnClickListener { openFanfouInBrowser() }
+            if (savedInstanceState == null) openFanfouInBrowser()
+            return
+        }
         binding.webView.webChromeClient = AuthorizationWebChromeClient(this)
         binding.webView.webViewClient = AuthorizationWebViewClient(this)
         binding.webView.isVerticalScrollBarEnabled = false
-        if (!isFanfouAuthorization) {
-            binding.webView.addJavascriptInterface(InjectorJavaScriptInterface(this), "injector")
-        }
+        binding.webView.addJavascriptInterface(InjectorJavaScriptInterface(this), "injector")
         binding.webView.settings.apply {
             applyDefault()
             setSupportMultipleWindows(true)
         }
 
         intent.dataString?.let { binding.webView.loadUrl(it) }
+    }
+
+    private fun openFanfouInBrowser() {
+        val browserIntent = Intent(Intent.ACTION_VIEW, intent.data).addCategory(Intent.CATEGORY_BROWSABLE)
+        // Resolve the default browser using a generic HTTPS URL, avoiding our own Fanfou link handler.
+        val defaultBrowser = Intent(Intent.ACTION_VIEW, Uri.parse("https://example.invalid/"))
+                .addCategory(Intent.CATEGORY_BROWSABLE).resolveActivity(packageManager)
+        val launchIntent = if (defaultBrowser != null && defaultBrowser.packageName != packageName &&
+                defaultBrowser.packageName != "android") {
+            browserIntent.setPackage(defaultBrowser.packageName)
+        } else {
+            Intent.createChooser(browserIntent, getString(R.string.action_open_in_browser)).apply {
+                if (Build.VERSION.SDK_INT >= 24) {
+                    putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(ComponentName(this@BrowserSignInActivity,
+                            WebLinkHandlerActivity::class.java)))
+                }
+            }
+        }
+        try {
+            startActivity(launchIntent)
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.message_toast_login_verification_failed, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        val callback = intent.data ?: return
+        if (callback.toString().startsWith(FANFOU_CALLBACK_URL)) {
+            completeFanfouAuthorization(callback)
+        }
+    }
+
+    private fun completeFanfouAuthorization(uri: Uri): Boolean {
+        if (!isFanfouAuthorization) return false
+        val extras = intent.getBundleExtra(EXTRA_EXTRAS)
+        val requestToken = extras?.getString(EXTRA_REQUEST_TOKEN)
+        if (requestToken.isNullOrEmpty() || uri.getQueryParameter("oauth_token") != requestToken) {
+            Toast.makeText(this, R.string.message_toast_login_verification_failed, Toast.LENGTH_SHORT).show()
+            return true
+        }
+        val result = Intent().putExtra(EXTRA_EXTRAS, extras)
+        uri.getQueryParameter("oauth_verifier")?.let { result.putExtra(EXTRA_OAUTH_VERIFIER, it) }
+        setResult(Activity.RESULT_OK, result)
+        finish()
+        return true
     }
 
     override fun onDestroy() {
@@ -91,11 +151,11 @@ class BrowserSignInActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
-        binding.webView.onResume()
+        if (!isFanfouAuthorization) binding.webView.onResume()
     }
 
     override fun onPause() {
-        binding.webView.onPause()
+        if (!isFanfouAuthorization) binding.webView.onPause()
         super.onPause()
     }
 
@@ -154,9 +214,7 @@ class BrowserSignInActivity : BaseActivity() {
 
         override fun onPageFinished(view: WebView, url: String) {
             super.onPageFinished(view, url)
-            if (!activity.isFanfouAuthorization) {
-                view.loadUrl(INJECT_CONTENT)
-            }
+            view.loadUrl(INJECT_CONTENT)
             activity.setLoadProgressShown(false)
         }
 
@@ -175,16 +233,7 @@ class BrowserSignInActivity : BaseActivity() {
             data.putExtra(EXTRA_EXTRAS, activity.intent.getBundleExtra(EXTRA_EXTRAS))
             when {
                 url.startsWith(FANFOU_CALLBACK_URL) -> {
-                    val uri = Uri.parse(url)
-                    val requestToken = activity.intent.getBundleExtra(EXTRA_EXTRAS)?.getString(EXTRA_REQUEST_TOKEN)
-                    if (!activity.isFanfouAuthorization ||
-                            requestToken.isNullOrEmpty() || uri.getQueryParameter("oauth_token") != requestToken) {
-                        Toast.makeText(activity, R.string.message_toast_login_verification_failed, Toast.LENGTH_SHORT).show()
-                        activity.setResult(Activity.RESULT_CANCELED)
-                        activity.finish()
-                        return true
-                    }
-                    uri.getQueryParameter("oauth_verifier")?.let { data.putExtra(EXTRA_OAUTH_VERIFIER, it) }
+                    return activity.completeFanfouAuthorization(Uri.parse(url))
                 }
                 url.startsWith(OAUTH_CALLBACK_URL) -> {
                     val uri = Uri.parse(url)
