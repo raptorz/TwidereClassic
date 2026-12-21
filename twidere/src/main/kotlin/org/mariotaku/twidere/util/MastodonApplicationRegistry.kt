@@ -38,23 +38,34 @@ class MastodonApplicationRegistry(private val context: Context) {
     private val preferences = context.getSharedPreferences(ETAG_MASTODON_APPS_PREFERENCES_NAME,
             Context.MODE_PRIVATE)
 
-    @Throws(MicroBlogException::class)
-    fun getOrFetch(host: String, scopes: Array<String>, redirectUri: String): RegisteredApplication {
-        // Retain existing browser-login registrations, and cache other redirect URIs separately.
-        val key = if (redirectUri == MASTODON_CALLBACK_URL) host else "$host|$redirectUri"
-        preferences.getString(key, null)?.let { json ->
-            try {
-                JsonSerializer.parse(json, RegisteredApplication::class.java)?.let { return it }
-            } catch (e: IOException) {
-                // Re-register if the cached application can no longer be decoded.
-            }
+    operator fun get(host: String): RegisteredApplication? {
+        val json = preferences.getString(host, null) ?: return null
+        return try {
+            JsonSerializer.parse(json, RegisteredApplication::class.java)
+        } catch (e: IOException) {
+            null
         }
+    }
+
+    operator fun set(host: String, app: RegisteredApplication?): Boolean {
+        val editor = preferences.edit()
+        if (app != null) {
+            editor.putString(host, JsonSerializer.serialize(app, RegisteredApplication::class.java))
+        } else {
+            return false
+        }
+        editor.apply()
+        return true
+    }
+
+    @Throws(MicroBlogException::class)
+    fun fetch(host: String, scopes: Array<String>): RegisteredApplication {
         val endpoint = Endpoint("https://$host/api/")
         val mastodon = newMicroBlogInstance(context, endpoint, EmptyAuthorization(),
                 AccountType.MASTODON, Mastodon::class.java)
-        val registered = mastodon.registerApplication(TWIDERE_APP_NAME, redirectUri,
+        val registered = mastodon.registerApplication("TwidereClassic", MASTODON_CALLBACK_URL,
                 scopes, TWIDERE_PROJECT_URL)
-        preferences.edit().putString(key, JsonSerializer.serialize(registered, RegisteredApplication::class.java)).apply()
+        this[host] = registered
         return registered
     }
 }

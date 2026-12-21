@@ -232,7 +232,7 @@ class SignInActivity : BaseActivity(), OnClickListener, TextWatcher,
                 }
                 setDefaultAPI()
                 if (apiConfig.type == AccountType.MASTODON) {
-                    chooseMastodonLogin()
+                    performMastodonLogin()
                 } else when (apiConfig.credentialsType) {
                     Credentials.Type.OAUTH -> {
                         performBrowserLogin()
@@ -338,12 +338,7 @@ class SignInActivity : BaseActivity(), OnClickListener, TextWatcher,
                 this[EXTRA_REQUEST_TOKEN] = requestToken.oauthToken
                 this[EXTRA_REQUEST_TOKEN_SECRET] = requestToken.oauthTokenSecret
             })
-            // Other OAuth providers still require a fresh browser session for account selection.
-            CookieManager.getInstance().removeAllCookiesSupport {
-                if (!activity.isFinishing && !activity.isDestroyed) {
-                    activity.startActivityForResult(intent, REQUEST_BROWSER_TWITTER_SIGN_IN)
-                }
-            }
+            activity.startActivityForResult(intent, REQUEST_BROWSER_TWITTER_SIGN_IN)
         }.failUi {
             val activity = weakThis.get() ?: return@failUi
             // TODO show error message
@@ -357,19 +352,7 @@ class SignInActivity : BaseActivity(), OnClickListener, TextWatcher,
         }
     }
 
-    private fun chooseMastodonLogin() {
-        AlertDialog.Builder(this)
-                .setTitle(R.string.action_sign_in)
-                .setItems(arrayOf(getString(R.string.mastodon_sign_in_on_phone),
-                        getString(R.string.mastodon_sign_in_on_computer))) { _, which ->
-                    val redirectUri = if (which == 0) MASTODON_CALLBACK_URL else MASTODON_OOB_REDIRECT_URI
-                    performMastodonLogin(redirectUri)
-                }
-                .setNegativeButton(android.R.string.cancel, null)
-                .show()
-    }
-
-    private fun performMastodonLogin(redirectUri: String) {
+    private fun performMastodonLogin() {
         val weakThis = WeakReference(this)
         val host = binding.editUsername.string?.takeIf(String::isNotEmpty) ?: run {
             Toast.makeText(this, R.string.message_toast_invalid_mastodon_host,
@@ -382,33 +365,22 @@ class SignInActivity : BaseActivity(), OnClickListener, TextWatcher,
         } and task {
             val activity = weakThis.get() ?: throw InterruptedException()
             val registry = activity.mastodonApplicationRegistry
-            return@task Pair(host, registry.getOrFetch(host, scopes, redirectUri))
+            return@task Pair(host, registry[host] ?: registry.fetch(host, scopes))
         }.successUi { (host, app) ->
             val activity = weakThis.get() ?: return@successUi
             val endpoint = Endpoint("https://$host/")
-            val authorizationUrl = endpoint.construct("/oauth/authorize",
+            val intent = Intent(activity, BrowserSignInActivity::class.java)
+            intent.data = Uri.parse(endpoint.construct("/oauth/authorize",
                     arrayOf("response_type", "code"),
                     arrayOf("client_id", app.clientId),
-                    arrayOf("redirect_uri", redirectUri),
-                    arrayOf("scope", scopes.joinToString(" ")))
-            val extras = Bundle {
+                    arrayOf("redirect_uri", MASTODON_CALLBACK_URL),
+                    arrayOf("scope", scopes.joinToString(" "))))
+            intent.putExtra(EXTRA_EXTRAS, Bundle {
                 this[EXTRA_HOST] = host
                 this[EXTRA_CLIENT_ID] = app.clientId
                 this[EXTRA_CLIENT_SECRET] = app.clientSecret
-            }
-            if (redirectUri == MASTODON_OOB_REDIRECT_URI) {
-                activity.executeAfterFragmentResumed {
-                    extras.putString(EXTRA_URL, authorizationUrl)
-                    val dialog = MastodonAuthorizationCodeDialogFragment()
-                    dialog.arguments = extras
-                    dialog.show(it.supportFragmentManager, "mastodon_desktop_authorization")
-                }
-            } else {
-                val intent = Intent(activity, BrowserSignInActivity::class.java)
-                intent.data = Uri.parse(authorizationUrl)
-                intent.putExtra(EXTRA_EXTRAS, extras)
-                activity.startActivityForResult(intent, REQUEST_BROWSER_MASTODON_SIGN_IN)
-            }
+            })
+            activity.startActivityForResult(intent, REQUEST_BROWSER_MASTODON_SIGN_IN)
         }.failUi {
             val activity = weakThis.get() ?: return@failUi
             // TODO show error message
@@ -512,9 +484,8 @@ class SignInActivity : BaseActivity(), OnClickListener, TextWatcher,
     }
 
 
-    private fun finishMastodonBrowserLogin(host: String, clientId: String, clientSecret: String, code: String,
-            redirectUri: String = MASTODON_CALLBACK_URL) {
-        signInTask = MastodonLoginTask(this, host, clientId, clientSecret, code, redirectUri).apply { execute() }
+    private fun finishMastodonBrowserLogin(host: String, clientId: String, clientSecret: String, code: String) {
+        signInTask = MastodonLoginTask(this, host, clientId, clientSecret, code).apply { execute() }
     }
 
     private fun handleBrowserLoginResult(intent: Intent?) {
@@ -722,51 +693,6 @@ class SignInActivity : BaseActivity(), OnClickListener, TextWatcher,
         }
     }
 
-    class MastodonAuthorizationCodeDialogFragment : BaseDialogFragment() {
-        override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-            val args = requireArguments()
-            val authorizationUrl = requireNotNull(args.getString(EXTRA_URL))
-            val content = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_login_verification_code, null)
-            content.findViewById<TextView>(R.id.verificationHint).apply {
-                text = getString(R.string.mastodon_computer_sign_in_hint, authorizationUrl)
-                setTextIsSelectable(true)
-            }
-            val code = content.findViewById<EditText>(R.id.editVerificationCode)
-            code.hint = getString(R.string.mastodon_authorization_code)
-            code.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
-            code.setSingleLine(true)
-
-            val dialog = AlertDialog.Builder(requireContext())
-                    .setTitle(R.string.mastodon_sign_in_on_computer)
-                    .setView(content)
-                    .setPositiveButton(R.string.action_sign_in, null)
-                    .setNeutralButton(R.string.copy_link, null)
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .create()
-            dialog.setOnShowListener {
-                dialog.getButton(DialogInterface.BUTTON_NEUTRAL).setOnClickListener {
-                    ClipboardUtils.setText(requireContext(), authorizationUrl)
-                    Toast.makeText(requireContext(), R.string.message_toast_link_copied_to_clipboard,
-                            Toast.LENGTH_SHORT).show()
-                }
-                dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener {
-                    val authorizationCode = code.text.toString().trim()
-                    if (authorizationCode.isEmpty()) {
-                        code.error = getString(R.string.mastodon_authorization_code)
-                        return@setOnClickListener
-                    }
-                    val activity = requireActivity() as SignInActivity
-                    activity.finishMastodonBrowserLogin(requireNotNull(args.getString(EXTRA_HOST)),
-                            requireNotNull(args.getString(EXTRA_CLIENT_ID)),
-                            requireNotNull(args.getString(EXTRA_CLIENT_SECRET)), authorizationCode,
-                            MASTODON_OOB_REDIRECT_URI)
-                    dismiss()
-                }
-            }
-            return dialog
-        }
-    }
-
     internal class InputLoginVerificationDialogFragment : BaseDialogFragment() {
 
         var deferred: Deferred<String?, Exception>? = null
@@ -927,13 +853,15 @@ class SignInActivity : BaseActivity(), OnClickListener, TextWatcher,
     }
 
     internal class MastodonLoginTask(context: SignInActivity, val host: String, val clientId: String,
-            val clientSecret: String, val code: String, val redirectUri: String) : AbstractSignInTask(context) {
+            val clientSecret: String, val code: String) : AbstractSignInTask(context) {
         @Throws(Exception::class)
         override fun performLogin(): SignInResponse {
             val context = activityRef.get() ?: throw InterruptedException()
             val oauth2 = newMicroBlogInstance(context, Endpoint("https://$host/"),
                     EmptyAuthorization(), AccountType.MASTODON, MastodonOAuth2::class.java)
-            val token = oauth2.getToken(clientId, clientSecret, code, redirectUri)
+            val token = oauth2.getToken(clientId, clientSecret, code, MASTODON_CALLBACK_URL)
+            // Persist the WebView session without blocking the UI thread.
+            CookieManager.getInstance().flush()
 
             val endpoint = Endpoint("https://$host/api/")
             val auth = OAuth2Authorization(token.accessToken)
@@ -1269,7 +1197,6 @@ class SignInActivity : BaseActivity(), OnClickListener, TextWatcher,
 
         private const val FRAGMENT_TAG_SIGN_IN_PROGRESS = "sign_in_progress"
         private const val EXTRA_API_LAST_CHANGE = "api_last_change"
-        private const val MASTODON_OOB_REDIRECT_URI = "urn:ietf:wg:oauth:2.0:oob"
 
         @Throws(IOException::class)
         internal fun detectAccountType(twitter: MicroBlog, user: User, type: String?): Pair<String, AccountExtras?> {
