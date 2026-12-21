@@ -35,7 +35,7 @@ class SimpleUserListViewHolder private constructor(
     )
 
     companion object {
-        const val layoutResource = R.layout.list_item_simple_user_list
+        val layoutResource: Int get() = R.layout.list_item_simple_user_list
 
         fun create(parent: ViewGroup, adapter: IUserListsAdapter<*>): SimpleUserListViewHolder {
             val binding = ListItemSimpleUserListBinding.inflate(

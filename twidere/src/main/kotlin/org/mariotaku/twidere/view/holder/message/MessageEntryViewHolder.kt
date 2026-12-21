@@ -111,7 +111,7 @@ class MessageEntryViewHolder private constructor(
     }
 
     companion object {
-        const val layoutResource = R.layout.list_item_message_entry
+        val layoutResource: Int get() = R.layout.list_item_message_entry
 
         fun create(parent: ViewGroup, adapter: MessagesEntriesAdapter): MessageEntryViewHolder {
             val binding = ListItemMessageEntryBinding.inflate(

@@ -783,7 +783,7 @@ class StatusViewHolder(private val adapter: IStatusesAdapter<*>, itemView: View)
     }
 
     companion object {
-        const val layoutResource = R.layout.list_item_status
+        val layoutResource: Int get() = R.layout.list_item_status
 
         private val videoTypes = intArrayOf(ParcelableMedia.Type.VIDEO, ParcelableMedia.Type.ANIMATED_GIF,
                 ParcelableMedia.Type.EXTERNAL_PLAYER)

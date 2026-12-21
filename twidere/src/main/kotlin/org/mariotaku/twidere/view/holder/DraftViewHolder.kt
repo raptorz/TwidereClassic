@@ -108,8 +108,8 @@ class DraftViewHolder private constructor(
 
     companion object {
 
-        const val layoutResource = R.layout.list_item_draft
-        const val layoutResourceClickable = R.layout.list_item_draft_clickable
+        val layoutResource: Int get() = R.layout.list_item_draft
+        val layoutResourceClickable: Int get() = R.layout.list_item_draft_clickable
         
         fun create(view: View): DraftViewHolder {
             return DraftViewHolder(ListItemDraftBinding.bind(view))

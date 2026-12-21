@@ -59,7 +59,7 @@ class StickerMessageViewHolder private constructor(
     }
 
     companion object {
-        const val layoutResource = R.layout.list_item_message_conversation_sticker
+        val layoutResource: Int get() = R.layout.list_item_message_conversation_sticker
 
         fun create(parent: ViewGroup, adapter: MessagesConversationAdapter): StickerMessageViewHolder {
             val binding = ListItemMessageConversationStickerBinding.inflate(

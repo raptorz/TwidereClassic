@@ -170,7 +170,7 @@ class ActivityTitleSummaryViewHolder private constructor(
     }
 
     companion object {
-        const val layoutResource = R.layout.list_item_activity_summary_compact
+        val layoutResource: Int get() = R.layout.list_item_activity_summary_compact
 
         fun create(parent: ViewGroup, adapter: ParcelableActivitiesAdapter): ActivityTitleSummaryViewHolder {
             val binding = ListItemActivitySummaryCompactBinding.inflate(

@@ -55,7 +55,7 @@ class GapViewHolder(
     }
 
     companion object {
-        const val layoutResource = R.layout.card_item_gap
+        val layoutResource: Int get() = R.layout.card_item_gap
         
         fun create(adapter: IGapSupportedAdapter, parent: android.view.ViewGroup): GapViewHolder {
             val binding = CardItemGapBinding.inflate(

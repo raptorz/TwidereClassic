@@ -48,7 +48,7 @@ open class SimpleUserViewHolder<out A : IContentAdapter>(
     }
 
     companion object {
-        const val layoutResource = R.layout.list_item_simple_user
+        val layoutResource: Int get() = R.layout.list_item_simple_user
         
         @Deprecated("Use create() method with View Binding", ReplaceWith("create(parent, adapter)"))
         fun <A : IContentAdapter> fromView(itemView: View, adapter: A): SimpleUserViewHolder<A> {

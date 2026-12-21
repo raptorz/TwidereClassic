@@ -72,7 +72,7 @@ class MediaPreviewViewHolder private constructor(
     constructor(itemView: View) : this(GridItemMediaEditorBinding.bind(itemView))
 
     companion object {
-        const val layoutResource = R.layout.grid_item_media_editor
+        val layoutResource: Int get() = R.layout.grid_item_media_editor
 
         fun create(parent: ViewGroup): MediaPreviewViewHolder {
             val binding = GridItemMediaEditorBinding.inflate(

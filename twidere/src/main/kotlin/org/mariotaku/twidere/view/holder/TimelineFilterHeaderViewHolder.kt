@@ -44,7 +44,7 @@ class TimelineFilterHeaderViewHolder private constructor(
     }
 
     companion object {
-        const val layoutResource = R.layout.header_user_timeline_filter
+        val layoutResource: Int get() = R.layout.header_user_timeline_filter
 
         fun create(parent: ViewGroup, adapter: IStatusesAdapter<*>): TimelineFilterHeaderViewHolder {
             val binding = HeaderUserTimelineFilterBinding.inflate(

@@ -137,7 +137,7 @@ class MessageViewHolder private constructor(
     }
 
     companion object {
-        const val layoutResource = R.layout.list_item_message_conversation_text
+        val layoutResource: Int get() = R.layout.list_item_message_conversation_text
 
         fun create(parent: ViewGroup, adapter: MessagesConversationAdapter): MessageViewHolder {
             val binding = ListItemMessageConversationTextBinding.inflate(

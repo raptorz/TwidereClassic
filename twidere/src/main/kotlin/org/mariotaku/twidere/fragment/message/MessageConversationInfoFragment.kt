@@ -708,7 +708,7 @@ class MessageConversationInfoFragment : BaseFragment(), IToolBarSupportFragment,
         }
 
         companion object {
-            const val layoutResource = R.layout.header_message_conversation_info
+            val layoutResource: Int get() = R.layout.header_message_conversation_info
         }
 
     }

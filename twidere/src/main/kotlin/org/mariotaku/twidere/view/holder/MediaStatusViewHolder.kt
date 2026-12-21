@@ -66,7 +66,7 @@ class MediaStatusViewHolder private constructor(
     )
 
     companion object {
-        const val layoutResource = R.layout.adapter_item_media_status
+        val layoutResource: Int get() = R.layout.adapter_item_media_status
 
         fun create(parent: ViewGroup, adapter: IStatusesAdapter<*>): MediaStatusViewHolder {
             val binding = AdapterItemMediaStatusBinding.inflate(

@@ -55,7 +55,7 @@ class NoticeSummaryEventViewHolder private constructor(
     }
 
     companion object {
-        const val layoutResource = R.layout.list_item_message_conversation_notice
+        val layoutResource: Int get() = R.layout.list_item_message_conversation_notice
 
         fun create(parent: ViewGroup, adapter: MessagesConversationAdapter): NoticeSummaryEventViewHolder {
             val binding = ListItemMessageConversationNoticeBinding.inflate(

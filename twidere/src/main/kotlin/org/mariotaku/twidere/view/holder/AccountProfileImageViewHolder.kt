@@ -52,7 +52,7 @@ class AccountProfileImageViewHolder(
     }
 
     companion object {
-        const val layoutResource = R.layout.adapter_item_dashboard_account
+        val layoutResource: Int get() = R.layout.adapter_item_dashboard_account
     }
 
 }

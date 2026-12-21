@@ -40,7 +40,7 @@ class LoadIndicatorViewHolder private constructor(
     constructor(view: View) : this(ListItemLoadIndicatorBinding.bind(view))
 
     companion object {
-        const val layoutResource = R.layout.list_item_load_indicator
+        val layoutResource: Int get() = R.layout.list_item_load_indicator
         
         fun create(view: View): LoadIndicatorViewHolder {
             return LoadIndicatorViewHolder(ListItemLoadIndicatorBinding.bind(view))
