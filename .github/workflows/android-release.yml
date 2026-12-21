@@ -37,7 +37,7 @@ jobs:
       - name: Check release version and alignment
         shell: bash
         run: |
-          apk=twidere/build/outputs/apk/fdroid/release/twidere-fdroid-release-unsigned.apk
+          apk=twidere/build/outputs/apk/fdroid/release/twidereclassic-fdroid-release-unsigned.apk
           tools="$ANDROID_HOME/build-tools/36.0.0"
           test -f "$apk"
           "$tools/zipalign" -c -P 16 4 "$apk"
@@ -51,7 +51,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: twidereclassic-fdroid-release-unsigned
-          path: twidere/build/outputs/apk/fdroid/release/twidere-fdroid-release-unsigned.apk
+          path: twidere/build/outputs/apk/fdroid/release/twidereclassic-fdroid-release-unsigned.apk
           if-no-files-found: error
 
   release:
@@ -91,7 +91,7 @@ jobs:
           "$tools/apksigner" sign --ks "$keystore" \
             --ks-key-alias "$SIGNING_KEY_ALIAS" \
             --ks-pass env:SIGNING_STORE_PASSWORD --key-pass env:SIGNING_KEY_PASSWORD \
-            --out "$apk" twidere-fdroid-release-unsigned.apk
+            --out "$apk" twidereclassic-fdroid-release-unsigned.apk
           "$tools/apksigner" verify --verbose --print-certs "$apk"
           "$tools/zipalign" -c -P 16 4 "$apk"
           sha256sum "$apk" > "$apk.sha256"

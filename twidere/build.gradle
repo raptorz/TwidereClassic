@@ -1,6 +1,10 @@
 apply plugin: 'com.android.application'
 apply plugin: 'com.android.legacy-kapt'
 
+base {
+    archivesName = 'twidereclassic'
+}
+
 // Disable google services plugin to avoid build issues
 buildscript {
     ext {

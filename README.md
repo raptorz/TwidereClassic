@@ -44,7 +44,7 @@ Set `ANDROID_HOME` to your local Android SDK or set `sdk.dir` in the untracked
 ```
 
 The signed debug APK is written to
-`twidere/build/outputs/apk/fdroid/debug/twidere-fdroid-debug.apk`.
+`twidere/build/outputs/apk/fdroid/debug/twidereclassic-fdroid-debug.apk`.
 The F-Droid variant builds without Google services configuration. The media viewer
 modules are included in `media-viewer/` from MediaViewerLibrary revision
 `e875fbf008979eebb84cb648297810f9e199a8ff`.
