@@ -1,0 +1,1 @@
+Preserve the APK's existing alignment during release signing to support F-Droid reproducible builds and the same signing certificate as GitHub Releases.

@@ -12,7 +12,7 @@ Use this template to report a problem with TwidereClassic (`com.github.raptorz.t
 
 - Device model:
 - Android version (e.g., Android 15 / API 35):
-- TwidereClassic version and version code (e.g., 5.0.1 / 522):
+- TwidereClassic version and version code (e.g., 5.0.2 / 523):
 - Build type: Debug / Release
 - Distribution: GitHub release / F-Droid / local build
 

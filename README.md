@@ -12,7 +12,7 @@ TwidereClassic is a maintained fork of the original [Twidere Android client](htt
 | --- | --- |
 | Application name | TwidereClassic |
 | Android application ID (package name) | `com.github.raptorz.twidereclassic` |
-| Current version | 5.0.1 (`versionCode` 522) |
+| Current version | 5.0.2 (`versionCode` 523) |
 | Minimum Android version (`minSdk`) | Android 5.0 (API 21) |
 | Target and compile SDK | API 37 |
 
@@ -64,10 +64,10 @@ Current CI uses GitHub Actions; the inherited Travis CI configuration is histori
 
 The Android release workflow in `.github/workflows/android-release.yml` can be
 run manually from Actions to build an unsigned F-Droid release APK. Pushing a
-version tag matching `projectVersionName` in `build.gradle` (such as `5.0` or
-`v5.0`) also signs the APK and publishes it with its SHA-256 checksum on GitHub
-Releases. For version 5.0, the assets are `twidereclassic-5.0.apk` and
-`twidereclassic-5.0.apk.sha256`.
+version tag matching `projectVersionName` in `build.gradle` (such as `5.0.2` or
+`v5.0.2`) also signs the APK and publishes it with its SHA-256 checksum on GitHub
+Releases. For version 5.0.2, the assets are `twidereclassic-5.0.2.apk` and
+`twidereclassic-5.0.2.apk.sha256`.
 
 Before pushing a release tag, configure these repository Actions secrets.
 
@@ -95,7 +95,7 @@ gh secret set ANDROID_SIGNING_KEY_PASSWORD --repo raptorz/TwidereClassic
 ```
 
 Enter the PKCS12 keystore password when prompted for both password secrets.
-After pushing the release commit to GitHub, create and push the matching version tag (e.g., `5.0`) to start the automatic release workflow. A later release must increase `projectVersionCode` and use a new version tag.
+After pushing the release commit to GitHub, create and push the matching version tag (e.g., `v5.0.2`) to start the automatic release workflow. A later release must increase `projectVersionCode` and use a new version tag.
 
 ## F-Droid submission
 
@@ -109,13 +109,13 @@ Use the `fdroid` flavor and the tagged source. All Maven repositories used by th
 build are on the F-Droid scanner's allowlist.
 
 Run `fdroid lint com.github.raptorz.twidereclassic` and
-`fdroid build --verbose --test --scan-binary com.github.raptorz.twidereclassic:522`
+`fdroid build --verbose --test --scan-binary com.github.raptorz.twidereclassic:523`
 before submitting. The F-Droid maintainers review dependency licenses, network
 service Anti-Features and build-server compatibility. Consult
 [third-party source and licensing information](THIRD_PARTY_NOTICES.md) when
-reviewing the bundled modules. To publish APKs under the GitHub release signing
-certificate, first verify [reproducible builds](https://f-droid.org/en/docs/Reproducible_Builds/)
-and then add the reference APK URL and certificate fingerprint to the metadata.
+reviewing the bundled modules. The metadata identifies the GitHub release APK and signing certificate for
+[reproducible build verification](https://f-droid.org/en/docs/Reproducible_Builds/).
+F-Droid must verify that its build matches the reference APK before publishing it.
 F-Droid inclusion requires review and a successful build on its infrastructure.
 
 ---

@@ -18,8 +18,8 @@ buildscript {
 allprojects {
     ext {
         projectGroupId = 'org.mariotaku.twidere'
-        projectVersionCode = 522
-        projectVersionName = '5.0.1'
+        projectVersionCode = 523
+        projectVersionName = '5.0.2'
 
         globalCompileSdkVersion = 37
         globalBuildToolsVersion = '36.0.0'

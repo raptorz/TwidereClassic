@@ -11,16 +11,19 @@ Changelog: https://github.com/raptorz/TwidereClassic/releases
 RepoType: git
 Repo: https://github.com/raptorz/TwidereClassic.git
 
+Binaries: https://github.com/raptorz/TwidereClassic/releases/download/v%v/twidereclassic-%v.apk
+AllowedAPKSigningKeys: 652aa63b6260099f2ddef4d15f9fa94d2a23b4b79fd8b26de5319e09bb6c349b
+
 Builds:
-  - versionName: 5.0.1
-    versionCode: 522
-    commit: v5.0.1
+  - versionName: 5.0.2
+    versionCode: 523
+    commit: v5.0.2
     subdir: twidere
     gradle:
       - fdroid
 
 AutoUpdateMode: Version
-UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+$
+UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+(\.[0-9]+)?$
 UpdateCheckData: build.gradle|projectVersionCode\s*=\s*(\d+)|.|projectVersionName\s*=\s*'([^']+)'
-CurrentVersion: 5.0.1
-CurrentVersionCode: 522
+CurrentVersion: 5.0.2
+CurrentVersionCode: 523
