@@ -92,7 +92,8 @@ jobs:
           printf '%s' "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$keystore"
           tools="$ANDROID_HOME/build-tools/36.0.0"
           apk="twidereclassic-${GITHUB_REF_NAME#v}.apk"
-          "$tools/apksigner" sign --ks "$keystore" \
+          # Gradle has already aligned the APK. Preserve its ZIP layout for F-Droid signature copying.
+          "$tools/apksigner" sign --alignment-preserved true --ks "$keystore" \
             --ks-key-alias "$SIGNING_KEY_ALIAS" \
             --ks-pass env:SIGNING_STORE_PASSWORD --key-pass env:SIGNING_KEY_PASSWORD \
             --out "$apk" twidereclassic-fdroid-release-unsigned.apk
