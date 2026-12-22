@@ -67,14 +67,14 @@ class ExternalBrowserPageFragment : MediaViewerFragment() {
         super.onPause()
     }
 
-    override fun onDestroy() {
-        browserBinding.webView.destroy()
-        super.onDestroy()
-    }
-
     override fun onDestroyView() {
-        super.onDestroyView()
+        _binding?.let { binding ->
+            binding.webView.stopLoading()
+            binding.webViewContainer.removeView(binding.webView)
+            binding.webView.destroy()
+        }
         _binding = null
+        super.onDestroyView()
     }
 
     override fun isMediaLoaded(): Boolean {
