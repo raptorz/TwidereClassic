@@ -105,6 +105,7 @@ describes how to submit a new app via a merge request to
 `fastlane/metadata/android/en-US/`. Copy the candidate [build metadata](fdroid/com.github.raptorz.twidereclassic.yml)
 to `metadata/com.github.raptorz.twidereclassic.yml` in a fork of fdroiddata.
 The build uses JDK 17, Gradle 9.9.4, Android SDK Platform 37.0 and Build Tools 36.0.0.
+The build metadata selects JDK 17 on the F-Droid server to match GitHub Actions.
 Use the `fdroid` flavor and the tagged source. All Maven repositories used by the
 build are on the F-Droid scanner's allowlist.
 
