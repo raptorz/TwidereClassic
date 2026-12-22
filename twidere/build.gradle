@@ -109,6 +109,9 @@ android {
                 signingConfig signingConfigs.twidere
             }
 
+            // F-Droid removes the Gradle wrapper before building from source.
+            // Exclude checkout-specific VCS metadata from the APK.
+            vcsInfo.include false
             minifyEnabled false
             shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
