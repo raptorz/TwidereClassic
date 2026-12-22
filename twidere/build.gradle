@@ -181,7 +181,7 @@ ext {
             Kovenant          : '3.3.0',
             Mime4J            : '0.7.2',
             Dagger            : '2.61',
-            Exoplayer         : '2.13.2',
+            Exoplayer         : '2.14.0',
             Glide             : '4.11.0',
             Stetho            : '1.5.1',
     ]
@@ -242,8 +242,8 @@ dependencies {
     implementation "com.google.dagger:dagger:${libVersions['Dagger']}"
     kapt "com.google.dagger:dagger-compiler:${libVersions['Dagger']}"
     implementation 'org.attoparser:attoparser:2.0.5.RELEASE'
-    implementation 'com.getkeepsafe.taptargetview:taptargetview:1.13.0'
-    implementation 'net.ypresto.androidtranscoder:android-transcoder:0.3.0'
+    implementation 'com.getkeepsafe.taptargetview:taptargetview:1.13.1'
+    implementation 'com.github.ypresto:android-transcoder:0.3.0'
     implementation 'org.jsoup:jsoup:1.13.1'
     implementation "com.google.android.exoplayer:exoplayer:${libVersions['Exoplayer']}"
 //    implementation "com.google.android.exoplayer:exoplayer-ui:${libVersions['Exoplayer']}"
@@ -251,7 +251,7 @@ dependencies {
     implementation "com.github.bumptech.glide:glide:${libVersions['Glide']}"
     implementation "com.github.bumptech.glide:okhttp3-integration:${libVersions['Glide']}@aar"
     kapt "com.github.bumptech.glide:compiler:${libVersions['Glide']}"
-    implementation 'com.theartofdev.edmodo:android-image-cropper:2.8.0'
+    implementation project(':third-party:image-cropper')
     implementation 'io.nayuki:qrcodegen:1.6.0'
 
 

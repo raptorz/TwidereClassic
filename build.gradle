@@ -44,9 +44,6 @@ allprojects {
             filter { includeModule('com.github.uucky', 'ColorPicker-Android') }
         }
         maven { url "https://jitpack.io" }
-        maven { url "https://maven.aliyun.com/repository/public/" }
-        maven { url "https://maven.aliyun.com/repository/google/" }
-        maven { url "https://maven.aliyun.com/repository/central/" }
     }
 }
 
