@@ -12,7 +12,7 @@ TwidereClassic is a maintained fork of the original [Twidere Android client](htt
 | --- | --- |
 | Application name | TwidereClassic |
 | Android application ID (package name) | `com.github.raptorz.twidereclassic` |
-| Current version | 5.0 (`versionCode` 521) |
+| Current version | 5.0.1 (`versionCode` 522) |
 | Minimum Android version (`minSdk`) | Android 5.0 (API 21) |
 | Target and compile SDK | API 37 |
 
@@ -102,47 +102,20 @@ After pushing the release commit to GitHub, create and push the matching version
 The [F-Droid inclusion guide](https://f-droid.org/en/docs/Submitting_to_F-Droid_Quick_Start_Guide/)
 describes how to submit a new app via a merge request to
 [fdroiddata](https://gitlab.com/fdroid/fdroiddata). The store listing is in
-`fastlane/metadata/android/en-US/`. Publish the source and tag in the public
-GitHub repository, then submit `metadata/com.github.raptorz.twidereclassic.yml`
-in a fork of fdroiddata. This initial build recipe is for review and validation
-with fdroidserver.
-
-```yaml
-AntiFeatures:
-  NonFreeNet:
-    en-US: Supports proprietary Twitter and Fanfou network services.
-Categories:
-  - Internet
-License: GPL-3.0-or-later
-SourceCode: https://github.com/raptorz/TwidereClassic
-IssueTracker: https://github.com/raptorz/TwidereClassic/issues
-Changelog: https://github.com/raptorz/TwidereClassic/releases
-RepoType: git
-Repo: https://github.com/raptorz/TwidereClassic.git
-
-Builds:
-  - versionName: '5.0'
-    versionCode: 521
-    commit: 'v5.0'
-    subdir: twidere
-    gradle:
-      - fdroid
-
-AutoUpdateMode: Version
-UpdateCheckMode: Tags
-UpdateCheckData: build.gradle|projectVersionCode\s*=\s*(\d+)|.|projectVersionName\s*=\s*'([^']+)'
-CurrentVersion: '5.0'
-CurrentVersionCode: 521
-```
+`fastlane/metadata/android/en-US/`. Copy the candidate [build metadata](fdroid/com.github.raptorz.twidereclassic.yml)
+to `metadata/com.github.raptorz.twidereclassic.yml` in a fork of fdroiddata.
+The build uses JDK 17, Gradle 9.9.4, Android SDK Platform 37.0 and Build Tools 36.0.0.
+Use the `fdroid` flavor and the tagged source. All Maven repositories used by the
+build are on the F-Droid scanner's allowlist.
 
 Run `fdroid lint com.github.raptorz.twidereclassic` and
-`fdroid build --verbose --test com.github.raptorz.twidereclassic:521` before
-submitting. The F-Droid maintainers will review dependency sources, licenses,
-network service Anti-Features and build-server compatibility. F-Droid can sign
-its build with a dedicated key. To use the same signing certificate as GitHub
-Releases, establish [reproducible builds](https://f-droid.org/en/docs/Reproducible_Builds/)
-and add the release APK URL and the certificate fingerprint to the build
-metadata. The listing and build recipe above are preparation for submission;
+`fdroid build --verbose --test --scan-binary com.github.raptorz.twidereclassic:522`
+before submitting. The F-Droid maintainers review dependency licenses, network
+service Anti-Features and build-server compatibility. Consult
+[third-party source and licensing information](THIRD_PARTY_NOTICES.md) when
+reviewing the bundled modules. To publish APKs under the GitHub release signing
+certificate, first verify [reproducible builds](https://f-droid.org/en/docs/Reproducible_Builds/)
+and then add the reference APK URL and certificate fingerprint to the metadata.
 F-Droid inclusion requires review and a successful build on its infrastructure.
 
 ---
@@ -157,7 +130,7 @@ The original Twidere project and its contributors created the application on whi
 * Original icon designers [@NovaDNG](https://twitter.com/NovaDNG), [@Linkzero](https://twitter.com/Linkzero), [@lordfriend](https://twitter.com/lordfriend), [@ilovinheart](https://twitter.com/ilovinheart), [@Rieya](https://twitter.com/Rieya)
 * TwidereClassic maintainer [@raptorz](https://github.com/raptorz)
 
-See `build.gradle` and module build files for open-source dependencies.
+See [third-party source and licensing information](THIRD_PARTY_NOTICES.md) and the module build files for dependency details.
 
 ## Contributing
 
@@ -169,7 +142,7 @@ The original project's [Crowdin translation project](https://crowdin.com/project
 
 ## License
 
-TwidereClassic retains the original application license, [GPL-3.0-or-later](twidere/LICENSE.txt). The common component library is licensed under [Apache License 2.0](twidere.component.common/LICENSE.txt), and bundled third-party components retain their respective licenses.
+TwidereClassic retains the original application license, [GPL-3.0-or-later](LICENSE). The common component library is licensed under [Apache License 2.0](twidere.component.common/LICENSE.txt), and bundled third-party components retain their respective licenses.
 
     /*
      * Copyright (C) 2012-2017 Mariotaku Lee <mariotaku.lee@gmail.com>

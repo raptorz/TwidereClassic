@@ -1,0 +1,26 @@
+AntiFeatures:
+  NonFreeNet:
+    en-US: Supports proprietary Twitter and Fanfou network services.
+Categories:
+  - Internet
+License: GPL-3.0-or-later
+SourceCode: https://github.com/raptorz/TwidereClassic
+IssueTracker: https://github.com/raptorz/TwidereClassic/issues
+Changelog: https://github.com/raptorz/TwidereClassic/releases
+
+RepoType: git
+Repo: https://github.com/raptorz/TwidereClassic.git
+
+Builds:
+  - versionName: 5.0.1
+    versionCode: 522
+    commit: v5.0.1
+    subdir: twidere
+    gradle:
+      - fdroid
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+$
+UpdateCheckData: build.gradle|projectVersionCode\s*=\s*(\d+)|.|projectVersionName\s*=\s*'([^']+)'
+CurrentVersion: 5.0.1
+CurrentVersionCode: 522
