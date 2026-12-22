@@ -1,6 +1,6 @@
-Check before submitting issue -- Thank you!
+# TwidereClassic issue report
 
-You can ignore this form if this issue is a feature request.
+Use this template to report a problem with TwidereClassic (`com.github.raptorz.twidereclassic`). Please check existing issues first.
 
 ## Expected behavior
 
@@ -8,34 +8,30 @@ You can ignore this form if this issue is a feature request.
 
 ## Steps to reproduce
 
-## Extra info
+## Device and app information
 
-Android version: (version code here)
+- Device model:
+- Android version (e.g., Android 15 / API 35):
+- TwidereClassic version and version code (e.g., 5.0 / 521):
+- Build type: Debug / Release
+- Distribution: GitHub release / F-Droid / local build
 
 Network type:
 
 - [ ] Cellular
 - [ ] Wi-Fi
 
-App version: (version code here)
+Microblogging service:
 
-Build variant:
-
-- [ ] Google
-- [ ] F-Droid
-
-Micro-blogging service:
-
-- [ ] Twitter
-- [ ] Fanfou
-- [ ] GNU Social / StatusNet
 - [ ] Mastodon
+- [ ] Fanfou
+- [ ] Twitter/X
+- [ ] GNU Social / StatusNet
 
 App settings:
 
-- [ ] Custom API
-- [ ] Custom consumer key/secrets
-- [ ] [Official keys](https://gist.github.com/mariotaku/5465786)
-- [ ] Using [Thumbor](https://github.com/thumbor/thumbor)
+- [ ] Custom API or consumer keys
 - [ ] Connected through proxy
 - [ ] Media preview enabled
+
+For a crash, include the time of the crash and relevant stack trace or fault report, with personal information and credentials removed.

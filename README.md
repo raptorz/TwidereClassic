@@ -1,15 +1,26 @@
 # TwidereClassic
 
-[![Android Arsenal](https://img.shields.io/badge/Android%20Arsenal-Twidere-brightgreen.svg?style=flat)](http://android-arsenal.com/details/3/2453)
 [![Android release](https://github.com/raptorz/TwidereClassic/actions/workflows/android-release.yml/badge.svg)](https://github.com/raptorz/TwidereClassic/actions/workflows/android-release.yml)
-[![Crowdin](https://d322cqt584bo4o.cloudfront.net/twidere/localized.svg)](https://crowdin.com/project/twidere)
-[<img a src="https://c5.patreon.com/external/logo/become_a_patron_button.png" width="100" herf="https://www.patreon.com/bePatron?u=36020799"/>](https://www.patreon.com/bePatron?u=36020799)
 
-Material Design ready and feature rich Twitter/Mastodon/Fanfou app for Android 5.0+. Enjoy Fediverse now!
+TwidereClassic is a maintained fork of the original [Twidere Android client](https://github.com/TwidereProject/Twidere-Android), providing a customizable client for Mastodon and Fanfou, with legacy Twitter/X and StatusNet support subject to each service's API availability and account requirements.
 
-本fork版本目前由 [@raptorz](https://github.com/raptorz) 维护，主要使用vibe coding进行bug修复，暂不考虑新增功能。
+本 fork 版本由 [@raptorz](https://github.com/raptorz) 维护，主要使用 vibe coding 进行 bug 修复和 Android 兼容性适配，暂不考虑新增功能。
 
-从 5.0 起，本项目以独立应用 TwidereClassic（`com.github.raptorz.twidereclassic`）发布，可以与旧版 Twidere 同时安装。账户和应用数据分别保存，原应用用户需要在新应用中重新登录。发行版本见本项目的 [Releases](https://github.com/raptorz/TwidereClassic/releases) 页面。
+## App information
+
+| Item | Value |
+| --- | --- |
+| Application name | TwidereClassic |
+| Android application ID (package name) | `com.github.raptorz.twidereclassic` |
+| Current version | 5.0 (`versionCode` 521) |
+| Minimum Android version (`minSdk`) | Android 5.0 (API 21) |
+| Target and compile SDK | API 37 |
+
+The original source-code namespace, `org.mariotaku.twidere`, remains in use internally. Android identifies the installed application by its application ID.
+
+Android 5.0 is the declared minimum in the APK. Recent runtime testing has focused on newer Android versions, including Android 15; compatibility with every older device and service has not been verified.
+
+从 5.0 起，TwidereClassic 使用独立的应用 ID，可以与旧版 Twidere 同时安装。账号和应用数据分别保存，原应用用户需要在新应用中重新登录。发布后的安装包见本项目的 [GitHub Releases](https://github.com/raptorz/TwidereClassic/releases)。
 
 ---
 
@@ -18,19 +29,13 @@ Material Design ready and feature rich Twitter/Mastodon/Fanfou app for Android 5
 * Customizable Material Design
 * Night mode
 * Customizable tabs
-* Tweet with photos and videos
+* Post with photos and videos (where supported by the selected service)
 * Powerful mute filters
 * Multiple account support
 * Custom API settings
-* Free, open source, NO ads, forever!
+* Free, open-source F-Droid build without ads
 
-## Enhanced Features (Available on Google Play)
-
-* Data sync with your cloud drive (Dropbox, Google Drive)
-* Filters subscription
-* Filters import
-* Schedule tweets even when you're offline by [Buffer](https://buffer.com/)
-* Search & share GIFs by [GIPHY](https://giphy.com/)
+The current release workflow builds the `fdroid` variant, which does not require Google Play Services. Premium features from the original Google Play version (including cloud synchronization, paid filter tools, Buffer scheduling and GIPHY integration) are unavailable in this build.
 
 ## Build locally
 
@@ -40,21 +45,29 @@ Set `ANDROID_HOME` to your local Android SDK or set `sdk.dir` in the untracked
 `local.properties` file. The Gradle wrapper supplies Gradle 9.9.4.
 
 ```sh
-./gradlew :twidere:assembleFdroidDebug
+./gradlew :twidere:assembleFdroidDebug :twidere:assembleFdroidRelease
 ```
 
-The signed debug APK is written to
-`twidere/build/outputs/apk/fdroid/debug/twidereclassic-fdroid-debug.apk`.
+The builds produce these APKs.
+
+* Debug (signed with the local debug key by default)
+  `twidere/build/outputs/apk/fdroid/debug/twidereclassic-fdroid-debug.apk`
+* Release (unsigned unless local release signing is configured)
+  `twidere/build/outputs/apk/fdroid/release/twidereclassic-fdroid-release-unsigned.apk`
+
 The F-Droid variant builds without Google services configuration. The media viewer
-modules are included in `media-viewer/` from MediaViewerLibrary revision
-`e875fbf008979eebb84cb648297810f9e199a8ff`.
+modules are included in `media-viewer/`, based on MediaViewerLibrary revision
+`e875fbf008979eebb84cb648297810f9e199a8ff` and updated in this repository.
+Current CI uses GitHub Actions; the inherited Travis CI configuration is historical.
 
 ## GitHub Releases
 
 The Android release workflow in `.github/workflows/android-release.yml` can be
 run manually from Actions to build an unsigned F-Droid release APK. Pushing a
-version tag matching `projectVersionName` in `build.gradle` (such as `5.0`)
-also signs the APK and publishes it with its SHA-256 checksum on GitHub Releases.
+version tag matching `projectVersionName` in `build.gradle` (such as `5.0` or
+`v5.0`) also signs the APK and publishes it with its SHA-256 checksum on GitHub
+Releases. For version 5.0, the assets are `twidereclassic-5.0.apk` and
+`twidereclassic-5.0.apk.sha256`.
 
 Before pushing a release tag, configure these repository Actions secrets.
 
@@ -82,8 +95,7 @@ gh secret set ANDROID_SIGNING_KEY_PASSWORD --repo raptorz/TwidereClassic
 ```
 
 Enter the PKCS12 keystore password when prompted for both password secrets.
-After pushing the release commit to GitHub, create and push the `5.0` tag to
-start the automatic release workflow.
+After pushing the release commit to GitHub, create and push the matching version tag (e.g., `5.0`) to start the automatic release workflow. A later release must increase `projectVersionCode` and use a new version tag.
 
 ## F-Droid submission
 
@@ -130,68 +142,34 @@ network service Anti-Features and build-server compatibility. F-Droid can sign
 its build with a dedicated key. To use the same signing certificate as GitHub
 Releases, establish [reproducible builds](https://f-droid.org/en/docs/Reproducible_Builds/)
 and add the release APK URL and the certificate fingerprint to the build
-metadata.
+metadata. The listing and build recipe above are preparation for submission;
+F-Droid inclusion requires review and a successful build on its infrastructure.
 
 ---
 
 ## Credits
 
-### Initiator
+The original Twidere project and its contributors created the application on which TwidereClassic is based.
 
-* [@mariotaku](https://twitter.com/mariotaku)
-  
-  ### Maintainor
-* [@MTlaster](https://twitter.com/MTlaster)
-  
-  ### Material re-design
-* [@Uucky_Lee](https://twitter.com/Uucky_Lee)
-  
-  ### Icon designers
-* [@NovaDNG](https://twitter.com/NovaDNG)
-* [@Linkzero](https://twitter.com/Linkzero)
-* [@lordfriend](https://twitter.com/lordfriend)
-* [@ilovinheart](https://twitter.com/ilovinheart)
-* [@Rieya](https://twitter.com/Rieya)
+* Original author [@mariotaku](https://twitter.com/mariotaku)
+* Original maintainer [@MTlaster](https://twitter.com/MTlaster)
+* Material redesign [@Uucky_Lee](https://twitter.com/Uucky_Lee)
+* Original icon designers [@NovaDNG](https://twitter.com/NovaDNG), [@Linkzero](https://twitter.com/Linkzero), [@lordfriend](https://twitter.com/lordfriend), [@ilovinheart](https://twitter.com/ilovinheart), [@Rieya](https://twitter.com/Rieya)
+* TwidereClassic maintainer [@raptorz](https://github.com/raptorz)
 
-Thanks to their excellent design!
+See `build.gradle` and module build files for open-source dependencies.
 
-### Open source projects
+## Contributing
 
-See dependencies in `build.gradle`
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report TwidereClassic issues in this repository's [issue tracker](https://github.com/raptorz/TwidereClassic/issues).
 
----
-
-## Support my work
-
-### Translation
-
-I started a crowdin project, so anyone can do something for Twidere. Visit this [crowdin project page](http://crowdin.net/project/twidere)
-
-### Donation
-
-**Donation methods**
-
-Enhanced features on Google Play
-
-Patreon: [<img a src="https://c5.patreon.com/external/logo/become_a_patron_button.png" width="100" herf="https://www.patreon.com/bePatron?u=36020799"/>](https://www.patreon.com/twidere)
-
-PayPal:  http://paypal.me/yisiliu2
-
-AliPay: `String.format("%s@%s", "mariotaku.lee", "gmail.com");`
-
-Bitcoin: `3HGDdf9ptTPNaY7C53gREMUnUsUVUoqm8G`
-
-Ethereum & ERC20 Tokens: `0x6ff82FC45aff81D4081DA7B257fb8ee5F71A2CeC`
-
-**Sponsors**
-
-<a href='http://www.sujitech.com/'><img src='resources/logos/sujitech_logo.png' width='160'/></a>
-
-If you donate on behalf of an organization or company, feel free to contact us. I'll add your logo to this list. 
+The original project's [Crowdin translation project](https://crowdin.com/project/twidere) and [Patreon](https://www.patreon.com/twidere) belong to upstream Twidere. The original project also credited [SujiTech](https://www.sujitech.com/) as a sponsor. TwidereClassic's translations and changes can be submitted to this repository.
 
 ---
 
 ## License
+
+TwidereClassic retains the original application license, [GPL-3.0-or-later](twidere/LICENSE.txt). The common component library is licensed under [Apache License 2.0](twidere.component.common/LICENSE.txt), and bundled third-party components retain their respective licenses.
 
     /*
      * Copyright (C) 2012-2017 Mariotaku Lee <mariotaku.lee@gmail.com>

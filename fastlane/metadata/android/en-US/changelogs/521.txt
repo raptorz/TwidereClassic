@@ -1,3 +1,5 @@
-TwidereClassic 5.0 introduces a distinct Android application ID and launcher icon, modern Android and Gradle compatibility, and fixes to permissions, storage access, notifications and account handling.
+TwidereClassic 5.0 uses the application ID com.github.raptorz.twidereclassic and a distinct Classic launcher icon, with Android 5.0+ (API 21) as the declared minimum and modern Android/Gradle support.
 
-This release can be installed alongside the original Twidere app.
+Fixes include edge-to-edge layouts, floating-window account selection, media viewer crashes, permissions, Mastodon login and refresh, and Fanfou HTTPS OAuth and embedded browser login.
+
+Can be installed alongside the original Twidere app.
