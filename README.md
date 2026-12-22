@@ -123,7 +123,7 @@ Repo: https://github.com/raptorz/TwidereClassic.git
 Builds:
   - versionName: '5.0'
     versionCode: 521
-    commit: '5.0'
+    commit: 'v5.0'
     subdir: twidere
     gradle:
       - fdroid
